@@ -276,7 +276,7 @@ def r_score(
             
             is_coherently_factual = graph_anno(vertices, question)
             if debug == True:
-                print(f"Coherent factuality status: {debug}")
+                print(f"Coherent factuality status: {is_coherently_factual}")
             if not is_coherently_factual:
                 return risk
 

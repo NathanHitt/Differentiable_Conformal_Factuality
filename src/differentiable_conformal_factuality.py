@@ -78,6 +78,7 @@ def violation_from_logQ(
     # normalize to [0,1] (handles degenerate ranges robustly)
     z_hat = (z - z_min) / (z_max - z_min + eps)
     V = 1.0 - z_hat
+    
     return V
 
 
@@ -85,16 +86,28 @@ def soft_supremum_from_violation(
     tau_list: torch.Tensor,   # [T], ascending
     V: torch.Tensor,          # [T], typically in [0,1]
     beta: float = 8.0,
-    eps: float = 1e-12
+    eps: float = 1e-12,
+    debug: bool = True
 ):
     """
-    Soft relaxation of supremum over τ grid using score s_j = norm(τ_j) - norm(V_j).
+    Soft relaxation of supremum over τ grid using score s_j = norm(τ_j) - V_j.
     """
     norm = lambda z: (z - z.min()) / (z.max() - z.min() + eps)
-    tau_hat, V_hat = norm(tau_list), norm(V)       # both in [0,1]
-    s = tau_hat - V_hat                            # reward big τ, penalize big violation
-    pi = torch.softmax(beta * s, dim=0)            # weights over τ grid
-    tau_tilde = (pi * tau_list).sum()              # weighted τ
+    tau_hat = norm(tau_list)
+    s = tau_hat - V  # Use V directly
+    pi = torch.softmax(beta * s, dim=0)
+    tau_tilde = (pi * tau_list).sum()
+    
+    if debug:
+        print("\n=== DEBUG soft_supremum_from_violation ===")
+        print(f"tau_list: {tau_list}")
+        print(f"V (violation): {V}")
+        print(f"tau_hat (normalized tau): {tau_hat}")
+        print(f"s (tau_hat - V): {s}")
+        print(f"pi (softmax weights): {pi}")
+        print(f"tau_tilde (weighted sum): {tau_tilde}")
+        print("=== END DEBUG soft_supremum ===\n")
+    
     return tau_tilde, pi
 
 
@@ -124,7 +137,7 @@ def build_nonneg_tau(
     C: float = 6.0,
     beta_mix: float = 0.0,
     scalar_noise: float | None = None,
-    margin: float = 1000.0,
+    margin: float = 20.0,
     debug: bool = False
 ):
     device = scores.device
