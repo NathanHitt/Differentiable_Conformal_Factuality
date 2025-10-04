@@ -18,9 +18,10 @@ def soft_keep(scores: torch.Tensor, tau_list: torch.Tensor, temp: float = 0.2) -
     tau_list: [T]
     returns:  [n, T] soft keep probs for each node vs each tau
     """
-    risk = scores                                   # or 1 - scores if scores in [0,1]
-    margin = tau_list[None, :] - risk[:, None]      # positive => keep (risk ≤ τ)
-    return torch.sigmoid(margin / temp)
+    risk = scores
+    margin = tau_list[None, :] - risk[:, None]
+    result = torch.sigmoid(margin / temp)
+    return result
 
 def ancestor_coherence(scores: torch.Tensor, ancestors: torch.Tensor, eps: float = 1e-9) -> torch.Tensor:
     """
@@ -87,7 +88,7 @@ def soft_supremum_from_violation(
     V: torch.Tensor,          # [T], typically in [0,1]
     beta: float = 8.0,
     eps: float = 1e-12,
-    debug: bool = True
+    debug: bool = False
 ):
     """
     Soft relaxation of supremum over τ grid using score s_j = norm(τ_j) - V_j.
