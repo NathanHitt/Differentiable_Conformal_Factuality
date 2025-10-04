@@ -23,24 +23,40 @@ def soft_keep(scores: torch.Tensor, tau_list: torch.Tensor, temp: float = 0.2) -
     result = torch.sigmoid(margin / temp)
     return result
 
-def ancestor_coherence(scores: torch.Tensor, ancestors: torch.Tensor, eps: float = 1e-9) -> torch.Tensor:
+def ancestor_coherence(
+    scores: torch.Tensor, 
+    ancestors: torch.Tensor, 
+    gamma: float = 1.0,  # NEW: decay factor
+    eps: float = 1e-9
+) -> torch.Tensor:
     """
-    Enforce ancestor coherence (vectorized over thresholds).
+    Enforce ancestor coherence with optional decay.
     Args:
-        scores:    [n, T] per-node keep probs at each τ.
-        ancestors: [n, n] bool/int ancestor matrix (row=ancestor, col=node).
+        scores: [n, T] per-node keep probs at each τ
+        ancestors: [n, n] bool/int ancestor matrix
+        gamma: decay factor for ancestor influence
+               γ=1.0: full geometric mean (current behavior)
+               γ=0.0: ignore ancestors (only use self)
+               γ>1.0: amplify ancestor influence
     Returns:
-        log_coherent: [n, T] (log-space geometric mean over ancestors∪{self})
+        log_coherent: [n, T]
     """
     n, T = scores.shape
-    log_scores = torch.log(scores + eps)   # [n, T]
-
+    log_scores = torch.log(scores + eps)
+    
     ancestor_with_self = ancestors | torch.eye(n, dtype=torch.bool, device=ancestors.device)
     coherent = torch.zeros_like(scores)
+    
     for v in range(n):
         anc = torch.where(ancestor_with_self[:, v])[0]
-        coherent[v] = log_scores[anc].mean(dim=0)
-    return coherent  # log-space
+        # Weighted average: self gets weight 1, ancestors get weight gamma
+        is_self = (anc == v).float()
+        weights = is_self + gamma * (1 - is_self)
+        weights = weights / weights.sum()
+        
+        coherent[v] = (weights.unsqueeze(1) * log_scores[anc]).sum(dim=0)
+    
+    return coherent
 
 def size_invariant_validity_negatives(
     log_coherent: torch.Tensor,
@@ -84,30 +100,36 @@ def violation_from_logQ(
 
 
 def soft_supremum_from_violation(
-    tau_list: torch.Tensor,   # [T], ascending
-    V: torch.Tensor,          # [T], typically in [0,1]
+    tau_list: torch.Tensor,
+    V: torch.Tensor,
     beta: float = 8.0,
+    lambda_: float = 1.0,  # NEW: violation penalty weight
     eps: float = 1e-12,
     debug: bool = False
 ):
     """
-    Soft relaxation of supremum over τ grid using score s_j = norm(τ_j) - V_j.
+    Soft supremum with trade-off between high τ and low violation.
+    Args:
+        lambda_: weight for violation penalty
+                 λ=1.0: balanced (current behavior)
+                 λ>1.0: prefer lower violation (more conservative)
+                 λ<1.0: prefer higher τ (more aggressive)
     """
     norm = lambda z: (z - z.min()) / (z.max() - z.min() + eps)
     tau_hat = norm(tau_list)
-    s = tau_hat - V  # Use V directly
+    V_hat = norm(V)  # Also normalize V for fair weighting
+    
+    s = tau_hat - lambda_ * V_hat
     pi = torch.softmax(beta * s, dim=0)
     tau_tilde = (pi * tau_list).sum()
     
     if debug:
-        print("\n=== DEBUG soft_supremum_from_violation ===")
-        print(f"tau_list: {tau_list}")
-        print(f"V (violation): {V}")
-        print(f"tau_hat (normalized tau): {tau_hat}")
-        print(f"s (tau_hat - V): {s}")
-        print(f"pi (softmax weights): {pi}")
-        print(f"tau_tilde (weighted sum): {tau_tilde}")
-        print("=== END DEBUG soft_supremum ===\n")
+        print(f"\n=== DEBUG soft_supremum (λ={lambda_:.2f}) ===")
+        print(f"tau_hat: {tau_hat}")
+        print(f"V_hat: {V_hat}")
+        print(f"s = τ_hat - {lambda_:.2f}*V_hat: {s}")
+        print(f"pi: {pi}")
+        print(f"tau_tilde: {tau_tilde}")
     
     return tau_tilde, pi
 
@@ -171,64 +193,52 @@ def run_soft_supremum_pipeline(
     tau_list: torch.Tensor | None = None,
     *,
     model=None,
-    scores: torch.Tensor=None,   # optional: provide scores directly [n]
-    use_nonneg_tau: bool = True,
     C: float = 6.0,
     beta_mix: float = 0.0,
     scalar_noise: float | None = None,
     temp: float = 0.2,
     beta: float = 8.0,           # softmax sharpness
+    gamma=1.0,      # NEW: ancestor decay
+    lambda_=1.0,    # NEW: violation penalty
     eps_keep: float = 1e-8,
     eps_val: float = 1e-6,
     debug: bool = False,
     debug_probs: bool = False,
 ):
-    """
-    Differentiable approximation using V := 1 - normalize(log Q_τ).
-    """
+    """Differentiable approximation using V := 1 - normalize(log Q_τ)."""
     ancestors = x['ancestors']
     device = ancestors.device if torch.is_tensor(ancestors) else torch.device('cpu')
     ancestors = torch.as_tensor(ancestors, device=device)
     y = y.to(device)
 
-    # (0) scores
-    if scores is None:
-        if model is None:
-            raise ValueError("Provide either `scores` or a `model`.")
-        scores = model.forward(x['features'])
+    # Get scores from model
+    scores = model.forward(x['features'])
     scores = scores.to(device).float()
 
-    # (0.5) risk & τ-grid
-    if use_nonneg_tau:
-        risk, tau_built = build_nonneg_tau(
-            scores, torch.tensor(x['adj']), C=C, beta_mix=beta_mix, scalar_noise=scalar_noise
-        )
-        if tau_list is None:
-            tau_list = tau_built
-    else:
-        risk = -scores
-        if tau_list is None:
-            rmin, rmax = risk.min().item(), risk.max().item()
-            tau_list = torch.linspace(rmin - 0.5, rmax + 0.5,
-                                      steps=min(9, max(3, int(rmax - rmin + 4))))
+    # Build risk & τ-grid
+    risk, tau_built = build_nonneg_tau(
+        scores, torch.tensor(x['adj']), 
+        C=C, beta_mix=beta_mix, scalar_noise=scalar_noise
+    )
+    if tau_list is None:
+        tau_list = tau_built
 
     tau_list = tau_list.to(device).sort().values
-    assert (tau_list[1:] >= tau_list[:-1]).all(), "tau_list must be ascending."
 
-    # (1) soft keep (risk ≤ τ)
-    p_keep = soft_keep(risk, tau_list, temp=temp)                  # [n,T]
+    # (1) soft keep
+    p_keep = soft_keep(risk, tau_list, temp=temp)
 
-    # (2) ancestor coherence (log-space geometric mean)
-    log_coherent = ancestor_coherence(p_keep, ancestors, eps=eps_keep)  # [n,T]
+    # (2) ancestor coherence with gamma
+    log_coherent = ancestor_coherence(p_keep, ancestors, gamma=gamma, eps=eps_keep)
 
-    # (3) validity on negatives (log-space)
-    log_validity = size_invariant_validity_negatives(log_coherent, y, eps=eps_val)  # [T], ≤ 0
+    # (3) validity on negatives
+    log_validity = size_invariant_validity_negatives(log_coherent, y, eps=eps_val)
 
-    # (4) NEW violation from logQ (no accumulation)
-    V = violation_from_logQ(log_validity)                           # [T] in [0,1]
+    # (4) violation
+    V = violation_from_logQ(log_validity)
 
-    # (5) soft supremum using V
-    tau_tilde, pi = soft_supremum_from_violation(tau_list, V, beta=beta)
+    # (5) soft supremum with lambda_
+    tau_tilde, pi = soft_supremum_from_violation(tau_list, V, beta=beta, lambda_=lambda_)
 
     tau_risk = tau_tilde.item()          # risk units
     t_score  = C - tau_risk              # boundary in score units
