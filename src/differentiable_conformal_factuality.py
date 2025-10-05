@@ -172,7 +172,8 @@ def build_nonneg_tau(
 
     risk = compute_risk(scores=scores, adj = adj, scalar_noise=scalar_noise, C = C, beta_mix= beta_mix)
 
-    tau_unique = torch.unique(risk, sorted=True)
+    # Detach before unique to prevent gradient flow
+    tau_unique = torch.unique(risk.detach(), sorted=True)
     tau_min = risk.min() - margin
     tau_max = risk.max() + margin
     tau_list = torch.cat([tau_min.view(1), tau_unique, tau_max.view(1)], dim=0)
