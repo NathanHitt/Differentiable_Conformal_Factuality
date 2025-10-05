@@ -45,18 +45,19 @@ def ancestor_coherence(
     log_scores = torch.log(scores + eps)
     
     ancestor_with_self = ancestors | torch.eye(n, dtype=torch.bool, device=ancestors.device)
-    coherent = torch.zeros_like(scores)
     
-    for v in range(n):
-        anc = torch.where(ancestor_with_self[:, v])[0]
-        # Weighted average: self gets weight 1, ancestors get weight gamma
-        is_self = (anc == v).float()
-        weights = is_self + gamma * (1 - is_self)
-        weights = weights / weights.sum()
-        
-        coherent[v] = (weights.unsqueeze(1) * log_scores[anc]).sum(dim=0)
+    # Weight matrix: ancestors get gamma, self gets 1.0
+    weights = ancestor_with_self.float() * gamma
+    weights[torch.arange(n), torch.arange(n)] = 1.0
     
-    return coherent
+    # Normalize per column
+    weights = weights / (weights.sum(dim=0, keepdim=True) + eps)
+    
+    # No sequential dependency - just weighted average of original scores
+    log_coherent = weights.T @ log_scores
+
+    return log_coherent
+    
 
 def size_invariant_validity_negatives(
     log_coherent: torch.Tensor,
