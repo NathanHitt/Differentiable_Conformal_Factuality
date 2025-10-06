@@ -1,2 +1,4 @@
 papers/
 src/__pycache__
+src/hard_conformal_factuality/__pycache__
+notebooks/best_scorer.pt

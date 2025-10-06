@@ -73,7 +73,11 @@ class Reasoning_Graph_Dataset(Dataset):
 
     def __init__(self, path: str, use_cols: list[str]):
         with open(path, 'r') as f:
-            data = json.load(f)['data']
+            raw_data = json.load(f)
+
+        # Store raw data for access to graph_annotations
+        self.raw_data = raw_data
+        data = raw_data['data']
 
         self.x = []
         self.y = []

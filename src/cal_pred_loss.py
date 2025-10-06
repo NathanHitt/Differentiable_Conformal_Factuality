@@ -12,41 +12,10 @@ from src.hard_conformal_factuality.greedy import greedy_search
 from src.hard_conformal_factuality.simult import simult_search, to_valid_array, risk_score
 from src.differentiable_conformal_factuality import *
 from src.reasonining_graph_dataset import *
+from src.utilities import *
 import pandas as pd
 import torchsort
-
-def compute_quantile(scores, alpha):
-    n = len(scores)
-    scores = [-num for num in scores]
-    scores.sort()
-
-    index = math.ceil((n + 1) * (1 - alpha)) - 1
-
-    # in case sample size is too small, must simply omit every claim
-    if index > (n - 1):
-        return -1000
-
-    return -scores[index]
-
-def soft_quantile(x, alpha, regularization_strength=1e-4):
-    """Match hard quantile formula: ceil((n+1)*(1-alpha))"""
-    if x.ndim == 1:
-        x = x.unsqueeze(0)
-    
-    n = x.size(1)
-    # Match your hard quantile formula
-    target_index = np.ceil((n + 1) * (1 - alpha)) - 1  # 0-indexed
-    
-    # Soft sort
-    x_sorted = torchsort.soft_sort(x, regularization_strength=regularization_strength)
-    
-    # Soft indexing with very sharp selection
-    indices = torch.arange(n, dtype=torch.float32, device=x.device)
-    sigma = 0.5
-    weights = torch.exp(-((indices - target_index) / sigma) ** 2)
-    weights = weights / weights.sum()
-    
-    return (weights * x_sorted[0]).sum()
+from src.utilities import *
 
 def compute_nonconformity_score(x, y, noise_val, scorer, gamma = 1, lambda_ = 1, C=6, beta_mix=0.5, temp=0.001, beta=60.0):
     """

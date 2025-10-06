@@ -1,0 +1,14 @@
+[
+  {
+    "alpha": 0.05,
+    "target_coverage": 0.95,
+    "realized_coverage": 0.7,
+    "claims_retained": 2.3666666666666667,
+    "temp": 0.01,
+    "beta": 20.0,
+    "gamma": 0.25,
+    "lambda_": 0.25,
+    "loss": -1.899999976158142,
+    "retention": 1.9
+  }
+]
