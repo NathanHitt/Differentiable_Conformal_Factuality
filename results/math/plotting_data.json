@@ -1,0 +1,22 @@
+{
+  "learned_soft": {
+    "alpha": [],
+    "target_factuality": [],
+    "realized_coverage": [],
+    "claims_retained": []
+  },
+  "learned_hard": {
+    "alpha": [],
+    "target_factuality": [],
+    "realized_coverage": [],
+    "claims_retained": [],
+    "temp": [],
+    "beta": [],
+    "gamma": [],
+    "lambda_": [],
+    "lr": [],
+    "cal_ratio": [],
+    "train_ratio": [],
+    "val_ratio": []
+  }
+}

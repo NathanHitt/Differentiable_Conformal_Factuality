@@ -1,0 +1,42 @@
+[
+  {
+    "model_name": "Hard Baseline",
+    "alpha": 0.01,
+    "coverage": 0.9924,
+    "coverage_std": 0.012175385004179551,
+    "avg_claims_retained": 0.1942,
+    "set_size_std": 0.6303065603339378,
+    "precision": 0.0949,
+    "precision_std": 0.29270688979477977
+  },
+  {
+    "model_name": "Hard Baseline",
+    "alpha": 0.03,
+    "coverage": 0.9717999999999998,
+    "coverage_std": 0.022600000000000002,
+    "avg_claims_retained": 0.618,
+    "set_size_std": 1.0111755535019624,
+    "precision": 0.2922166666666666,
+    "precision_std": 0.4540508754534011
+  },
+  {
+    "model_name": "Hard Baseline",
+    "alpha": 0.05,
+    "coverage": 0.9497000000000001,
+    "coverage_std": 0.027620825476440767,
+    "avg_claims_retained": 0.987,
+    "set_size_std": 1.1520551202090983,
+    "precision": 0.45353000000000004,
+    "precision_std": 0.49640147863285916
+  },
+  {
+    "model_name": "Hard Baseline",
+    "alpha": 0.1,
+    "coverage": 0.8993000000000002,
+    "coverage_std": 0.03886528013535988,
+    "avg_claims_retained": 1.5779,
+    "set_size_std": 1.1969676645590726,
+    "precision": 0.6818799999999999,
+    "precision_std": 0.4620731652503145
+  }
+]

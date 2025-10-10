@@ -13,9 +13,8 @@ from src.hard_conformal_factuality.simult import simult_search, to_valid_array, 
 from src.differentiable_conformal_factuality import *
 from src.reasonining_graph_dataset import *
 from src.utilities import *
+from utilities import soft_quantile
 import pandas as pd
-import torchsort
-from src.utilities import *
 
 def compute_nonconformity_score(x, y, noise_val, scorer, gamma = 1, lambda_ = 1, C=6, beta_mix=0.5, temp=0.001, beta=60.0):
     """
