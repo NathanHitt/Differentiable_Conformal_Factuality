@@ -9,7 +9,7 @@ from typing import Dict, List, Any, Tuple
 
 class Reasoning_Graph_Dataset(Dataset):
     
-    def _compute_adj(self, dep_graph: List[List[int]]) -> np.ndarray:
+    def _compute_adj(self, dep_graph: List[List[int]]) -> torch.Tensor:
         """
         Convert dependency graph from child→parent form into
         a parent→child adjacency matrix.
@@ -19,14 +19,14 @@ class Reasoning_Graph_Dataset(Dataset):
                        if claim i depends on claim j (child→parent).
 
         Returns:
-            adj_parent_to_child: numpy array, shape [n, n],
+            adj_parent_to_child: torch tensor, shape [n, n],
                                  with edges in parent→child convention.
         """
         adj_child_to_parent = np.array(dep_graph)
         adj_parent_to_child = adj_child_to_parent.T
-        return adj_parent_to_child
+        return torch.tensor(adj_parent_to_child, dtype=torch.float)
 
-    def _compute_ancestors(self, adj_matrix: np.ndarray) -> torch.tensor:
+    def _compute_ancestors(self, adj_matrix: torch.Tensor) -> torch.Tensor:
         """
         Compute the ancestor matrix of the graph using NetworkX.
 
@@ -34,18 +34,18 @@ class Reasoning_Graph_Dataset(Dataset):
             adj_matrix: adjacency matrix in parent→child convention.
 
         Returns:
-            ancestor_matrix: [n, n] array where entry (i, j) = 1 if node i
+            ancestor_matrix: [n, n] tensor where entry (i, j) = 1 if node i
                             is an ancestor of node j, else 0.
         """
         n = adj_matrix.shape[0]
-        G = nx.from_numpy_array(adj_matrix, create_using=nx.DiGraph)
+        G = nx.from_numpy_array(adj_matrix.numpy(), create_using=nx.DiGraph)
 
         ancestor_matrix = np.zeros((n, n), dtype=int)
         for j in G.nodes():
             for i in nx.ancestors(G, j):
                 ancestor_matrix[i, j] = 1
 
-        return torch.tensor(ancestor_matrix, dtype = torch.bool)
+        return torch.tensor(ancestor_matrix, dtype=torch.bool)
 
     def _build_features(self, claims: List[Dict[str, Any]], use_cols: List[str]) -> torch.Tensor:
         feature_list = []

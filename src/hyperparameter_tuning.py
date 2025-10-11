@@ -248,13 +248,15 @@ def run_alpha_sweep(
         best = _find_best_model(results, target_coverage=1 - alpha)
         best_models.append(best)
 
-        # Baseline evaluation
+        # Baseline evaluation (use same beta as best model for fair comparison)
         if evaluate_baseline:
-            print(f"Evaluating baseline ({baseline_n_trials} trials)...", end=' ')
+            best_beta = best.get('beta_mix', 0.5)
+            print(f"Evaluating baseline ({baseline_n_trials} trials, beta={best_beta})...", end=' ')
             try:
                 b = evaluate_hard_baseline(
                     data_path, alpha, "frequency-score",
-                    train_config_base['seed'], baseline_n_trials
+                    train_config_base['seed'], baseline_n_trials,
+                    beta=best_beta
                 )
                 baseline_results.append(b)
                 print(f"coverage={b['coverage']:.3f}, claims={b['avg_claims_retained']:.3f}")

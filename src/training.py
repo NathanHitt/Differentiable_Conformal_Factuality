@@ -1,396 +1,247 @@
-"""Training pipeline for conformal coherent factuality scoring."""
+"""Refactored training pipeline for conformal coherent factuality scoring."""
 import sys
 import os
 import json
 import copy
 import random
-from typing import Dict, List, Tuple
+from typing import Dict, List, Tuple, Optional, Union
+from dataclasses import dataclass, asdict
 
 import numpy as np
 import torch
 import torch.nn as nn
 import torch.optim as optim
-import traceback
 
 sys.path.append(os.path.abspath(os.path.join(os.getcwd(), '..')))
-from src.cal_pred_loss import *
-from src.utilities import *
-from src.models import *
-from src.hard_conformal_factuality.non_conformity import r_score, highest_risk_graph, graph_anno
+from src.differentiable_conformal_factuality import calibrate, predict, compute_soft_retention_loss
+from src.utilities import set_seed, split_indices, split_dataset, get_data_batch, compute_quantile
+from src.models import LogisticClaimScorer
+from src.hard_conformal_factuality.non_conformity import r_score, highest_risk_graph
 from src.reasonining_graph_dataset import Reasoning_Graph_Dataset
+from src.debugger import TrainingDebugger
 
 
 # ============================================================================
-# CALIBRATION-PREDICTION PIPELINE
+# METRICS
 # ============================================================================
 
-def run_cal_pred_pipeline(
-    model: nn.Module,
-    X_cal: List, Y_cal: List, noise_cal: List,
-    X_pred: List, Y_pred: List, noise_pred: List,
-    alpha: float,
-    hyperparams: Dict
-) -> Tuple[List, float]:
-    """Run calibration-prediction pipeline and return predictions."""
-    tau_tilde = smooth_cal(
-        X_cal, Y_cal, noise_cal, model, alpha,
-        beta_mix=hyperparams['beta_mix'],
-        beta=hyperparams['beta'],
-        temp=hyperparams['temp'],
-        gamma=hyperparams['gamma'],
-        lambda_=hyperparams['lambda_']
-    )
+@dataclass
+class Metrics:
+    """Evaluation metrics container."""
+    coverage: float = 0.0
+    marginal_coverage: float = 0.0
+    retention: float = 0.0
+    avg_claims: float = 0.0
+    precision: float = 0.0
+    loss: float = 0.0
 
-    soft_probs = smooth_predict(
-        X_pred, noise_pred, model, tau_tilde,
-        C=hyperparams['C'],
-        beta_mix=hyperparams['beta_mix'],
-        temp=hyperparams['temp'],
-        gamma=hyperparams['gamma']
-    )
+    def to_dict(self) -> Dict[str, float]:
+        return asdict(self)
 
-    return soft_probs, tau_tilde
+    @staticmethod
+    def from_soft(probs: List, labels: List, dataset, indices: List[int]) -> 'Metrics':
+        """Compute metrics from soft predictions."""
+        probs = [list(p)[0] if isinstance(p, set) else p for p in probs]
+        retention = sum((p * y).sum().item() for p, y in zip(probs, labels)) / len(labels)
 
+        coverage_count = marginal_sum = valid_count = 0
+        for i, (p, y) in enumerate(zip(probs, labels)):
+            pred_subgraph = [(1 if prob > 0.5 else 0) for prob in p]
+            graph_annos = dataset.raw_data['data'][indices[i]].get('graph_annotations', {}).get('y', [])
+            if pred_subgraph in graph_annos:
+                coverage_count += 1
 
-# ============================================================================
-# METRICS COMPUTATION
-# ============================================================================
+            n_correct = (y == 1).sum().item()
+            if n_correct > 0:
+                marginal_sum += ((p > 0.5) & (y == 1)).sum().item() / n_correct
+                valid_count += 1
 
-def _extract_probs(soft_probs: List) -> List:
-    """Extract tensors from soft_probs (handles set wrapping)."""
-    return [list(p)[0] if isinstance(p, set) else p for p in soft_probs]
-
-
-def _check_coherent_factuality(predicted_subgraph: List[int], graph_annotations_y: List) -> bool:
-    """Check if predicted subgraph matches any ground truth annotation."""
-    return predicted_subgraph in graph_annotations_y
-
-
-def compute_metrics(
-    soft_probs: List,
-    Y_pred: List,
-    dataset=None,
-    indices: List[int] = None
-) -> Dict[str, float]:
-    """Compute retention, coverage, and set size metrics."""
-    probs = _extract_probs(soft_probs)
-
-    # Retention: expected number of claims retained
-    retention = sum((p * y).sum().item() for p, y in zip(probs, Y_pred)) / len(Y_pred)
-
-    # Coverage: coherent factuality (matches ground truth subgraphs)
-    coverage_count = 0
-    marginal_coverage_sum = 0.0
-    valid_count = 0
-
-    for i, (p, y) in enumerate(zip(probs, Y_pred)):
-        predicted_subgraph = [(1 if prob > 0.5 else 0) for prob in p]
-
-        # Check coherent factuality against graph annotations
-        raw_data = dataset.raw_data['data'][indices[i]]
-        graph_annotations_y = raw_data.get('graph_annotations', {}).get('y', [])
-        if _check_coherent_factuality(predicted_subgraph, graph_annotations_y):
-            coverage_count += 1
-
-        # Marginal coverage: fraction of correct claims included
-        n_correct = (y == 1).sum().item()
-        if n_correct > 0:
-            marginal_coverage_sum += ((p > 0.5) & (y == 1)).sum().item() / n_correct
-            valid_count += 1
-
-    return {
-        'retention': retention,
-        'coverage': coverage_count / len(probs) if probs else 0.0,
-        'marginal_coverage': marginal_coverage_sum / valid_count if valid_count > 0 else 0.0,
-        'avg_claims_retained': sum((p > 0.5).sum().item() for p in probs) / len(probs)
-    }
-
-
-# ============================================================================
-# HARD CONFORMAL EVALUATION
-# ============================================================================
-
-def _add_learned_scores_to_claims(dataset, indices: List[int], model: nn.Module, device: torch.device) -> Dict[int, np.ndarray]:
-    """Precompute and store learned scores in claim dictionaries."""
-    all_scores = {}
-    for idx in indices:
-        features = dataset.x[idx]['features']
-        scores = model(features).squeeze(-1)
-        all_scores[idx] = scores.cpu().numpy()
-
-        # Store in claims for hard pipeline compatibility
-        question = dataset.raw_data['data'][idx]
-        scores_list = np.atleast_1d(all_scores[idx]).tolist()
-        for claim_idx, claim in enumerate(question['claims']):
-            claim['learned_scores'] = scores_list[claim_idx]
-
-    return all_scores
-
-
-def _remove_learned_scores_from_claims(dataset, indices: List[int]):
-    """Clean up temporary learned_scores from claims."""
-    for idx in indices:
-        question = dataset.raw_data['data'][idx]
-        for claim in question['claims']:
-            claim.pop('learned_scores', None)
-
-
-def _evaluate_hard_trial(
-    dataset,
-    cal_indices: List[int],
-    pred_indices: List[int],
-    noise_dict: Dict[int, float],
-    quantile: float,
-    beta: float
-) -> Tuple[float, List[int], List[float]]:
-    """Run single hard conformal evaluation trial."""
-    correct = 0
-    sizes = []
-    precisions = []
-
-    for idx in pred_indices:
-        question = dataset.raw_data['data'][idx]
-        noise = noise_dict[idx]
-
-        # Get filtered subgraph
-        U_filt = highest_risk_graph(
-            tau=quantile, noise=noise, question=question,
-            method='simult', beta=beta, score_type='learned_scores',
-            combine_w_graph_features=False, mix_val=0
+        return Metrics(
+            coverage=coverage_count / len(probs) if probs else 0.0,
+            marginal_coverage=marginal_sum / valid_count if valid_count > 0 else 0.0,
+            retention=retention,
+            avg_claims=sum((p > 0.5).sum().item() for p in probs) / len(probs)
         )
 
-        # Check coherent factuality
-        predicted_subgraph = [0] * len(question['claims'])
-        for claim_idx in U_filt:
-            predicted_subgraph[claim_idx] = 1
 
-        graph_annotations_y = question.get('graph_annotations', {}).get('y', [])
-        if _check_coherent_factuality(predicted_subgraph, graph_annotations_y):
-            correct += 1
+# ============================================================================
+# HARD EVALUATION
+# ============================================================================
 
-        sizes.append(len(U_filt))
+class HardEvaluator:
+    """Handles hard conformal evaluation."""
 
-        # Precision
-        correct_claims = {i for i, c in enumerate(question['claims'])
-                         if int(c['manual_annotation']) == 1}
-        precision = len(correct_claims & set(U_filt)) / len(U_filt) if U_filt else 0.0
-        precisions.append(precision)
+    def __init__(self, dataset, noise_dict: Dict[int, float], beta: float):
+        self.dataset = dataset
+        self.noise_dict = noise_dict
+        self.beta = beta
 
-    coverage = correct / len(pred_indices) if pred_indices else 0.0
-    return coverage, sizes, precisions
+    def _inject_scores(self, indices: List[int], model: Optional[nn.Module], score_type: str):
+        """Inject learned scores into claims if model provided."""
+        if model is None:
+            return score_type
 
-
-def validate_hard(
-    model: nn.Module,
-    dataset,
-    cal_indices: List[int],
-    pred_indices: List[int],
-    noise_dict: Dict[int, float],
-    alpha: float,
-    device: torch.device,
-    beta: float = 0.5,
-    n_trials: int = 1
-) -> Dict[str, float]:
-    """
-    Validate using HARD conformal factuality pipeline.
-
-    Provides apples-to-apples comparison with baseline by:
-    1. Using trained model to score claims
-    2. Running hard conformal calibration/prediction
-    3. Evaluating against ground truth graph_annotations
-    """
-    model.eval()
-
-    coverage_list, size_list, precision_list = [], [], []
-
-    for trial in range(n_trials):
+        model.eval()
         with torch.no_grad():
-            # Add learned scores to claims
-            all_scores = _add_learned_scores_to_claims(
-                dataset, cal_indices + pred_indices, model, device
-            )
+            for idx in indices:
+                scores = model(self.dataset.x[idx]['features']).squeeze(-1).cpu().numpy()
+                scores_list = np.atleast_1d(scores).tolist()
+                for claim_idx, claim in enumerate(self.dataset.raw_data['data'][idx]['claims']):
+                    claim['learned_scores'] = scores_list[claim_idx]
+        return 'learned_scores'
+
+    def _cleanup_scores(self, indices: List[int]):
+        """Remove injected scores."""
+        for idx in indices:
+            for claim in self.dataset.raw_data['data'][idx]['claims']:
+                claim.pop('learned_scores', None)
+
+    def evaluate(
+        self,
+        cal_idx: List[int],
+        pred_idx: List[int],
+        alpha: float,
+        model: Optional[nn.Module] = None,
+        score_type: str = "frequency-score",
+        n_trials: int = 1
+    ) -> Dict[str, float]:
+        """Evaluate using hard conformal factuality."""
+        all_coverage, all_sizes, all_precision = [], [], []
+
+        for _ in range(n_trials):
+            # Inject scores
+            st = self._inject_scores(cal_idx + pred_idx, model, score_type)
 
             # Calibration
-            cal_r_scores = [
-                r_score(
-                    dataset.raw_data['data'][idx], noise_dict[idx],
-                    'simult', 'graph', beta=beta, score_type='learned_scores',
-                    combine_w_graph_features=False, mix_val=0
-                )
-                for idx in cal_indices
-            ]
-            quantile = compute_quantile(cal_r_scores, alpha)
+            cal_scores = [r_score(self.dataset.raw_data['data'][i], self.noise_dict[i],
+                                  'simult', 'graph', beta=self.beta, score_type=st)
+                         for i in cal_idx]
+            quantile = compute_quantile(cal_scores, alpha)
 
             # Prediction
-            coverage, sizes, precisions = _evaluate_hard_trial(
-                dataset, cal_indices, pred_indices, noise_dict, quantile, beta
-            )
+            correct = 0
+            for idx in pred_idx:
+                question = self.dataset.raw_data['data'][idx]
+                U_filt = highest_risk_graph(quantile, self.noise_dict[idx], question, 'simult',
+                                           beta=self.beta, score_type=st)
 
-            coverage_list.append(coverage)
-            size_list.extend(sizes)
-            precision_list.extend(precisions)
+                pred_subgraph = [0] * len(question['claims'])
+                for i in U_filt:
+                    pred_subgraph[i] = 1
+
+                if pred_subgraph in question.get('graph_annotations', {}).get('y', []):
+                    correct += 1
+
+                all_sizes.append(len(U_filt))
+                correct_claims = {i for i, c in enumerate(question['claims'])
+                                if int(c['manual_annotation']) == 1}
+                all_precision.append(len(correct_claims & set(U_filt)) / len(U_filt) if U_filt else 0.0)
+
+            all_coverage.append(correct / len(pred_idx) if pred_idx else 0.0)
 
             # Cleanup
-            _remove_learned_scores_from_claims(dataset, list(all_scores.keys()))
+            if model is not None:
+                self._cleanup_scores(cal_idx + pred_idx)
 
-    return {
-        'hard_coverage': np.mean(coverage_list),
-        'hard_coverage_std': np.std(coverage_list),
-        'hard_avg_claims_retained': np.mean(size_list),
-        'hard_set_size_std': np.std(size_list),
-        'hard_precision': np.mean(precision_list),
-        'hard_precision_std': np.std(precision_list)
-    }
-
-
-def evaluate_hard_baseline(
-    data_path: str,
-    alpha: float = 0.03,
-    score_type: str = "frequency-score",
-    seed: int = 42,
-    n_trials: int = 100
-) -> Dict[str, float]:
-    """Evaluate hard conformal baseline using frequency scores."""
-    with open(data_path, "r") as f:
-        data = json.load(f)
-        questions = data.get("data", data) if isinstance(data, dict) else data
-
-    random.seed(seed)
-    np.random.seed(seed)
-    noise = np.random.normal(0, 1, len(questions))
-
-    coverage_list, size_list, precision_list = [], [], []
-
-    for trial in range(n_trials):
-        partition = len(questions) // 2
-        shuffled = copy.deepcopy(questions)
-        random.shuffle(shuffled)
-        cal_set, val_set = shuffled[:partition], shuffled[partition:]
-
-        # Calibration
-        cal_scores = [
-            r_score(q, n, "simult", "graph", beta=0.5, score_type=score_type)
-            for q, n in zip(cal_set, noise[:partition])
-        ]
-        quantile = compute_quantile(cal_scores, alpha)
-
-        # Validation
-        correct, sizes, precisions = 0, [], []
-        for q, n in zip(val_set, noise[partition:]):
-            U_filt = highest_risk_graph(quantile, n, q, "simult", beta=0.5, score_type=score_type)
-
-            predicted_subgraph = [0] * len(q['claims'])
-            for idx in U_filt:
-                predicted_subgraph[idx] = 1
-
-            graph_annotations_y = q.get('graph_annotations', {}).get('y', [])
-            if _check_coherent_factuality(predicted_subgraph, graph_annotations_y):
-                correct += 1
-
-            sizes.append(len(U_filt))
-
-            correct_claims = {i for i, c in enumerate(q['claims']) if int(c['manual_annotation']) == 1}
-            precision = len(correct_claims & set(U_filt)) / len(U_filt) if U_filt else 0.0
-            precisions.append(precision)
-
-        coverage_list.append(correct / len(val_set))
-        size_list.extend(sizes)
-        precision_list.extend(precisions)
-
-    return {
-        'model_name': 'Hard Baseline',
-        'alpha': alpha,
-        'coverage': np.mean(coverage_list),
-        'coverage_std': np.std(coverage_list),
-        'avg_claims_retained': np.mean(size_list),
-        'set_size_std': np.std(size_list),
-        'precision': np.mean(precision_list),
-        'precision_std': np.std(precision_list)
-    }
+        return {
+            'hard_coverage': np.mean(all_coverage),
+            'hard_coverage_std': np.std(all_coverage),
+            'hard_avg_claims_retained': np.mean(all_sizes),
+            'hard_set_size_std': np.std(all_sizes),
+            'hard_precision': np.mean(all_precision),
+            'hard_precision_std': np.std(all_precision)
+        }
 
 
 # ============================================================================
 # TRAINING
 # ============================================================================
 
-def train_epoch(
-    model: nn.Module,
-    dataset,
-    indices: List[int],
-    noise_dict: Dict[int, float],
-    optimizer: optim.Optimizer,
-    alpha: float,
-    hyperparams: Dict,
-    device: torch.device,
-    cal_ratio: float = 0.5
-) -> Tuple[float, float]:
-    """Train for one epoch."""
-    model.train()
+class Trainer:
+    """Conformal model trainer."""
 
-    cal_idx, pred_idx = split_indices(indices, cal_ratio=cal_ratio)
-    X_cal, Y_cal, noise_cal = get_data_batch(dataset, cal_idx, noise_dict)
-    X_pred, Y_pred, noise_pred = get_data_batch(dataset, pred_idx, noise_dict)
+    def __init__(self, model: nn.Module, optimizer: optim.Optimizer, scheduler,
+                 hparams: Dict, debugger: Optional[TrainingDebugger] = None):
+        self.model = model
+        self.optimizer = optimizer
+        self.scheduler = scheduler
+        self.hp = hparams  # Shorter name
+        self.debugger = debugger
 
-    soft_probs, _ = run_cal_pred_pipeline(
-        model, X_cal, Y_cal, noise_cal, X_pred, Y_pred, noise_pred, alpha, hyperparams
-    )
+    def _cal_pred(self, X_cal, Y_cal, noise_cal, X_pred, noise_pred, alpha):
+        """Calibrate and predict (shared logic)."""
+        tau = calibrate(X_cal, Y_cal, noise_cal, self.model, alpha,
+                       C=self.hp['C'], beta_mix=self.hp['beta_mix'], beta=self.hp['beta'],
+                       temp=self.hp['temp'], gamma=self.hp['gamma'], lambda_=self.hp['lambda_'])
+        probs = predict(X_pred, noise_pred, self.model, tau,
+                       C=self.hp['C'], beta_mix=self.hp['beta_mix'],
+                       temp=self.hp['temp'], gamma=self.hp['gamma'])
+        return probs, tau
 
-    loss = compute_soft_retention_loss(soft_probs, Y_pred, reduction='mean')
-
-    optimizer.zero_grad()
-    loss.backward()
-    torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
-    optimizer.step()
-
-    with torch.no_grad():
-        metrics = compute_metrics(soft_probs, Y_pred, dataset, pred_idx)
-
-    return loss.item(), metrics['retention']
-
-
-def validate(
-    model: nn.Module,
-    dataset,
-    indices: List[int],
-    noise_dict: Dict[int, float],
-    alpha: float,
-    hyperparams: Dict,
-    device: torch.device,
-    cal_ratio: float = 0.5
-) -> Dict[str, float]:
-    """Validate model by splitting indices into cal/pred."""
-    model.eval()
-
-    with torch.no_grad():
-        cal_idx, pred_idx = split_indices(indices, cal_ratio=cal_ratio)
+    def train_epoch(self, dataset, indices, noise_dict, alpha, cal_ratio, device):
+        """Train one epoch."""
+        self.model.train()
+        cal_idx, pred_idx = split_indices(indices, cal_ratio)
         X_cal, Y_cal, noise_cal = get_data_batch(dataset, cal_idx, noise_dict)
         X_pred, Y_pred, noise_pred = get_data_batch(dataset, pred_idx, noise_dict)
 
-        soft_probs, _ = run_cal_pred_pipeline(
-            model, X_cal, Y_cal, noise_cal, X_pred, Y_pred, noise_pred, alpha, hyperparams
-        )
+        probs, _ = self._cal_pred(X_cal, Y_cal, noise_cal, X_pred, noise_pred, alpha)
+        loss = compute_soft_retention_loss(probs, Y_pred, reduction='mean')
 
-        loss = compute_soft_retention_loss(soft_probs, Y_pred, reduction='mean')
-        metrics = compute_metrics(soft_probs, Y_pred, dataset, pred_idx)
-        metrics['loss'] = loss.item()
+        self.optimizer.zero_grad()
+        loss.backward()
+        torch.nn.utils.clip_grad_norm_(self.model.parameters(), max_norm=1.0)
+        self.optimizer.step()
 
-    return metrics
+        return loss.item()
+
+    def validate(self, dataset, indices, noise_dict, alpha, cal_ratio, device):
+        """Validate model."""
+        self.model.eval()
+        with torch.no_grad():
+            cal_idx, pred_idx = split_indices(indices, cal_ratio)
+            X_cal, Y_cal, noise_cal = get_data_batch(dataset, cal_idx, noise_dict)
+            X_pred, Y_pred, noise_pred = get_data_batch(dataset, pred_idx, noise_dict)
+
+            probs, _ = self._cal_pred(X_cal, Y_cal, noise_cal, X_pred, noise_pred, alpha)
+            loss = compute_soft_retention_loss(probs, Y_pred, reduction='mean')
+            metrics = Metrics.from_soft(probs, Y_pred, dataset, pred_idx)
+            metrics.loss = loss.item()
+
+        return metrics
+
+    def fit(self, dataset, train_idx, val_idx, noise_dict, n_epochs, alpha, cal_ratio,
+            device, patience=10):
+        """Train with early stopping."""
+        best_loss, best_state, best_epoch, p = float('inf'), None, 0, 0
+
+        for epoch in range(n_epochs):
+            train_loss = self.train_epoch(dataset, train_idx, noise_dict, alpha, cal_ratio, device)
+            val_metrics = self.validate(dataset, val_idx, noise_dict, alpha, cal_ratio, device)
+            self.scheduler.step(val_metrics.loss)
+
+            if self.debugger and (epoch % 5 == 0 or epoch == n_epochs - 1):
+                self.debugger.epoch_progress(epoch, n_epochs, train_loss, val_metrics.loss,
+                                            val_metrics.coverage, val_metrics.marginal_coverage,
+                                            val_metrics.avg_claims)
+
+            if val_metrics.loss < best_loss:
+                best_loss, best_state, best_epoch, p = val_metrics.loss, {k: v.clone() for k, v in self.model.state_dict().items()}, epoch, 0
+            else:
+                p += 1
+                if p >= patience:
+                    if self.debugger:
+                        self.debugger.early_stopping(epoch, p)
+                    break
+
+        if best_state:
+            self.model.load_state_dict(best_state)
+        return best_state, best_epoch
 
 
-def _print_results(metrics: Dict, prefix: str, target_coverage: float = None):
-    """Pretty print evaluation results."""
-    print(f"\n{prefix} Results:")
-    print(f"  Coverage: {metrics.get('coverage', metrics.get('hard_coverage', 0)):.3f}", end='')
-    if target_coverage:
-        print(f" (target: {target_coverage:.3f})")
-    else:
-        print()
-    print(f"  Claims Retained: {metrics.get('avg_claims_retained', metrics.get('hard_avg_claims_retained', 0)):.3f}")
-    if 'hard_precision' in metrics:
-        print(f"  Precision: {metrics['hard_precision']:.3f}")
-    if 'loss' in metrics:
-        print(f"  Loss: {metrics['loss']:.4f}")
-
+# ============================================================================
+# API
+# ============================================================================
 
 def train_conformal_scorer(
     data_path: str,
@@ -407,120 +258,114 @@ def train_conformal_scorer(
     val_ratio: float = 0.15,
     verbose: bool = True
 ) -> Tuple[nn.Module, Dict[str, float]]:
-    """Full training pipeline for conformal scorer.
-    Safe version: uses in-memory checkpoints (no .pt files written).
     """
+    Train a conformal scorer model.
 
-    # ------------------------------------------------------------------
+    Returns:
+        (trained_model, metrics_dict)
+    """
     # Setup
-    # ------------------------------------------------------------------
     set_seed(seed)
     device = torch.device(device)
-    use_cols = use_cols or ['frequency-score']
+    debugger = TrainingDebugger(enabled=verbose)
 
-    dataset = Reasoning_Graph_Dataset(data_path, use_cols=use_cols)
+    # Data
+    dataset = Reasoning_Graph_Dataset(data_path, use_cols or ['frequency-score'])
     noise_dict = {i: np.random.normal(0, 1) for i in range(len(dataset))}
     train_idx, val_idx, test_idx = split_dataset(dataset, train_ratio, val_ratio, seed)
 
     if verbose:
         print(f"Splits: train={len(train_idx)}, val={len(val_idx)}, test={len(test_idx)}")
 
-    # ------------------------------------------------------------------
-    # Model, optimizer, scheduler
-    # ------------------------------------------------------------------
+    # Model
     feature_dim = dataset.x[0]['features'].shape[1]
     model = (model_class or LogisticClaimScorer)(feature_dim).to(device)
     optimizer = optim.Adam(model.parameters(), lr=lr)
-    scheduler = optim.lr_scheduler.ReduceLROnPlateau(
-        optimizer, mode='min', factor=0.5, patience=5
-    )
+    scheduler = optim.lr_scheduler.ReduceLROnPlateau(optimizer, mode='min', factor=0.5, patience=5)
 
-    if verbose:
-        print(f"\nTraining: {n_epochs} epochs, α={alpha}, lr={lr}\n")
+    # Train
+    if debugger:
+        debugger.training_start(n_epochs, alpha, lr, hyperparams)
 
-    # ------------------------------------------------------------------
-    # Training loop with in-memory best checkpoint
-    # ------------------------------------------------------------------
-    best_val_loss = float('inf')
-    best_state = None
-    patience, max_patience = 0, 10
+    trainer = Trainer(model, optimizer, scheduler, hyperparams, debugger)
+    best_state, best_epoch = trainer.fit(dataset, train_idx, val_idx, noise_dict,
+                                         n_epochs, alpha, cal_ratio, device)
 
-    for epoch in range(n_epochs):
-        train_loss, _ = train_epoch(
-            model, dataset, train_idx, noise_dict, optimizer, alpha, hyperparams, device, cal_ratio
-        )
+    if debugger:
+        debugger.training_complete(best_epoch, n_epochs)
 
-        val_metrics = validate(
-            model, dataset, val_idx, noise_dict, alpha, hyperparams, device, cal_ratio
-        )
-        scheduler.step(val_metrics['loss'])
+    # Hard evaluation
+    if debugger:
+        debugger.hard_validation_start(1, hyperparams.get('beta_mix', 0.5), 1 - alpha)
 
-        if verbose and (epoch % 5 == 0 or epoch == n_epochs - 1):
-            print(
-                f"Epoch {epoch:3d} | "
-                f"Loss: {train_loss:.4f}/{val_metrics['loss']:.4f} | "
-                f"Cov: {val_metrics['coverage']:.3f} "
-                f"(marg: {val_metrics['marginal_coverage']:.3f}) | "
-                f"Size: {val_metrics['avg_claims_retained']:.2f}"
-            )
+    evaluator = HardEvaluator(dataset, noise_dict, hyperparams.get('beta_mix', 0.5))
+    hard_metrics = evaluator.evaluate(val_idx, test_idx, alpha, model=model, n_trials=1)
 
-        # Early stopping & best state tracking
-        if val_metrics['loss'] < best_val_loss:
-            best_val_loss = val_metrics['loss']
-            best_state = {k: v.clone() for k, v in model.state_dict().items()}
-            patience = 0
-        else:
-            patience += 1
-            if patience >= max_patience:
-                if verbose:
-                    print(f"Early stopping at epoch {epoch}")
-                break
+    if debugger:
+        debugger.hard_validation_results(hard_metrics['hard_coverage'],
+                                         hard_metrics['hard_avg_claims_retained'],
+                                         hard_metrics['hard_precision'], 1 - alpha)
 
-    # Restore best weights in memory
-    if best_state is not None:
-        model.load_state_dict(best_state)
-    else:
-        print("⚠️ Warning: no best state recorded; returning last model.")
+    # Soft evaluation (reference)
+    soft_metrics = trainer.validate(dataset, test_idx, noise_dict, alpha, 0.5, device)
 
-    model.eval()
+    if debugger:
+        debugger.soft_validation_results(soft_metrics.coverage, soft_metrics.avg_claims,
+                                         soft_metrics.loss)
 
-    # ------------------------------------------------------------------
-    # Hard validation (primary)
-    # ------------------------------------------------------------------
-    if verbose:
-        print(f"\n{'='*60}")
-        print("HARD CONFORMAL VALIDATION (Apples-to-Apples Comparison)")
-        print(f"{'='*60}")
+    return model, {**soft_metrics.to_dict(), **hard_metrics}
 
-    hard_metrics = validate_hard(
-        model, dataset, val_idx, test_idx, noise_dict, alpha, device,
-        beta=hyperparams.get('beta_mix', 0.5), n_trials=1
-    )
 
-    if verbose:
-        _print_results(hard_metrics, "HARD Pipeline", target_coverage=1 - alpha)
-        if hard_metrics['hard_coverage'] >= (1 - alpha):
-            print(f"  ✓ Coverage guarantee MET ({hard_metrics['hard_coverage']:.3f} ≥ {1 - alpha:.3f})")
-        else:
-            print(f"  ✗ Coverage guarantee NOT MET ({hard_metrics['hard_coverage']:.3f} < {1 - alpha:.3f})")
+def evaluate_hard_baseline(
+    data_path: str,
+    alpha: float = 0.03,
+    score_type: str = "frequency-score",
+    seed: int = 42,
+    n_trials: int = 100,
+    beta: float = 0.5
+) -> Dict[str, float]:
+    """Evaluate hard conformal baseline."""
+    # Load data
+    with open(data_path, "r") as f:
+        data = json.load(f)
+    questions = data.get("data", data) if isinstance(data, dict) else data
 
-    # ------------------------------------------------------------------
-    # Soft validation (for reference)
-    # ------------------------------------------------------------------
-    with torch.no_grad():
-        X_cal, Y_cal, noise_cal = get_data_batch(dataset, val_idx, noise_dict)
-        X_pred, Y_pred, noise_pred = get_data_batch(dataset, test_idx, noise_dict)
+    # Create temporary dataset-like object
+    class TempDataset:
+        def __init__(self, questions):
+            self.raw_data = {'data': questions}
 
-        soft_probs, _ = run_cal_pred_pipeline(
-            model, X_cal, Y_cal, noise_cal, X_pred, Y_pred, noise_pred, alpha, hyperparams
-        )
+    dataset = TempDataset(questions)
 
-        loss = compute_soft_retention_loss(soft_probs, Y_pred, reduction='mean')
-        soft_metrics = compute_metrics(soft_probs, Y_pred, dataset, test_idx)
-        soft_metrics['loss'] = loss.item()
+    # Random split and noise
+    random.seed(seed)
+    np.random.seed(seed)
+    noise_dict = {i: np.random.normal(0, 1) for i in range(len(questions))}
 
-    if verbose:
-        _print_results(soft_metrics, "SOFT Pipeline (for reference)")
-        print(f"{'='*60}\n")
+    # Run evaluation trials
+    all_coverage, all_sizes, all_precision = [], [], []
 
-    return model, {**soft_metrics, **hard_metrics}
+    for _ in range(n_trials):
+        indices = list(range(len(questions)))
+        random.shuffle(indices)
+        mid = len(indices) // 2
+        cal_idx, pred_idx = indices[:mid], indices[mid:]
+
+        evaluator = HardEvaluator(dataset, noise_dict, beta)
+        metrics = evaluator.evaluate(cal_idx, pred_idx, alpha, model=None,
+                                     score_type=score_type, n_trials=1)
+
+        all_coverage.append(metrics['hard_coverage'])
+        all_sizes.append(metrics['hard_avg_claims_retained'])
+        all_precision.append(metrics['hard_precision'])
+
+    return {
+        'model_name': 'Hard Baseline',
+        'alpha': alpha,
+        'coverage': np.mean(all_coverage),
+        'coverage_std': np.std(all_coverage),
+        'avg_claims_retained': np.mean(all_sizes),
+        'set_size_std': np.std(all_sizes),
+        'precision': np.mean(all_precision),
+        'precision_std': np.std(all_precision)
+    }

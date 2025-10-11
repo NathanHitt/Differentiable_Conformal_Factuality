@@ -1,7 +1,6 @@
 import sys
 import os
 sys.path.append(os.path.abspath(os.path.join(os.getcwd(), '..')))
-from src.cal_pred_loss import *
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -10,7 +9,6 @@ from typing import Dict, List, Tuple
 import numpy as np
 import random
 import math
-import torchsort
 
 def compute_quantile(scores, alpha):
     n = len(scores)
@@ -24,26 +22,6 @@ def compute_quantile(scores, alpha):
         return -1000
 
     return -scores[index]
-
-def soft_quantile(x, alpha, regularization_strength=1e-4):
-    """Match hard quantile formula: ceil((n+1)*(1-alpha))"""
-    if x.ndim == 1:
-        x = x.unsqueeze(0)
-    
-    n = x.size(1)
-    # Match your hard quantile formula
-    target_index = np.ceil((n + 1) * (1 - alpha)) - 1  # 0-indexed
-    
-    # Soft sort
-    x_sorted = torchsort.soft_sort(x, regularization_strength=regularization_strength)
-    
-    # Soft indexing with very sharp selection
-    indices = torch.arange(n, dtype=torch.float32, device=x.device)
-    sigma = 0.5
-    weights = torch.exp(-((indices - target_index) / sigma) ** 2)
-    weights = weights / weights.sum()
-    
-    return (weights * x_sorted[0]).sum()
 
 def set_seed(seed: int):
     """Set all random seeds."""

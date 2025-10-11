@@ -25,7 +25,7 @@ ALPHAS = [0.02, 0.03, 0.05, 0.10, 0.20]      # Target error levels (1 - coverage
 N_WORKERS = 6                          # Number of parallel jobs (set <= CPU cores)
 SAVE_MODELS = False                    # Skip saving models to speed up test
 EVAL_BASELINE = True                   # Evaluate baseline (hard frequency scorer)
-BASELINE_TRIALS = 100                  # Fewer trials for quick testing
+BASELINE_TRIALS = 100                  # 100 Trials for Robust Testing
 OUTPUT_DIR = "./results"               # Directory to save outputs
 
 
@@ -43,7 +43,7 @@ FEATURE_COLS = [
 
 BASE_HPARAMS = {
     'C': 6.0,
-    'beta_mix': 1.0,
+    'beta_mix': 1.0, # No beta mixing in soft version of scores helps logistic regresion learn cleaner
     'temp': 0.1,
     'beta': 20,
     'gamma': 1.0,

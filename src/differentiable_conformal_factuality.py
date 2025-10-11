@@ -1,102 +1,162 @@
+"""
+Differentiable Coherent Factuality
+
+This module implements a fully differentiable approximation of Coherent Factuality
+for LLM outputs with reasoning structure, enabling gradient-based optimization of
+claim scoring functions while preserving conformal prediction guarantees.
+
+All functions accept an optional `debugger` parameter (FactualityDebugger instance)
+for detailed logging.
+
+Usage:
+    from src.debugger import FactualityDebugger
+
+    # Create debugger (enabled=True for debug output)
+    debugger = FactualityDebugger(enabled=True)
+
+    # Calibration
+    tau = calibrate(X_cal, Y_cal, noise_cal, scorer, alpha=0.1, debugger=debugger)
+
+    # Prediction
+    probs = predict(X_test, noise_test, scorer, tau, debugger=debugger)
+
+    # Loss for training
+    loss = compute_soft_retention_loss(probs, Y_test, debugger=debugger)
+"""
+
 import torch
 import torch.nn as nn
 import numpy as np
-import matplotlib.pyplot as plt
-from torch.utils.data import Dataset, DataLoader
-from sklearn import datasets
-#import torchsort
-from sklearn.model_selection import train_test_split
-from torch.utils.data import TensorDataset
-import json
 import networkx as nx
 from typing import Dict, List, Any, Tuple
+from .debugger import FactualityDebugger
+import torchsort
 
 
-def soft_keep(scores: torch.Tensor, tau_list: torch.Tensor, temp: float = 0.2) -> torch.Tensor:
+def soft_keep(
+    scores: torch.Tensor,
+    tau_list: torch.Tensor,
+    temp: float = 0.2,
+    debugger: FactualityDebugger | None = None
+) -> torch.Tensor:
     """
-    risk:   [n]
-    tau_list: [T]
-    returns:  [n, T] soft keep probs for each node vs each tau
+    Sigmoid-smoothed threshold filtering.
+
+    Args:
+        scores: [n] risk scores
+        tau_list: [T] threshold values
+        temp: temperature for sigmoid smoothness
+        debugger: optional debugger instance
+
+    Returns:
+        [n, T] soft keep probabilities for each node vs each tau
     """
     risk = scores
     margin = tau_list[None, :] - risk[:, None]
     result = torch.sigmoid(margin / temp)
+
+    if debugger:
+        debugger.soft_keep(risk, tau_list, temp, margin, result)
+
     return result
 
+
 def ancestor_coherence(
-    scores: torch.Tensor, 
-    ancestors: torch.Tensor, 
-    gamma: float = 1.0,  # NEW: decay factor
-    eps: float = 1e-9
+    scores: torch.Tensor,
+    ancestors: torch.Tensor,
+    gamma: float = 1.0,
+    eps: float = 1e-9,
+    debugger: FactualityDebugger | None = None
 ) -> torch.Tensor:
     """
     Enforce ancestor coherence with optional decay.
+
     Args:
         scores: [n, T] per-node keep probs at each τ
         ancestors: [n, n] bool/int ancestor matrix
-        gamma: decay factor for ancestor influence
-               γ=1.0: full geometric mean (current behavior)
-               γ=0.0: ignore ancestors (only use self)
-               γ>1.0: amplify ancestor influence
+        gamma: decay factor (1.0=full, 0.0=none, >1.0=amplified)
+        eps: epsilon for numerical stability
+        debugger: optional debugger instance
+
     Returns:
-        log_coherent: [n, T]
+        log_coherent: [n, T] log-space coherence-adjusted probabilities
     """
     n, T = scores.shape
     log_scores = torch.log(scores + eps)
-    
+
     ancestor_with_self = ancestors | torch.eye(n, dtype=torch.bool, device=ancestors.device)
-    
+
     # Weight matrix: ancestors get gamma, self gets 1.0
     weights = ancestor_with_self.float() * gamma
     weights[torch.arange(n), torch.arange(n)] = 1.0
-    
+
     # Normalize per column
     weights = weights / (weights.sum(dim=0, keepdim=True) + eps)
-    
-    # No sequential dependency - just weighted average of original scores
+
+    # Weighted average of original scores
     log_coherent = weights.T @ log_scores
 
+    if debugger:
+        debugger.ancestor_coherence(scores, ancestors, gamma, eps, weights, log_scores, log_coherent)
+
     return log_coherent
-    
+
 
 def size_invariant_validity_negatives(
     log_coherent: torch.Tensor,
     labels: torch.Tensor,
-    eps: float = 1e-6
+    eps: float = 1e-6,
+    debugger: FactualityDebugger | None = None
 ) -> torch.Tensor:
     """
     Validity on negatives (log-space).
-    Returns log Q_τ over the τ grid: shape [T], each ≤ 0.
+
+    Args:
+        log_coherent: [n, T] log coherence probabilities
+        labels: [n] binary labels
+        eps: epsilon for numerical stability
+        debugger: optional debugger instance
+
+    Returns:
+        log Q_τ over the τ grid: shape [T], each ≤ 0
     """
     neg_mask = (labels == 0).float().unsqueeze(1)  # [n, 1]
     N_neg = neg_mask.sum().clamp(min=1.0)
     probs = log_coherent.exp().clamp(max=1.0 - eps)
     log_terms = torch.log1p(-probs) * neg_mask     # log(1 - p)
     logQ = log_terms.sum(dim=0) / N_neg            # [T], ≤ 0
+
+    if debugger:
+        debugger.validity_negatives(log_coherent, labels, eps, N_neg.item(), probs, log_terms, logQ)
+
     return logQ
 
-# -------------------------------
-# NEW: violation from logQ = 1 - normalize(logQ)
-# -------------------------------
 
 def violation_from_logQ(
-    log_validity: torch.Tensor,  # [T], each ≤ 0
-    eps: float = 1e-12
+    log_validity: torch.Tensor,
+    eps: float = 1e-12,
+    debugger: FactualityDebugger | None = None
 ) -> torch.Tensor:
     """
-    Transform log-validity into an increasing 'violation' curve without accumulation:
-        1) Normalize logQ to [0,1]
-        2) Take complement: V = 1 - normalize(logQ)
+    Transform log-validity into an increasing 'violation' curve.
+
+    Args:
+        log_validity: [T] log validity scores (each ≤ 0)
+        eps: epsilon for numerical stability
+        debugger: optional debugger instance
+
     Returns:
-        V: [T] in [0,1], increasing with τ in expectation.
+        V: [T] in [0,1], increasing with τ in expectation
     """
     z = log_validity
     z_min = torch.min(z)
     z_max = torch.max(z)
-    # normalize to [0,1] (handles degenerate ranges robustly)
     z_hat = (z - z_min) / (z_max - z_min + eps)
     V = 1.0 - z_hat
-    
+
+    if debugger:
+        debugger.violation_from_logQ(log_validity, eps, z_min.item(), z_max.item(), z_hat, V)
+
     return V
 
 
@@ -104,40 +164,65 @@ def soft_supremum_from_violation(
     tau_list: torch.Tensor,
     V: torch.Tensor,
     beta: float = 8.0,
-    lambda_: float = 1.0,  # NEW: violation penalty weight
+    lambda_: float = 1.0,
     eps: float = 1e-12,
-    debug: bool = False
+    debugger: FactualityDebugger | None = None
 ):
     """
     Soft supremum with trade-off between high τ and low violation.
+
     Args:
-        lambda_: weight for violation penalty
-                 λ=1.0: balanced (current behavior)
-                 λ>1.0: prefer lower violation (more conservative)
-                 λ<1.0: prefer higher τ (more aggressive)
+        tau_list: [T] tau grid values
+        V: [T] violation scores
+        beta: softmax sharpness (higher = sharper, closer to hard max)
+        lambda_: violation penalty weight (>1.0=conservative, <1.0=aggressive)
+        eps: epsilon for numerical stability
+        debugger: optional debugger instance
+
+    Returns:
+        tau_tilde: soft threshold (weighted average)
+        pi: soft weights over tau grid
     """
     norm = lambda z: (z - z.min()) / (z.max() - z.min() + eps)
     tau_hat = norm(tau_list)
-    V_hat = norm(V)  # Also normalize V for fair weighting
-    
+    V_hat = norm(V)
+
     s = tau_hat - lambda_ * V_hat
     pi = torch.softmax(beta * s, dim=0)
     tau_tilde = (pi * tau_list).sum()
-    
-    if debug:
-        print(f"\n=== DEBUG soft_supremum (λ={lambda_:.2f}) ===")
-        print(f"tau_hat: {tau_hat}")
-        print(f"V_hat: {V_hat}")
-        print(f"s = τ_hat - {lambda_:.2f}*V_hat: {s}")
-        print(f"pi: {pi}")
-        print(f"tau_tilde: {tau_tilde}")
-    
+
+    if debugger:
+        debugger.soft_supremum(tau_list, V, beta, lambda_, eps, tau_hat, V_hat, s, pi, tau_tilde)
+
     return tau_tilde, pi
 
 
+def compute_risk(
+    scores: torch.Tensor,
+    adj: torch.Tensor,
+    C: float = 6.0,
+    beta_mix: float = 0.0,
+    scalar_noise: float | None = None,
+    debugger: FactualityDebugger | None = None
+) -> torch.Tensor:
+    """
+    Compute risk scores from model scores.
 
-def compute_risk(scores, adj, scalar_noise, C, beta_mix):
+    Args:
+        scores: [n] model scores for each claim
+        adj: [n, n] adjacency matrix (parent->child)
+        C: constant for risk transformation (risk = C - score)
+        beta_mix: mixing parameter for descendant median (0.0 = no mixing)
+        scalar_noise: optional additive noise to risk
+        debugger: optional debugger instance
+
+    Returns:
+        risk: [n] risk scores
+    """
     risk = C - scores
+    initial_risk = risk.clone()
+    node_details = []
+
     if beta_mix > 0:
         n = risk.numel()
         r2 = risk.clone()
@@ -146,128 +231,401 @@ def compute_risk(scores, adj, scalar_noise, C, beta_mix):
             if desc.numel() > 0:
                 med = risk[desc].median()
                 r2[i] = (1 - beta_mix) * risk[i] + beta_mix * med
+                if debugger:
+                    node_details.append({
+                        'node': i,
+                        'descendants': desc.tolist(),
+                        'median': med.item(),
+                        'old_risk': risk[i].item(),
+                        'new_risk': r2[i].item()
+                    })
+        risk_after_mix = r2.clone()
         risk = r2
+    else:
+        risk_after_mix = None
 
     if scalar_noise is not None:
         risk = risk + float(scalar_noise)
 
+    if debugger:
+        debugger.compute_risk(scores, C, beta_mix, scalar_noise, initial_risk, risk_after_mix, risk, node_details if node_details else None)
+
     return risk
 
 
-def build_nonneg_tau(
-    scores: torch.Tensor,
-    adj: torch.Tensor,
-    *,
-    C: float = 6.0,
-    beta_mix: float = 0.0,
-    scalar_noise: float | None = None,
+def build_tau_grid(
+    risk: torch.Tensor,
     margin: float = 20.0,
-    debug: bool = False
-):
-    device = scores.device
+    debugger: FactualityDebugger | None = None
+) -> torch.Tensor:
+    """
+    Build tau grid from risk scores.
 
-    if debug:
-        print("\n=== DEBUG build_nonneg_tau ===")
-        print("Raw input scores:", scores.tolist())
-        print("Adjacency matrix shape:", adj.shape)
+    Args:
+        risk: [n] risk scores for each claim
+        margin: margin to add to min/max risk values
+        debugger: optional debugger instance
 
-    risk = compute_risk(scores=scores, adj = adj, scalar_noise=scalar_noise, C = C, beta_mix= beta_mix)
-
-    # Detach before unique to prevent gradient flow
+    Returns:
+        tau_list: [T] sorted tau values forming the grid
+    """
+    # NOTE: We detach to prevent gradient flow through unique operation, which is not differentiable
+    # However, tau_min and tau_max still have gradients
     tau_unique = torch.unique(risk.detach(), sorted=True)
     tau_min = risk.min() - margin
     tau_max = risk.max() + margin
     tau_list = torch.cat([tau_min.view(1), tau_unique, tau_max.view(1)], dim=0)
 
-    if debug:
-        print("Tau grid (with sentinels):", tau_list.tolist())
-        print("=== END DEBUG build_nonneg_tau ===\n")
+    if debugger:
+        debugger.build_tau_grid(risk, margin, tau_unique, tau_min.item(), tau_max.item(), tau_list)
 
-    return risk, tau_list
+    return tau_list
+
 
 # -------------------------------
-# UPDATED: main pipeline (no cumulative hazard)
+# Calibration and Prediction
 # -------------------------------
 
-def run_soft_supremum_pipeline(
-    x,                           # dict: x['ancestors'] [n,n]; (x['features'] if using model)
-    y: torch.Tensor,             # [n] labels in {0,1}
-    tau_list: torch.Tensor | None = None,
-    *,
-    model=None,
+def compute_nonconformity_score(
+    x: Dict[str, Any],
+    y: torch.Tensor,
+    noise_val: float,
+    scorer: nn.Module,
     C: float = 6.0,
     beta_mix: float = 0.0,
-    scalar_noise: float | None = None,
+    margin: float = 20.0,
     temp: float = 0.2,
-    beta: float = 8.0,           # softmax sharpness
-    gamma=1.0,      # NEW: ancestor decay
-    lambda_=1.0,    # NEW: violation penalty
+    beta: float = 8.0,
+    gamma: float = 1.0,
+    lambda_: float = 1.0,
     eps_keep: float = 1e-8,
     eps_val: float = 1e-6,
-    debug: bool = False,
+    eps_violation: float = 1e-12,
+    debugger: FactualityDebugger | None = None,
     debug_probs: bool = False,
-):
-    """Differentiable approximation using V := 1 - normalize(log Q_τ)."""
+    return_cache: bool = False
+) -> torch.Tensor | Tuple[torch.Tensor, Dict]:
+    """
+    Compute nonconformity score for one example (differentiable soft supremum pipeline).
+
+    This is the core differentiable approximation of Coherent Factuality:
+    1. Score nodes with model
+    2. Compute risk values
+    3. Build tau grid
+    4. Soft keep probabilities
+    5. Ancestor coherence
+    6. Validity on negatives
+    7. Violation measure
+    8. Soft supremum → nonconformity score
+
+    Args:
+        x: dict containing 'ancestors' [n,n], 'adj' [n,n], 'features' [n,m]
+        y: [n] labels in {0,1}
+        noise_val: scalar noise to add to risk
+        scorer: neural network model
+        C: constant for risk transformation
+        beta_mix: mixing parameter for descendant median
+        margin: margin for tau grid bounds
+        temp: temperature for soft keep sigmoid
+        beta: softmax sharpness for soft supremum
+        gamma: ancestor decay factor
+        lambda_: violation penalty weight
+        eps_keep: epsilon for ancestor coherence log stability
+        eps_val: epsilon for validity negatives
+        eps_violation: epsilon for violation computation
+        debugger: optional debugger instance
+        debug_probs: if True, also print probability-space values
+        return_cache: if True, return (tau_tilde, cache) instead of just tau_tilde
+
+    Returns:
+        tau_tilde: scalar nonconformity score (soft threshold)
+        cache (optional): dict of intermediate values if return_cache=True
+    """
     ancestors = x['ancestors']
     device = ancestors.device if torch.is_tensor(ancestors) else torch.device('cpu')
     ancestors = torch.as_tensor(ancestors, device=device)
     y = y.to(device)
 
+    if debugger:
+        debugger.nonconformity_score_start(noise_val, C, beta_mix, margin, temp, beta, gamma, lambda_, eps_keep, eps_val, eps_violation)
+
     # Get scores from model
-    scores = model.forward(x['features'])
+    scores = scorer.forward(x['features'])
     scores = scores.to(device).float()
 
-    # Build risk & τ-grid
-    risk, tau_built = build_nonneg_tau(
-        scores, torch.tensor(x['adj']), 
-        C=C, beta_mix=beta_mix, scalar_noise=scalar_noise
-    )
-    if tau_list is None:
-        tau_list = tau_built
+    # Compute risk
+    adj = torch.as_tensor(x['adj'], device=device)
+    risk = compute_risk(scores, adj, C, beta_mix, noise_val, debugger)
 
+    # Build tau grid
+    tau_list = build_tau_grid(risk, margin, debugger)
     tau_list = tau_list.to(device).sort().values
 
     # (1) soft keep
-    p_keep = soft_keep(risk, tau_list, temp=temp)
+    p_keep = soft_keep(risk, tau_list, temp, debugger)
 
-    # (2) ancestor coherence with gamma
-    log_coherent = ancestor_coherence(p_keep, ancestors, gamma=gamma, eps=eps_keep)
+    # (2) ancestor coherence
+    log_coherent = ancestor_coherence(p_keep, ancestors, gamma, eps_keep, debugger)
 
     # (3) validity on negatives
-    log_validity = size_invariant_validity_negatives(log_coherent, y, eps=eps_val)
+    log_validity = size_invariant_validity_negatives(log_coherent, y, eps_val, debugger)
 
     # (4) violation
-    V = violation_from_logQ(log_validity)
+    V = violation_from_logQ(log_validity, eps_violation, debugger)
 
-    # (5) soft supremum with lambda_
-    tau_tilde, pi = soft_supremum_from_violation(tau_list, V, beta=beta, lambda_=lambda_)
+    # (5) soft supremum
+    tau_tilde, pi = soft_supremum_from_violation(tau_list, V, beta, lambda_, eps_violation, debugger)
 
-    tau_risk = tau_tilde.item()          # risk units
-    t_score  = C - tau_risk              # boundary in score units
+    if debugger:
+        tau_risk = tau_tilde.item()
+        t_score = C - tau_risk
+        debugger.nonconformity_score_summary(risk, tau_list, tau_risk, t_score, C)
 
-    if debug:
-        print("=== DEBUG: soft-supremum pipeline (1 - normalized logQ) ===")
-        for idx, val in enumerate(risk):
-            print(f"  Claim {idx}: final_risk={val.item():.4f}")
-        print(f"\nTau list [T]:\n{tau_list}")
-        print(f"Soft keep p_keep [n,T]:\n{p_keep}")
-        print(f"Log coherent [n,T]:\n{log_coherent}")
-        print(f"log_validity = log Q_τ [T] (≤0):\n{log_validity}")
-        print(f"Violation V = 1 - normalize(log Q_τ) [T]:\n{V}")
-        print(f"Soft weights pi [T]:\n{pi}")
-        print("Soft supremum (risk τ):", tau_risk)
-        print("Soft boundary (score t):", t_score)
+    if debug_probs and debugger:
+        p_coherent = log_coherent.exp().clamp(max=1.0 - 1e-12)
+        Q = log_validity.exp().clamp(max=1.0 - 1e-12)
+        debugger.prob_space(p_coherent, Q)
 
-    if debug_probs:
-        p_coherent = log_coherent.exp().clamp(max=1.0 - 1e-12)  # [n,T]
-        Q = log_validity.exp().clamp(max=1.0 - 1e-12)           # [T]
-        print("=== DEBUG (prob-space) ===")
-        print(f"Coherent probs p_coherent [n,T]:\n{p_coherent}")
-        print(f"Per-τ validity Q_τ [T]:\n{Q}")
+    if return_cache:
+        cache = {
+            "risk": risk, "tau_list": tau_list,
+            "p_keep": p_keep, "log_coherent": log_coherent,
+            "log_validity": log_validity, "V": V, "pi": pi
+        }
+        return tau_tilde, cache
 
-    cache = {
-        "risk": risk, "tau_list": tau_list,
-        "p_keep": p_keep, "log_coherent": log_coherent,
-        "log_validity": log_validity, "V": V, "pi": pi
-    }
-    return tau_tilde, pi, cache
+    return tau_tilde
+
+
+def soft_quantile(
+    values: torch.Tensor,
+    q: float,
+    regularization_strength: float = 1e-4,
+    debugger: FactualityDebugger | None = None
+) -> torch.Tensor:
+    """
+    Differentiable soft quantile using torchsort for differentiable sorting.
+
+    Args:
+        values: [n] tensor of values
+        q: quantile in [0, 1]
+        regularization_strength: temperature parameter for soft sorting
+        debugger: optional debugger instance
+
+    Returns:
+        soft quantile value
+    """
+    # Ensure values is 2D for torchsort
+    if values.ndim == 1:
+        values = values.unsqueeze(0)
+
+    n = values.size(1)
+    # Match hard quantile formula: ceil((n+1)*(1-alpha)) - 1 (0-indexed)
+    target_idx = np.ceil((n + 1) * (1 - q)) - 1
+
+    # Differentiable soft sort using torchsort
+    sorted_vals = torchsort.soft_sort(values, regularization_strength=regularization_strength)
+
+    # Soft indexing with Gaussian weights
+    indices = torch.arange(n, dtype=torch.float32, device=values.device)
+    sigma = 0.5
+    weights = torch.exp(-((indices - target_idx) / sigma) ** 2)
+    weights = weights / weights.sum()
+
+    result = (weights * sorted_vals[0]).sum()
+
+    if debugger:
+        debugger.soft_quantile(values.squeeze(), q, regularization_strength, target_idx, weights, sorted_vals.squeeze(), result)
+
+    return result
+
+
+def calibrate(
+    X: List[Dict[str, Any]],
+    Y: List[torch.Tensor],
+    noise: List[float],
+    scorer: nn.Module,
+    alpha: float,
+    C: float = 6.0,
+    beta_mix: float = 0.0,
+    margin: float = 20.0,
+    temp: float = 0.2,
+    beta: float = 8.0,
+    gamma: float = 1.0,
+    lambda_: float = 1.0,
+    eps_keep: float = 1e-8,
+    eps_val: float = 1e-6,
+    eps_violation: float = 1e-12,
+    regularization_strength: float = 1e-2,
+    debugger: FactualityDebugger | None = None
+) -> torch.Tensor:
+    """
+    Fully differentiable calibration procedure.
+
+    Args:
+        X: list of calibration examples (graph dicts)
+        Y: list of label tensors
+        noise: list of noise values for each example
+        scorer: neural network model
+        alpha: desired miscoverage level (e.g., 0.1 for 90% coverage)
+        C, beta_mix, margin, temp, beta, gamma, lambda_: hyperparameters
+        eps_keep, eps_val, eps_violation: epsilon values
+        regularization_strength: for soft quantile
+        debugger: optional debugger instance
+
+    Returns:
+        tau_tilde: calibrated threshold (soft quantile of nonconformity scores)
+    """
+    if debugger:
+        debugger.calibration_start(len(X), alpha, C, beta_mix, temp, beta, gamma, lambda_)
+
+    taus = []
+
+    for i, (x, y, n) in enumerate(zip(X, Y, noise)):
+        if debugger:
+            debugger.calibration_example(i+1, len(X))
+
+        tau_est = compute_nonconformity_score(
+            x, y, n, scorer, C, beta_mix, margin, temp, beta, gamma, lambda_,
+            eps_keep, eps_val, eps_violation, debugger
+        )
+        taus.append(tau_est)
+
+    taus_tensor = torch.stack(taus)
+    n_cal = len(taus)
+    q = np.ceil((n_cal + 1) * (1 - alpha)) / n_cal
+
+    # Use SOFT quantile for differentiability
+    tau_tilde = soft_quantile(taus_tensor, q, regularization_strength, debugger)
+
+    if debugger:
+        debugger.calibration_quantile(taus_tensor, q, tau_tilde)
+        debugger.calibration_end()
+
+    return tau_tilde
+
+
+def predict(
+    X: List[Dict[str, Any]],
+    noise: List[float],
+    scorer: nn.Module,
+    tau_tilde: torch.Tensor,
+    C: float = 6.0,
+    beta_mix: float = 0.0,
+    temp: float = 0.2,
+    gamma: float = 1.0,
+    eps_keep: float = 1e-8,
+    debugger: FactualityDebugger | None = None
+) -> List[torch.Tensor]:
+    """
+    Smooth prediction: construct prediction sets using learned threshold.
+
+    Args:
+        X: list of test examples (dicts with 'features', 'adj', 'ancestors' tensors)
+        noise: list of noise values for each example
+        scorer: model that scores graph nodes
+        tau_tilde: learned threshold from calibration (scalar tensor)
+        C: constant for risk transformation
+        beta_mix: mixing parameter for risk computation
+        temp: temperature for soft operations
+        gamma: ancestor decay factor
+        eps_keep: epsilon for ancestor coherence
+        debugger: optional debugger instance
+
+    Returns:
+        predictions: list of soft probability tensors [n] for each example
+    """
+    if debugger:
+        debugger.prediction_start(len(X), tau_tilde)
+
+    predictions = []
+
+    # Ensure tau_tilde is a 1D tensor for soft_keep [T=1]
+    if not isinstance(tau_tilde, torch.Tensor):
+        tau_tilde = torch.tensor([tau_tilde], dtype=torch.float32)
+    elif tau_tilde.ndim == 0:
+        tau_tilde = tau_tilde.unsqueeze(0)
+
+    for i, (x, n) in enumerate(zip(X, noise)):
+        if debugger:
+            debugger.prediction_example(i+1, len(X))
+
+        # Extract data - expect proper tensor structure from Reasoning_Graph_Dataset
+        features = x['features']  # [n, m] tensor
+        adj = x['adj']  # [n, n] tensor
+        ancestors = x['ancestors']  # [n, n] tensor
+
+        # Get scores from model
+        scores = scorer.forward(features)  # [n] tensor
+
+        # Compute risks for all nodes
+        risks = compute_risk(scores, adj, C, beta_mix, n, debugger)  # [n] tensor
+
+        # Soft Keep: sigmoid-smoothed thresholding
+        p_keep = soft_keep(risks, tau_tilde, temp, debugger)  # [n, 1] tensor
+
+        # Ancestor Coherence: enforces graph structure
+        log_coherent = ancestor_coherence(p_keep, ancestors, gamma, eps_keep, debugger)  # [n, 1] tensor
+
+        coherent_probs = log_coherent.exp().squeeze(-1)  # [n] tensor
+
+        if debugger:
+            debugger.prediction_results(risks, p_keep, coherent_probs)
+
+        predictions.append(coherent_probs)
+
+    if debugger:
+        debugger.prediction_end()
+
+    return predictions
+
+
+# -------------------------------
+# Loss Functions
+# -------------------------------
+
+def compute_soft_retention_loss(
+    soft_probs: List[torch.Tensor],
+    labels: List[torch.Tensor],
+    reduction: str = 'mean',
+    debugger: FactualityDebugger | None = None
+) -> torch.Tensor:
+    """
+    Compute retention loss: maximize true claims retained.
+
+    Args:
+        soft_probs: list of [n] probability tensors for each example
+        labels: list of [n] label tensors for each example
+        reduction: 'mean', 'sum', or 'none'
+        debugger: optional debugger instance
+
+    Returns:
+        loss: negative retention (minimize = maximize retention)
+    """
+    if debugger:
+        debugger.retention_loss_start(len(soft_probs), reduction)
+
+    total_retention = 0.0
+
+    for i, (probs, y) in enumerate(zip(soft_probs, labels)):
+        y = y.to(probs.device).float()
+
+        # Sum retention of true claims (y=1)
+        retention = (y * probs).sum()
+        total_retention = total_retention + retention
+
+        if debugger:
+            debugger.retention_loss_example(i, retention.item())
+
+    # Return NEGATIVE (so optimizer minimizes = maximizes retention)
+    if reduction == 'mean':
+        loss = -total_retention / len(soft_probs)
+    elif reduction == 'sum':
+        loss = -total_retention
+    else:
+        loss = -total_retention
+
+    if debugger:
+        debugger.retention_loss_end(total_retention.item(), loss.item())
+
+    return loss
