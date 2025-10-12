@@ -1,52 +1,42 @@
 [
   {
     "model_name": "Hard Baseline",
-    "alpha": 0.02,
-    "coverage": 0.9828,
-    "coverage_std": 0.017034083479894074,
-    "avg_claims_retained": 0.4202,
-    "set_size_std": 0.8805861457006917,
-    "precision": 0.202,
-    "precision_std": 0.40093141558126877
-  },
-  {
-    "model_name": "Hard Baseline",
-    "alpha": 0.03,
-    "coverage": 0.9722999999999999,
-    "coverage_std": 0.021111845016483045,
-    "avg_claims_retained": 0.6243,
-    "set_size_std": 1.0174229749715702,
-    "precision": 0.2953833333333333,
-    "precision_std": 0.45553548190868487
+    "alpha": 0.025,
+    "coverage": 0.975,
+    "coverage_std": 0.02414539293529928,
+    "avg_claims_retained": 0.5117999999999999,
+    "set_size_std": 0.22703471100252492,
+    "precision": 0.22644999999999998,
+    "precision_std": 0.09126690254413151
   },
   {
     "model_name": "Hard Baseline",
     "alpha": 0.05,
-    "coverage": 0.9498000000000001,
-    "coverage_std": 0.02831889828365502,
-    "avg_claims_retained": 0.9882,
-    "set_size_std": 1.1508521885976495,
-    "precision": 0.45496833333333336,
-    "precision_std": 0.49648649875063733
+    "coverage": 0.9420999999999999,
+    "coverage_std": 0.0350227069199398,
+    "avg_claims_retained": 1.0079,
+    "set_size_std": 0.2868215298752867,
+    "precision": 0.4443083333333334,
+    "precision_std": 0.11319410903154124
+  },
+  {
+    "model_name": "Hard Baseline",
+    "alpha": 0.075,
+    "coverage": 0.9235999999999999,
+    "coverage_std": 0.03604219749127402,
+    "avg_claims_retained": 1.2834999999999999,
+    "set_size_std": 0.27688038933806774,
+    "precision": 0.5671483333333335,
+    "precision_std": 0.09994262491549841
   },
   {
     "model_name": "Hard Baseline",
     "alpha": 0.1,
-    "coverage": 0.9003000000000001,
-    "coverage_std": 0.03772147929230772,
-    "avg_claims_retained": 1.5762,
-    "set_size_std": 1.1995805767017071,
-    "precision": 0.6812616666666667,
-    "precision_std": 0.46230006174140964
-  },
-  {
-    "model_name": "Hard Baseline",
-    "alpha": 0.2,
-    "coverage": 0.8113000000000001,
-    "coverage_std": 0.04029032141842503,
-    "avg_claims_retained": 2.1208,
-    "set_size_std": 1.2416953571629394,
-    "precision": 0.812555,
-    "precision_std": 0.3798804779539948
+    "coverage": 0.8926000000000001,
+    "coverage_std": 0.03791094828674166,
+    "avg_claims_retained": 1.6892000000000003,
+    "set_size_std": 0.1878705937607054,
+    "precision": 0.7144133333333333,
+    "precision_std": 0.056419546849178666
   }
 ]

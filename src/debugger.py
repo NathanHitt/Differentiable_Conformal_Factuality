@@ -552,3 +552,209 @@ class TrainingDebugger:
             return
 
         print(f"Baseline results: coverage={coverage:.3f}, claims={claims:.3f}")
+
+
+class EvaluationDebugger:
+    """
+    Debugger for dataset-wide evaluation and comparison tasks.
+
+    Used for aggregating metrics across entire datasets and multiple alpha values,
+    providing progress tracking and summary statistics.
+
+    Usage:
+        debugger = EvaluationDebugger(enabled=True)
+        debugger.calibration_dataset_start(n_examples=50, alphas=[0.05, 0.1])
+        for idx in range(n_examples):
+            debugger.calibration_example_progress(idx, n_examples, ...)
+    """
+
+    def __init__(self, enabled: bool = False):
+        """
+        Initialize the evaluation debugger.
+
+        Args:
+            enabled: if True, debug output will be printed
+        """
+        self.enabled = enabled
+
+    def _print_header(self, title: str, width: int = 80):
+        """Print a main header."""
+        if self.enabled:
+            print("\n" + "="*width)
+            print(title.center(width))
+            print("="*width)
+
+    def _print_section(self, title: str, width: int = 80):
+        """Print a section header."""
+        if self.enabled:
+            print("\n" + "-"*width)
+            print(title)
+            print("-"*width)
+
+    # ==================================================================
+    # CALIBRATION COMPARISON
+    # ==================================================================
+
+    def calibration_dataset_start(self, n_examples: int, alphas: list):
+        """Starting calibration comparison across dataset."""
+        if not self.enabled:
+            return
+
+        self._print_header("CALIBRATION COMPARISON: HARD vs SOFT")
+        print(f"Dataset size: {n_examples} examples")
+        print(f"Alpha levels: {alphas}")
+        print(f"Testing: How close are soft and hard tau thresholds?")
+
+    def calibration_alpha_start(self, alpha: float, n_examples: int):
+        """Starting calibration for one alpha level."""
+        if not self.enabled:
+            return
+
+        self._print_section(f"Alpha = {alpha} ({n_examples} examples)")
+
+    def calibration_example_progress(self, idx: int, n_examples: int,
+                                     hard_tau: float, soft_tau: float,
+                                     rel_diff: float):
+        """Progress update per example."""
+        if not self.enabled:
+            return
+
+        # Print every 10 examples or first/last
+        if idx % 10 == 0 or idx == 0 or idx == n_examples - 1:
+            print(f"  [{idx+1}/{n_examples}] hard={hard_tau:.4f}, soft={soft_tau:.4f}, "
+                  f"rel_error={rel_diff:.2%}")
+
+    def calibration_alpha_summary(self, alpha: float, mean_error: float,
+                                  std_error: float, median_error: float,
+                                  n_examples: int):
+        """Summary for one alpha level."""
+        if not self.enabled:
+            return
+
+        print(f"\nSummary for α={alpha}:")
+        print(f"  Mean relative error:   {mean_error:.2%} ± {std_error:.2%}")
+        print(f"  Median relative error: {median_error:.2%}")
+        print(f"  Samples:               {n_examples}")
+
+    # ==================================================================
+    # PREDICTION COMPARISON
+    # ==================================================================
+
+    def prediction_dataset_start(self, n_examples: int, alphas: list):
+        """Starting prediction comparison across dataset."""
+        if not self.enabled:
+            return
+
+        self._print_header("PREDICTION COMPARISON: HARD vs SOFT")
+        print(f"Dataset size: {n_examples} examples")
+        print(f"Alpha levels: {alphas}")
+        print(f"Testing: How well do soft and hard prediction sets agree?")
+
+    def prediction_alpha_start(self, alpha: float, n_examples: int):
+        """Starting prediction comparison for one alpha."""
+        if not self.enabled:
+            return
+
+        self._print_section(f"Alpha = {alpha} ({n_examples} examples)")
+
+    def prediction_example_progress(self, idx: int, n_examples: int,
+                                    accuracy: float, exact_match: bool):
+        """Progress per example."""
+        if not self.enabled:
+            return
+
+        # Print every 10 examples
+        if idx % 10 == 0 or idx == 0 or idx == n_examples - 1:
+            match_str = "✓" if exact_match else "✗"
+            print(f"  [{idx+1}/{n_examples}] accuracy={accuracy:.3f} exact_match={match_str}")
+
+    def prediction_alpha_summary(self, alpha: float, mean_accuracy: float,
+                                 mean_precision: float, mean_recall: float,
+                                 exact_match_rate: float, n_examples: int):
+        """Summary for one alpha."""
+        if not self.enabled:
+            return
+
+        print(f"\nSummary for α={alpha}:")
+        print(f"  Mean accuracy:    {mean_accuracy:.3f}")
+        print(f"  Mean precision:   {mean_precision:.3f}")
+        print(f"  Mean recall:      {mean_recall:.3f}")
+        print(f"  Exact match rate: {exact_match_rate:.1%}")
+        print(f"  Samples:          {n_examples}")
+
+    # ==================================================================
+    # TRAINING EVALUATION
+    # ==================================================================
+
+    def training_dataset_start(self, n_trials: int, alphas: list):
+        """Starting training evaluation across dataset."""
+        if not self.enabled:
+            return
+
+        self._print_header("TRAINING EVALUATION: LEARNED vs BASELINE")
+        print(f"Trials per alpha: {n_trials}")
+        print(f"Alpha levels: {alphas}")
+        print(f"Testing: Does learned model improve claim retention?")
+
+    def training_alpha_start(self, alpha: float, n_trials: int):
+        """Starting training evaluation for one alpha."""
+        if not self.enabled:
+            return
+
+        self._print_section(f"Alpha = {alpha} ({n_trials} trials)")
+
+    def training_trial_progress(self, trial_idx: int, n_trials: int,
+                               learned_coverage: float, learned_claims: float,
+                               baseline_claims: float, improvement: float):
+        """Progress update per trial."""
+        if not self.enabled:
+            return
+
+        # Print every trial for training (not too many)
+        print(f"  [{trial_idx+1}/{n_trials}] learned={learned_claims:.3f}, "
+              f"baseline={baseline_claims:.3f}, improvement={improvement:+.3f}, "
+              f"coverage={learned_coverage:.3f}")
+
+    def training_alpha_summary(self, alpha: float, n_trials: int,
+                              avg_learned_coverage: float,
+                              avg_learned_claims: float,
+                              avg_baseline_claims: float,
+                              avg_improvement: float):
+        """Summary for one alpha."""
+        if not self.enabled:
+            return
+
+        improvement_pct = (avg_improvement / avg_baseline_claims * 100) if avg_baseline_claims > 0 else 0
+        print(f"\nSummary for α={alpha} ({n_trials} trials):")
+        print(f"  Learned coverage: {avg_learned_coverage:.3f}")
+        print(f"  Learned claims:   {avg_learned_claims:.3f}")
+        print(f"  Baseline claims:  {avg_baseline_claims:.3f}")
+        print(f"  Improvement:      {avg_improvement:+.3f} ({improvement_pct:+.1f}%)")
+
+    def training_evaluation_complete(self, n_alphas: int):
+        """Training evaluation complete."""
+        if not self.enabled:
+            return
+
+        print(f"\n✓ Training evaluation complete for {n_alphas} alpha levels")
+        print("  Results saved to tests/plots/training/")
+
+    # ==================================================================
+    # OVERALL SUMMARY
+    # ==================================================================
+
+    def calibration_evaluation_complete(self, n_alphas: int):
+        """Calibration evaluation complete."""
+        if not self.enabled:
+            return
+
+        print(f"\n✓ Calibration evaluation complete for {n_alphas} alpha levels")
+        print("  Results saved to tests/plots/calibration/")
+
+    def prediction_evaluation_complete(self, n_alphas: int):
+        """Prediction evaluation complete."""
+        if not self.enabled:
+            return
+
+        print(f"\n✓ Prediction evaluation complete for {n_alphas} alpha levels")
+        print("  Results saved to tests/plots/prediction/")

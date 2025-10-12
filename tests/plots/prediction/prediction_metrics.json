@@ -1,0 +1,414 @@
+{
+  "alpha_0.025": {
+    "alpha": 0.025,
+    "n_examples": 8,
+    "mean_accuracy": 1.0,
+    "std_accuracy": 0.0,
+    "mean_precision": 1.0,
+    "mean_recall": 1.0,
+    "exact_match_rate": 1.0,
+    "total_tp": 25,
+    "total_fp": 0,
+    "total_fn": 0,
+    "total_tn": 7,
+    "examples": [
+      {
+        "idx": 7,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact_match": true
+      },
+      {
+        "idx": 16,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 7,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact_match": true
+      },
+      {
+        "idx": 69,
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact_match": true
+      },
+      {
+        "idx": 103,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact_match": true
+      },
+      {
+        "idx": 132,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact_match": true
+      },
+      {
+        "idx": 146,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact_match": true
+      },
+      {
+        "idx": 161,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact_match": true
+      },
+      {
+        "idx": 171,
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact_match": true
+      }
+    ]
+  },
+  "alpha_0.05": {
+    "alpha": 0.05,
+    "n_examples": 8,
+    "mean_accuracy": 1.0,
+    "std_accuracy": 0.0,
+    "mean_precision": 1.0,
+    "mean_recall": 1.0,
+    "exact_match_rate": 1.0,
+    "total_tp": 25,
+    "total_fp": 0,
+    "total_fn": 0,
+    "total_tn": 7,
+    "examples": [
+      {
+        "idx": 7,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact_match": true
+      },
+      {
+        "idx": 16,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 7,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact_match": true
+      },
+      {
+        "idx": 69,
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact_match": true
+      },
+      {
+        "idx": 103,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact_match": true
+      },
+      {
+        "idx": 132,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact_match": true
+      },
+      {
+        "idx": 146,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact_match": true
+      },
+      {
+        "idx": 161,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact_match": true
+      },
+      {
+        "idx": 171,
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact_match": true
+      }
+    ]
+  },
+  "alpha_0.075": {
+    "alpha": 0.075,
+    "n_examples": 8,
+    "mean_accuracy": 1.0,
+    "std_accuracy": 0.0,
+    "mean_precision": 1.0,
+    "mean_recall": 1.0,
+    "exact_match_rate": 1.0,
+    "total_tp": 25,
+    "total_fp": 0,
+    "total_fn": 0,
+    "total_tn": 7,
+    "examples": [
+      {
+        "idx": 7,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact_match": true
+      },
+      {
+        "idx": 16,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 7,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact_match": true
+      },
+      {
+        "idx": 69,
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact_match": true
+      },
+      {
+        "idx": 103,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact_match": true
+      },
+      {
+        "idx": 132,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact_match": true
+      },
+      {
+        "idx": 146,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact_match": true
+      },
+      {
+        "idx": 161,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact_match": true
+      },
+      {
+        "idx": 171,
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact_match": true
+      }
+    ]
+  },
+  "alpha_0.1": {
+    "alpha": 0.1,
+    "n_examples": 8,
+    "mean_accuracy": 1.0,
+    "std_accuracy": 0.0,
+    "mean_precision": 1.0,
+    "mean_recall": 1.0,
+    "exact_match_rate": 1.0,
+    "total_tp": 25,
+    "total_fp": 0,
+    "total_fn": 0,
+    "total_tn": 7,
+    "examples": [
+      {
+        "idx": 7,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact_match": true
+      },
+      {
+        "idx": 16,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 7,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact_match": true
+      },
+      {
+        "idx": 69,
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact_match": true
+      },
+      {
+        "idx": 103,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact_match": true
+      },
+      {
+        "idx": 132,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact_match": true
+      },
+      {
+        "idx": 146,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact_match": true
+      },
+      {
+        "idx": 161,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact_match": true
+      },
+      {
+        "idx": 171,
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact_match": true
+      }
+    ]
+  }
+}
