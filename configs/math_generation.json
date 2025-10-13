@@ -1,0 +1,9 @@
+{
+  "model": "gpt-5-mini",
+  "openai_api_key": "YOUR_OPENAI_API_KEY_HERE",
+  "output_path": "data/MATH_generated_annotations.json",
+  "split": "test",
+  "n_consistency_samples": 5,
+  "cache_dir": null,
+  "description": "Configuration for generating annotated MATH dataset using gpt-5-mini following the coherent-factuality paper methodology"
+}

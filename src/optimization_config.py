@@ -77,7 +77,9 @@ class SearchConfig:
     base_seed: int = 42  # Starting seed for fold generation
 
     # Conservative alpha margin for training
-    alpha_margin: float = 0.01  # Train with alpha - margin for conservative calibration (e.g., 0.01 = train at α-0.01)
+    alpha_margin: float = 0.01  # Absolute margin: train at alpha - margin (e.g., 0.01)
+    alpha_margin_pct: float = 0.0  # Percentage margin: train at alpha * (1 - pct) (e.g., 0.1 = 10% margin)
+    # Note: If both specified, percentage takes precedence. Use one or the other.
 
     # Baseline evaluation
     evaluate_baseline: bool = True
@@ -243,7 +245,14 @@ class SearchConfig:
         lines.append(f"  Folds per config: {self.n_folds} ({'averaging across seeds' if self.n_folds > 1 else 'single seed'})")
         if self.n_folds > 1:
             lines.append(f"  Base seed: {self.base_seed} (seeds: {self.base_seed}-{self.base_seed + self.n_folds - 1})")
-        lines.append(f"  Alpha margin: {self.alpha_margin:.3f} ({'training with α-{:.3f} for conservative calibration'.format(self.alpha_margin) if self.alpha_margin > 0 else 'training at nominal α'})")
+
+        # Alpha margin logging
+        if self.alpha_margin_pct > 0:
+            lines.append(f"  Alpha margin: {self.alpha_margin_pct*100:.1f}% (percentage-based, training at α×{1-self.alpha_margin_pct:.2f})")
+        elif self.alpha_margin > 0:
+            lines.append(f"  Alpha margin: {self.alpha_margin:.3f} (absolute, training at α-{self.alpha_margin:.3f})")
+        else:
+            lines.append(f"  Alpha margin: none (training at nominal α)")
 
         lines.append(f"\nExecution:")
         lines.append(f"  Workers: {self.n_workers} ({'parallel' if self.n_workers > 1 else 'sequential'})")

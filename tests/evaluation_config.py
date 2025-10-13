@@ -98,6 +98,10 @@ class EvaluationConfig:
         """Get prediction configuration (prob_thresh, etc.)."""
         return self.config['prediction'].copy()
 
+    def get_alpha_margin(self) -> float:
+        """Get alpha margin for conservative training evaluation."""
+        return self.config.get('alpha_margin', 0.0)
+
     def get_plotting_config(self) -> Dict[str, Any]:
         """Get plotting configuration (dpi, format, style)."""
         return self.config['plotting'].copy()

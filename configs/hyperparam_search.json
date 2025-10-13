@@ -40,16 +40,17 @@
   },
 
   "training_config": {
-    "n_epochs": 100,
+    "n_epochs": 150,
     "seed": 42
   },
 
   "n_folds": 5,
   "base_seed": 42,
-  "alpha_margin": 0.01, 
+  "alpha_margin": 0.0,
+  "alpha_margin_pct": 0.0, 
   "evaluate_baseline": true,
   "baseline_n_trials": 100,
-  "n_workers": 8,
+  "n_workers": 6,
   "save_models": false,
   "output_dir": "./results"
 }

@@ -1,0 +1,4 @@
+You will get a list of claims and piece of text. For each claim, score whether the text supports, contradicts, or is unrelated to the claim. Directly return a jsonl, where each line is
+{”id”:[CLAIM ID], ”score”:[SCORE]}. Directly return the jsonl with no explanation or other
+formatting. For the [SCORE], return 1 for supports, −1 for contradicts, and 0 for unrelated.
+The claims are: {CLAIMS}

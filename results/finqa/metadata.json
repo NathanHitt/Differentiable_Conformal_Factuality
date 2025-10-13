@@ -1,0 +1,9 @@
+{
+  "timestamp": "2025-10-12T20:39:45.318098",
+  "dataset": "data/NEW_finqa_open_subclaims_with_scores_&_graphs_computed_risk_scre.json",
+  "source": "hyperparameter_optimization",
+  "n_folds": 5,
+  "alpha_margin": 0.0,
+  "alpha_margin_pct": 0.0,
+  "evaluation_method": "cross_validated_on_held_out_sets"
+}

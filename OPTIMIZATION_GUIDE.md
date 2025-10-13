@@ -17,23 +17,23 @@ This replaces 2 files (440 lines) with cleaner, more maintainable code that **re
 
 ```bash
 # Run hyperparameter search with defaults
-python src/optimization_cli.py
+python3.10 src/optimization_cli.py
 
 # Quick test mode (fewer alphas and trials)
-python src/optimization_cli.py --quick
+python3.10 src/optimization_cli.py --quick
 
 # Show configuration without running
-python src/optimization_cli.py --show-config
+python3.10 src/optimization_cli.py --show-config
 ```
 
 ### Use Custom Configuration
 
 ```bash
 # Use custom config file
-python src/optimization_cli.py --config configs/my_search.json
+python3.10 src/optimization_cli.py --config configs/hyperparam_search.json
 
 # Override specific settings
-python src/optimization_cli.py --workers 8 --output-dir ./my_results
+python3.10 src/optimization_cli.py --workers 8 --output-dir ./my_results
 ```
 
 ## Configuration

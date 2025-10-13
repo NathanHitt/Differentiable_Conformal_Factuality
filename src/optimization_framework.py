@@ -29,6 +29,8 @@ import torch
 from tqdm import tqdm
 from joblib import Parallel, delayed
 
+from .results_manager import ResultsManager
+
 sys.path.append(os.path.abspath(os.path.join(os.getcwd(), '..')))
 from src.optimization_config import SearchConfig
 from src.training import train_conformal_scorer, evaluate_hard_baseline
@@ -113,8 +115,13 @@ class HyperparamSearch:
                 training_config[key] = search_params[key]
 
         # Set alpha with conservative margin
-        # Train at a more conservative alpha (alpha - margin) to improve generalization
-        conservative_alpha = max(0.001, alpha - self.config.alpha_margin)
+        # Train at a more conservative alpha to improve generalization
+        if self.config.alpha_margin_pct > 0:
+            # Percentage-based margin: alpha * (1 - pct)
+            conservative_alpha = max(0.001, alpha * (1.0 - self.config.alpha_margin_pct))
+        else:
+            # Absolute margin: alpha - margin
+            conservative_alpha = max(0.001, alpha - self.config.alpha_margin)
         training_config['alpha'] = conservative_alpha
 
         return training_config
@@ -360,9 +367,12 @@ class HyperparamSearch:
             print(f"      Coverage: {best['hard_coverage']:.3f} (target: {target_coverage:.3f})")
             print(f"      Claims: {best['hard_avg_claims_retained']:.3f}")
             nominal_alpha = 1.0 - target_coverage
-            trained_alpha = nominal_alpha - self.config.alpha_margin
-            if self.config.alpha_margin > 0:
-                print(f"      (trained with α={trained_alpha:.3f} for conservative calibration)")
+            if self.config.alpha_margin_pct > 0:
+                trained_alpha = nominal_alpha * (1.0 - self.config.alpha_margin_pct)
+                print(f"      (trained with α={trained_alpha:.3f}, {self.config.alpha_margin_pct*100:.1f}% margin)")
+            elif self.config.alpha_margin > 0:
+                trained_alpha = nominal_alpha - self.config.alpha_margin
+                print(f"      (trained with α={trained_alpha:.3f}, absolute margin={self.config.alpha_margin:.3f})")
 
         return best
 
@@ -557,6 +567,27 @@ class HyperparamSearch:
         config_path = save_dir / 'search_config.json'
         self.config.to_json(str(config_path))
         print(f"  ✓ Config: {config_path}")
+
+        # Save in standard format for evaluation
+        print(f"\n  Converting to standard results format...")
+        optimization_results_dict = {}
+        for best_model in results['best_models']:
+            alpha = best_model['alpha']
+            baseline = next((b for b in results['baseline_results'] if b['alpha'] == alpha), None)
+            optimization_results_dict[alpha] = {
+                'best': best_model,
+                'baseline': baseline if baseline else {'coverage': 0.0, 'avg_claims_retained': 0.0}
+            }
+
+        standard_results = ResultsManager.create_from_optimization(
+            optimization_results=optimization_results_dict,
+            dataset_path=self.config.dataset_path,
+            config={'n_folds': self.config.n_folds,
+                   'alpha_margin': self.config.alpha_margin,
+                   'alpha_margin_pct': self.config.alpha_margin_pct}
+        )
+
+        results_path = ResultsManager.save(standard_results, save_dir, prefix="optimization_results")
 
         print(f"\n{'=' * 80}")
         print(f"All results saved to: {save_dir}")

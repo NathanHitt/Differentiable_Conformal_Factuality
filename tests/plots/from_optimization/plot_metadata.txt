@@ -1,0 +1,8 @@
+Plot Generation Metadata
+==================================================
+
+Source: hyperparameter_optimization
+Dataset: data/NEW_finqa_open_subclaims_with_scores_&_graphs_computed_risk_scre.json
+Method: cross_validated_on_held_out_sets
+Timestamp: 2025-10-12T20:39:45.318098
+N Folds: 5
