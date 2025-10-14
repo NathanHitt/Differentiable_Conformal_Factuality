@@ -1,116 +1,153 @@
 {
   "dataset_path": "data/NEW_finqa_open_subclaims_with_scores_&_graphs_computed_risk_scre.json",
-  "alphas": [0.05, 0.1],
+  "alphas": [0.025, 0.05, 0.075, 0.1],
+  "n_folds": 5,
+  "base_seed": 42,
+
+  "baselines": {
+    "enabled": true,
+    "description": "Baseline methods for comparison",
+    "variants": [
+      {
+        "name": "hard_baseline_authors",
+        "description": "Authors' method: Descendant-weighted frequency-boosting (β=0.5)",
+        "mode": "hard_baseline",
+        "score_type": "frequency-score",
+        "beta_mix": 0.5
+      },
+      {
+        "name": "hard_baseline_overall_risk",
+        "description": "Hard conformal with overall_risk scores (no learning)",
+        "mode": "hard_baseline",
+        "score_type": "overall_risk",
+        "beta_mix": 0.5
+      },
+      {
+        "name": "differentiable_conformal_ours",
+        "description": "Our method: Learned scorer optimized for retention under conformal constraints",
+        "mode": "load_results",
+        "results_path": "results/finqa/optimization_results.json"
+      }
+    ]
+  },
 
   "ablations": {
-    "feature_ablations": {
-      "enabled": true,
-      "variants": [
-        {
-          "name": "baseline_frequency_only",
-          "description": "Baseline: frequency-score only (original method)",
-          "feature_cols": ["frequency-score"],
-          "method": "differentiable_conformal"
-        },
-        {
-          "name": "overall_risk_only",
-          "description": "Single new feature: overall-risk only",
-          "feature_cols": ["overall-risk"],
-          "method": "differentiable_conformal"
-        },
-        {
-          "name": "frequency_plus_risk",
-          "description": "Combined: frequency-score + overall-risk",
-          "feature_cols": ["frequency-score", "overall-risk"],
-          "method": "differentiable_conformal"
-        },
-        {
-          "name": "full_features",
-          "description": "Full feature set from breakdown prompt",
-          "feature_cols": [
-            "frequency-score",
-            "gpt-score",
-            "arithmetic_validity",
-            "symbolic_consistency",
-            "deductive_dependency_validity",
-            "a_priori_flag",
-            "reversibility_check",
-            "assumption_grounding",
-            "contradiction_risk"
-          ],
-          "method": "differentiable_conformal"
-        }
-      ]
-    },
-
-    "method_ablations": {
-      "enabled": true,
-      "variants": [
-        {
-          "name": "hard_baseline",
-          "description": "No learning: Hard conformal baseline",
-          "feature_cols": ["frequency-score"],
-          "method": "hard_baseline",
-          "model": null
-        },
-        {
-          "name": "xgboost_accuracy",
-          "description": "XGBoost trained on accuracy (no conformal, no retention)",
-          "feature_cols": ["frequency-score", "gpt-score"],
-          "method": "standard_ml",
-          "model": "xgboost",
-          "objective": "binary:logistic",
-          "metric": "accuracy"
-        },
-        {
-          "name": "linear_precision",
-          "description": "Linear model trained on precision",
-          "feature_cols": ["frequency-score", "gpt-score"],
-          "method": "standard_ml",
-          "model": "linear",
-          "objective": "precision"
-        },
-        {
-          "name": "differentiable_conformal",
-          "description": "Our method: Differentiable conformal with retention loss",
-          "feature_cols": ["frequency-score", "gpt-score"],
-          "method": "differentiable_conformal",
-          "model": "logistic",
-          "objective": "retention_with_coverage"
-        }
-      ]
-    }
-  },
-
-  "training_config": {
-    "n_epochs": 100,
-    "learning_rate": 0.01,
-    "n_folds": 3,
-    "base_seed": 42
-  },
-
-  "hyperparams": {
-    "C": 6.0,
-    "beta_mix": 0.5,
-    "temp": 0.2,
-    "beta": 60.0,
-    "gamma": 1.0,
-    "lambda_": 1.0,
-    "margin": 20.0
-  },
-
-  "evaluation": {
-    "n_trials": 5,
-    "metrics": [
-      "coverage",
-      "avg_claims_retained",
-      "precision",
-      "marginal_coverage"
+    "enabled": true,
+    "description": "Standard ML ablations with different features and loss functions",
+    "variants": [
+      {
+        "name": "xgb_all_features_accuracy",
+        "description": "XGBoost(all features) optimized for accuracy",
+        "mode": "standard_ml",
+        "model_type": "xgboost",
+        "objective": "accuracy",
+        "feature_cols": [
+          "frequency-score",
+          "claim_index",
+          "relevance_to_prompt",
+          "supported_by_context",
+          "coherence_with_ancestors",
+          "arithmetic_validity",
+          "unit_consistency",
+          "table_grounding",
+          "overall_risk",
+          "numeral_grounding_ambiguity",
+          "forbidden_op_flag",
+          "div_by_zero_flag",
+          "percent_format_mismatch",
+          "unit_conversion_count",
+          "contradiction_adjacent_count",
+          "self_consistency_frequency",
+          "question_is_ambiguous"
+        ],
+        "n_trials": 5
+      },
+      {
+        "name": "xgb_all_features_precision",
+        "description": "XGBoost(all features) optimized for precision",
+        "mode": "standard_ml",
+        "model_type": "xgboost",
+        "objective": "precision",
+        "feature_cols": [
+          "frequency-score",
+          "claim_index",
+          "relevance_to_prompt",
+          "supported_by_context",
+          "coherence_with_ancestors",
+          "arithmetic_validity",
+          "unit_consistency",
+          "table_grounding",
+          "overall_risk",
+          "numeral_grounding_ambiguity",
+          "forbidden_op_flag",
+          "div_by_zero_flag",
+          "percent_format_mismatch",
+          "unit_conversion_count",
+          "contradiction_adjacent_count",
+          "self_consistency_frequency",
+          "question_is_ambiguous"
+        ],
+        "n_trials": 5
+      },
+      {
+        "name": "xgb_all_features_recall",
+        "description": "XGBoost(all features) optimized for recall",
+        "mode": "standard_ml",
+        "model_type": "xgboost",
+        "objective": "recall",
+        "feature_cols": [
+          "frequency-score",
+          "claim_index",
+          "relevance_to_prompt",
+          "supported_by_context",
+          "coherence_with_ancestors",
+          "arithmetic_validity",
+          "unit_consistency",
+          "table_grounding",
+          "overall_risk",
+          "numeral_grounding_ambiguity",
+          "forbidden_op_flag",
+          "div_by_zero_flag",
+          "percent_format_mismatch",
+          "unit_conversion_count",
+          "contradiction_adjacent_count",
+          "self_consistency_frequency",
+          "question_is_ambiguous"
+        ],
+        "n_trials": 5
+      },
+      {
+        "name": "linear_all_features_accuracy",
+        "description": "Logistic Regression(all features) optimized for accuracy",
+        "mode": "standard_ml",
+        "model_type": "linear",
+        "objective": "accuracy",
+        "feature_cols": [
+          "frequency-score",
+          "claim_index",
+          "relevance_to_prompt",
+          "supported_by_context",
+          "coherence_with_ancestors",
+          "arithmetic_validity",
+          "unit_consistency",
+          "table_grounding",
+          "overall_risk",
+          "numeral_grounding_ambiguity",
+          "forbidden_op_flag",
+          "div_by_zero_flag",
+          "percent_format_mismatch",
+          "unit_conversion_count",
+          "contradiction_adjacent_count",
+          "self_consistency_frequency",
+          "question_is_ambiguous"
+        ],
+        "n_trials": 5
+      }
     ]
   },
 
   "output": {
     "results_dir": "results/ablations",
-    "plots_dir": "tests/plots/ablations"
+    "plots_dir": "results/ablations/plots"
   }
 }

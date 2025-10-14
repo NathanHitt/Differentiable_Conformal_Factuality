@@ -11,6 +11,10 @@ Usage:
 """
 
 import sys
+import os
+# Add the project root directory to sys.path to enable imports from src
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+
 import torch
 from src.reasonining_graph_dataset import Reasoning_Graph_Dataset
 from src.models import ForwardScorer

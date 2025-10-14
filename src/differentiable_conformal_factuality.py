@@ -28,7 +28,7 @@ import torch
 import torch.nn as nn
 import numpy as np
 import networkx as nx
-from typing import Dict, List, Any, Tuple
+from typing import Dict, List, Any, Tuple, Optional
 from .debugger import FactualityDebugger
 import torchsort
 
@@ -158,6 +158,54 @@ def violation_from_logQ(
         debugger.violation_from_logQ(log_validity, eps, z_min.item(), z_max.item(), z_hat, V)
 
     return V
+
+
+# def violation_from_logQ(
+#     log_validity: torch.Tensor,
+#     tau: float = 1.0,
+#     offset: float = 0.0,
+#     debugger: Optional['FactualityDebugger'] = None
+# ) -> torch.Tensor:
+#     """
+#     Transform log-validity into an increasing 'violation' curve using sigmoid:
+#         V = 1 - sigmoid((log_validity + offset) / tau)
+
+#     This maps log_validity → V ∈ [0,1] such that:
+#         - More negative log_validity → Higher V (more violation)
+#         - log_validity ≈ -offset → V ≈ 0.5 (transition point)
+#         - As tau → 0, approaches step function at log_validity = -offset
+
+#     Args:
+#         log_validity: [T] log validity scores (each ≤ 0)
+#         tau: temperature parameter controlling sharpness of transition
+#              (smaller tau → sharper step function as tau → 0)
+#         offset: controls the center of the sigmoid transition
+#                 (positive offset → easier to avoid violations → higher retention)
+#         debugger: optional debugger instance
+
+#     Returns:
+#         V: [T] ∈ [0,1], where higher V means more violation
+
+#     Theoretical properties:
+#         - As tau → 0, V → step function: V = 1 if log_validity < -offset, else 0
+#         - Positive offset shifts transition right, making violations less likely
+#         - Negative offset shifts transition left, making violations more likely
+#         - This recovers hard conformal behavior in the limit
+#     """
+#     # Invert sigmoid so more negative log_validity gives higher violation
+#     V = 1.0 - torch.sigmoid((log_validity + offset) / tau)
+
+#     if debugger:
+#         debugger.violation_from_logQ(
+#             log_validity,
+#             tau,
+#             torch.min(log_validity).item(),
+#             torch.max(log_validity).item(),
+#             None,  # no z_hat in this version
+#             V
+#         )
+
+#     return V
 
 
 def soft_supremum_from_violation(
@@ -300,8 +348,7 @@ def compute_nonconformity_score(
     lambda_: float = 1.0,
     eps_keep: float = 1e-8,
     eps_val: float = 1e-6,
-    eps_violation: float = 1e-12,
-    debugger: FactualityDebugger | None = None,
+    debugger: Optional['FactualityDebugger'] = None,
     debug_probs: bool = False,
     return_cache: bool = False
 ) -> torch.Tensor | Tuple[torch.Tensor, Dict]:
@@ -332,7 +379,6 @@ def compute_nonconformity_score(
         lambda_: violation penalty weight
         eps_keep: epsilon for ancestor coherence log stability
         eps_val: epsilon for validity negatives
-        eps_violation: epsilon for violation computation
         debugger: optional debugger instance
         debug_probs: if True, also print probability-space values
         return_cache: if True, return (tau_tilde, cache) instead of just tau_tilde
@@ -347,7 +393,7 @@ def compute_nonconformity_score(
     y = y.to(device)
 
     if debugger:
-        debugger.nonconformity_score_start(noise_val, C, beta_mix, margin, temp, beta, gamma, lambda_, eps_keep, eps_val, eps_violation)
+        debugger.nonconformity_score_start(noise_val, C, beta_mix, margin, temp, beta, gamma, lambda_, eps_keep, eps_val, 1e-12)
 
     # Get scores from model
     scores = scorer.forward(x['features'])
@@ -371,10 +417,10 @@ def compute_nonconformity_score(
     log_validity = size_invariant_validity_negatives(log_coherent, y, eps_val, debugger)
 
     # (4) violation
-    V = violation_from_logQ(log_validity, eps_violation, debugger)
+    V = violation_from_logQ(log_validity, eps=1e-12, debugger=debugger)
 
     # (5) soft supremum
-    tau_tilde, pi = soft_supremum_from_violation(tau_list, V, beta, lambda_, eps_violation, debugger)
+    tau_tilde, pi = soft_supremum_from_violation(tau_list, V, beta, lambda_, eps=1e-12, debugger=debugger)
 
     if debugger:
         tau_risk = tau_tilde.item()
@@ -455,9 +501,8 @@ def calibrate(
     lambda_: float = 1.0,
     eps_keep: float = 1e-8,
     eps_val: float = 1e-6,
-    eps_violation: float = 1e-12,
     regularization_strength: float = 1e-2,
-    debugger: FactualityDebugger | None = None
+    debugger: Optional['FactualityDebugger'] = None
 ) -> torch.Tensor:
     """
     Fully differentiable calibration procedure.
@@ -469,7 +514,7 @@ def calibrate(
         scorer: neural network model
         alpha: desired miscoverage level (e.g., 0.1 for 90% coverage)
         C, beta_mix, margin, temp, beta, gamma, lambda_: hyperparameters
-        eps_keep, eps_val, eps_violation: epsilon values
+        eps_keep, eps_val: epsilon values
         regularization_strength: for soft quantile
         debugger: optional debugger instance
 
@@ -487,7 +532,7 @@ def calibrate(
 
         tau_est = compute_nonconformity_score(
             x, y, n, scorer, C, beta_mix, margin, temp, beta, gamma, lambda_,
-            eps_keep, eps_val, eps_violation, debugger
+            eps_keep, eps_val, debugger
         )
         taus.append(tau_est)
 
@@ -515,7 +560,7 @@ def predict(
     temp: float = 0.2,
     gamma: float = 1.0,
     eps_keep: float = 1e-8,
-    debugger: FactualityDebugger | None = None
+    debugger: Optional['FactualityDebugger'] = None
 ) -> List[torch.Tensor]:
     """
     Smooth prediction: construct prediction sets using learned threshold.

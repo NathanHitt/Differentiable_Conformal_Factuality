@@ -170,13 +170,13 @@ class Trainer:
 
     def _cal_pred(self, X_cal, Y_cal, noise_cal, X_pred, noise_pred, alpha):
         """Calibrate and predict (shared logic)."""
-        tau = calibrate(X_cal, Y_cal, noise_cal, self.model, alpha,
+        tau_quantile = calibrate(X_cal, Y_cal, noise_cal, self.model, alpha,
                        C=self.hp['C'], beta_mix=self.hp['beta_mix'], beta=self.hp['beta'],
                        temp=self.hp['temp'], gamma=self.hp['gamma'], lambda_=self.hp['lambda_'])
-        probs = predict(X_pred, noise_pred, self.model, tau,
+        probs = predict(X_pred, noise_pred, self.model, tau_quantile,
                        C=self.hp['C'], beta_mix=self.hp['beta_mix'],
                        temp=self.hp['temp'], gamma=self.hp['gamma'])
-        return probs, tau
+        return probs, tau_quantile
 
     def train_epoch(self, dataset, indices, noise_dict, alpha, cal_ratio, device):
         """Train one epoch."""

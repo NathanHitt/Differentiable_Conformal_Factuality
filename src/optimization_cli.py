@@ -12,7 +12,7 @@ Usage:
     python optimization_cli.py --config configs/my_search.json
 
     # Quick mode (fewer alphas/trials for testing)
-    python optimization_cli.py --quick
+    python3.10 optimization_cli.py --quick
 
     # Override workers
     python optimization_cli.py --workers 8
