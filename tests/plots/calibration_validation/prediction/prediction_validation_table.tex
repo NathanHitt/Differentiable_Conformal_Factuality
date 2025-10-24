@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\caption{Prediction validation across miscoverage levels. Agreement measures node-level prediction concordance with hard baseline (100\% by definition). Coverage and precision computed against ground truth labels.}
+\label{tab:prediction_validation}
+\small
+\begin{tabular}{c|ccc|cccc|cccc}
+\toprule
+& \multicolumn{3}{c|}{\textbf{Hard}} & \multicolumn{4}{c|}{\textbf{Soft ($\tau_{\text{hard}}$)}} & \multicolumn{4}{c}{\textbf{Soft ($\tau_{\text{soft}}$, $\beta$=100)}} \\
+\cmidrule(lr){2-4} \cmidrule(lr){5-8} \cmidrule(lr){9-12}
+$\alpha$ & Cov & Prec & Size & Agr & Cov & Prec & Size & Agr & Cov & Prec & Size \\
+\midrule
+0.01 & 0.36 & 0.96 & 2.5 & 99.8 & 0.36 & 0.96 & 2.5 & 99.8 & 0.36 & 0.96 & 2.5 \\
+0.05 & 0.36 & 0.96 & 2.5 & 99.8 & 0.36 & 0.96 & 2.5 & 99.8 & 0.36 & 0.96 & 2.5 \\
+0.06 & 0.36 & 0.96 & 2.5 & 99.8 & 0.36 & 0.96 & 2.5 & 99.8 & 0.36 & 0.96 & 2.5 \\
+0.07 & 0.36 & 0.95 & 2.6 & 99.7 & 0.36 & 0.95 & 2.5 & 99.3 & 0.36 & 0.96 & 2.5 \\
+0.08 & 0.36 & 0.95 & 2.6 & 99.7 & 0.36 & 0.95 & 2.5 & 99.3 & 0.36 & 0.96 & 2.5 \\
+0.09 & 0.58 & 0.92 & 4.2 & 98.6 & 0.57 & 0.92 & 4.1 & 76.3 & 0.36 & 0.96 & 2.5 \\
+0.10 & 0.58 & 0.92 & 4.2 & 98.6 & 0.57 & 0.92 & 4.1 & 76.3 & 0.36 & 0.96 & 2.5 \\
+\bottomrule
+\end{tabular}
+\end{table}

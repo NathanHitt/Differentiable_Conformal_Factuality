@@ -36,6 +36,7 @@
     ],
     "beta": [
       20,
+      40,
       60
     ],
     "gamma": [
@@ -44,8 +45,11 @@
     "lambda_": [
       1.0
     ],
-    "tau": [
-      10
+    "violation_mode": [
+      "exponential"
+    ],
+    "squash_temp": [
+      1
     ],
     "lr": [
       0.015,

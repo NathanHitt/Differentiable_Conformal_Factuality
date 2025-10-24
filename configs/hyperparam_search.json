@@ -33,6 +33,8 @@
     "beta": [20, 40, 60],
     "gamma": [1.0],
     "lambda_": [1.0],
+    "violation_mode": ["exponential"],
+    "squash_temp": [1],
     "lr": [0.015, 0.02],
     "cal_ratio": [0.3, 0.5, 0.7],
     "train_ratio": [0.55, 0.6, 0.7, 0.75],
@@ -52,5 +54,6 @@
   "baseline_n_trials": 100,
   "n_workers": 6,
   "save_models": false,
-  "output_dir": "./results"
+  "output_dir": "./results",
+  "output_filename": "optimization_results"
 }

@@ -1,0 +1,34 @@
+\begin{table*}[t]
+\centering
+\caption{Prediction validation across miscoverage levels. Each method uses its specified threshold: Hard uses $\tau_{\text{hard}}$ from discrete quantile; Soft ($\tau_{\text{hard}}$) uses differentiable prediction with $\tau_{\text{hard}}$; Soft ($\tau_{\text{soft}}$) uses differentiable prediction with $\tau_{\text{soft}}$ from soft quantile ($\beta=100$). Coverage (Cov) = proportion of correct claims retained; Precision (Prec) = proportion of retained claims correct; Size = avg.\ claims in prediction sets; Agreement (Agr) = node-level concordance with hard baseline (\%).}
+\label{tab:prediction_validation}
+\small
+\begin{tabular}{c|cc|ccc|cccc|cccc}
+\toprule
+& \multicolumn{2}{c|}{\textbf{Thresholds}} & \multicolumn{3}{c|}{\textbf{Hard ($\tau_{\text{hard}}$)}} & \multicolumn{4}{c|}{\textbf{Soft ($\tau_{\text{hard}}$)}} & \multicolumn{4}{c}{\textbf{Soft ($\tau_{\text{soft}}$)}} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-6} \cmidrule(lr){7-10} \cmidrule(lr){11-14}
+$\alpha$ & $\tau_{\text{hard}}$ & $\tau_{\text{soft}}$ & Cov & Prec & Size & Agr & Cov & Prec & Size & Agr & Cov & Prec & Size \\
+\midrule
+0.01 & 1.00 & 1.00 & 0.34 & 0.92 & 2.5 & 98.0 & 0.33 & 0.94 & 2.3 & 98.0 & 0.33 & 0.94 & 2.3 \\
+0.02 & 1.00 & 1.00 & 0.34 & 0.92 & 2.5 & 98.0 & 0.33 & 0.94 & 2.3 & 98.0 & 0.33 & 0.94 & 2.3 \\
+0.03 & 1.00 & 1.00 & 0.34 & 0.92 & 2.5 & 98.0 & 0.33 & 0.94 & 2.3 & 98.0 & 0.33 & 0.94 & 2.3 \\
+0.04 & 1.00 & 1.00 & 0.34 & 0.92 & 2.5 & 98.0 & 0.33 & 0.94 & 2.3 & 98.0 & 0.33 & 0.94 & 2.3 \\
+0.05 & 1.00 & 1.00 & 0.34 & 0.92 & 2.5 & 98.0 & 0.33 & 0.94 & 2.3 & 98.0 & 0.33 & 0.94 & 2.3 \\
+0.06 & 1.50 & 1.00 & 0.35 & 0.92 & 2.5 & 98.6 & 0.33 & 0.92 & 2.4 & 97.2 & 0.33 & 0.94 & 2.3 \\
+0.07 & 2.00 & 1.02 & 0.56 & 0.90 & 4.1 & 98.7 & 0.55 & 0.91 & 4.0 & 75.3 & 0.33 & 0.94 & 2.3 \\
+0.08 & 2.00 & 1.58 & 0.56 & 0.90 & 4.1 & 98.7 & 0.55 & 0.91 & 4.0 & 76.9 & 0.34 & 0.92 & 2.4 \\
+0.09 & 2.00 & 2.00 & 0.56 & 0.90 & 4.1 & 98.7 & 0.55 & 0.91 & 4.0 & 77.9 & 0.35 & 0.92 & 2.5 \\
+0.10 & 2.00 & 2.00 & 0.56 & 0.90 & 4.1 & 98.7 & 0.55 & 0.91 & 4.0 & 77.9 & 0.35 & 0.92 & 2.5 \\
+0.11 & 2.00 & 2.00 & 0.56 & 0.90 & 4.1 & 98.7 & 0.55 & 0.91 & 4.0 & 77.9 & 0.35 & 0.92 & 2.5 \\
+0.12 & 2.50 & 2.00 & 0.57 & 0.91 & 4.1 & 98.7 & 0.56 & 0.91 & 4.0 & 77.5 & 0.35 & 0.92 & 2.5 \\
+0.13 & 3.00 & 2.00 & 0.69 & 0.91 & 5.0 & 98.8 & 0.68 & 0.91 & 5.0 & 85.8 & 0.55 & 0.91 & 4.0 \\
+0.14 & 3.00 & 3.00 & 0.69 & 0.91 & 5.0 & 98.8 & 0.68 & 0.91 & 5.0 & 98.8 & 0.68 & 0.91 & 5.0 \\
+0.15 & 4.00 & 3.00 & 0.76 & 0.91 & 5.6 & 97.5 & 0.74 & 0.91 & 5.4 & 91.8 & 0.68 & 0.91 & 5.0 \\
+0.16 & 4.50 & 4.00 & 0.77 & 0.91 & 5.6 & 98.4 & 0.76 & 0.91 & 5.5 & 97.0 & 0.74 & 0.91 & 5.4 \\
+0.17 & 6.00 & 4.53 & 1.00 & 0.91 & 7.2 & 99.9 & 1.00 & 0.91 & 7.2 & 75.9 & 0.76 & 0.91 & 5.5 \\
+0.18 & 6.00 & 6.00 & 1.00 & 0.91 & 7.2 & 99.9 & 1.00 & 0.91 & 7.2 & 99.9 & 1.00 & 0.91 & 7.2 \\
+0.19 & 9.00 & 8.00 & 1.00 & 0.91 & 7.3 & 100.0 & 1.00 & 0.91 & 7.3 & 99.7 & 1.00 & 0.91 & 7.2 \\
+0.20 & 1000.00 & 1000.95 & 1.00 & 0.91 & 7.3 & 100.0 & 1.00 & 0.91 & 7.3 & 100.0 & 1.00 & 0.91 & 7.3 \\
+\bottomrule
+\end{tabular}
+\end{table*}

@@ -17,6 +17,12 @@ Usage:
     # Override workers
     python optimization_cli.py --workers 8
 
+    # Enable debug mode (detailed analysis of top 3 models)
+    python optimization_cli.py --debug
+
+    # Exclude models that reject all claims
+    python optimization_cli.py --exclude-perfect-coverage
+
     # Show config without running
     python optimization_cli.py --show-config
 """
@@ -50,6 +56,12 @@ Examples:
 
   # Use 8 parallel workers
   %(prog)s --workers 8
+
+  # Enable debug mode for detailed model analysis
+  %(prog)s --debug
+
+  # Exclude models that reject all claims (coverage=1.0)
+  %(prog)s --exclude-perfect-coverage
 
   # Show configuration without running
   %(prog)s --show-config
@@ -99,6 +111,18 @@ Examples:
         '--show-config',
         action='store_true',
         help='Show configuration and exit (do not run search)'
+    )
+
+    parser.add_argument(
+        '--debug',
+        action='store_true',
+        help='Enable debug mode (detailed analysis of top 3 models per alpha)'
+    )
+
+    parser.add_argument(
+        '--exclude-perfect-coverage',
+        action='store_true',
+        help='Exclude models with coverage=1.0 (reject all claims) from best model selection'
     )
 
     return parser
@@ -174,6 +198,14 @@ def main():
     if args.save_models:
         print("Enabling model saving")
         config.save_models = True
+
+    if args.debug:
+        print("Enabling debug mode (detailed analysis of top 3 models)")
+        config.debug_mode = True
+
+    if args.exclude_perfect_coverage:
+        print("Excluding models with perfect coverage (reject all claims)")
+        config.exclude_perfect_coverage = True
 
     if args.quick:
         print("\n⚡ QUICK MODE ENABLED")

@@ -134,28 +134,87 @@ def size_invariant_validity_negatives(
 
 def violation_from_logQ(
     log_validity: torch.Tensor,
+    violation_mode: str = "minmax",
+    squash_temp: float = 1.0,
     eps: float = 1e-12,
-    debugger: FactualityDebugger | None = None
+    debugger: Optional['FactualityDebugger'] = None
 ) -> torch.Tensor:
     """
-    Transform log-validity into an increasing 'violation' curve.
+    Transform log-validity into violation scores V ∈ [0,1].
+
+    Supports multiple transformation modes:
+
+    1. "minmax": Min-max normalization (default, from paper)
+       V = 1 - (log_validity - min) / (max - min + eps)
+       - Data-driven, uses full [0,1] range
+       - No additional hyperparameters
+
+    2. "exponential": Exponential mapping (corrected sign)
+       V = 1 - exp(log_validity / squash_temp)
+       - Controlled by squash_temp (higher → smoother transition)
+       - More negative log_validity → higher V (approaches 1)
+
+    3. "minmax_exponential": Min-max followed by exponential
+       V = exp(-(1 - z_hat) / squash_temp) where z_hat is normalized
+       - Combines data-driven normalization with controllable decay
 
     Args:
         log_validity: [T] log validity scores (each ≤ 0)
-        eps: epsilon for numerical stability
+        violation_mode: one of ["minmax", "exponential", "minmax_exponential"]
+        squash_temp: temperature for exponential decay (only used in exponential modes)
+                     higher values → less aggressive penalty for violations
+        eps: epsilon for numerical stability in normalization
         debugger: optional debugger instance
 
     Returns:
-        V: [T] in [0,1], increasing with τ in expectation
+        V: [T] violation scores in [0,1], where higher V = more violation
     """
-    z = log_validity
-    z_min = torch.min(z)
-    z_max = torch.max(z)
-    z_hat = (z - z_min) / (z_max - z_min + eps)
-    V = 1.0 - z_hat
+
+    if violation_mode == "minmax":
+        # Min-max normalization (original paper formulation)
+        z = log_validity
+        z_min = torch.min(z)
+        z_max = torch.max(z)
+        z_hat = (z - z_min) / (z_max - z_min + eps)
+        V = 1.0 - z_hat
+
+    elif violation_mode == "exponential":
+        # Exponential mapping with correct sign
+        # More negative log_validity → Higher V (approaches 1)
+        # Formula: V = 1 - exp(log_validity / squash_temp)
+        # Since log_validity ≤ 0:
+        #   log_validity → -∞: exp(-∞/τ) → 0, so V → 1 (high violation)
+        #   log_validity → 0:  exp(0/τ) → 1, so V → 0 (no violation)
+        V = 1.0 - torch.exp(log_validity / squash_temp)
+        z_hat = None  # Not used in this mode
+
+    elif violation_mode == "minmax_exponential":
+        # Hybrid: normalize first, then apply exponential
+        z = log_validity
+        z_min = torch.min(z)
+        z_max = torch.max(z)
+        z_hat = (z - z_min) / (z_max - z_min + eps)
+        # Apply exponential to normalized inverse
+        V = torch.exp(-(1.0 - z_hat) / squash_temp)
+
+    else:
+        raise ValueError(f"Unknown violation_mode: {violation_mode}. "
+                        f"Must be one of ['minmax', 'exponential', 'minmax_exponential']")
 
     if debugger:
-        debugger.violation_from_logQ(log_validity, eps, z_min.item(), z_max.item(), z_hat, V)
+        z_min_val = torch.min(log_validity).item()
+        z_max_val = torch.max(log_validity).item()
+        z_hat_for_debug = z_hat if violation_mode in ["minmax", "minmax_exponential"] else None
+
+        # Pass squash_temp as eps_violation for backward compatibility with debugger
+        debugger.violation_from_logQ(
+            log_validity,
+            squash_temp,  # Passed as eps_violation parameter
+            z_min_val,
+            z_max_val,
+            z_hat_for_debug,
+            V
+        )
 
     return V
 
@@ -346,6 +405,8 @@ def compute_nonconformity_score(
     beta: float = 8.0,
     gamma: float = 1.0,
     lambda_: float = 1.0,
+    violation_mode: str = "exponential",
+    squash_temp: float = 1.0,
     eps_keep: float = 1e-8,
     eps_val: float = 1e-6,
     debugger: Optional['FactualityDebugger'] = None,
@@ -377,6 +438,8 @@ def compute_nonconformity_score(
         beta: softmax sharpness for soft supremum
         gamma: ancestor decay factor
         lambda_: violation penalty weight
+        violation_mode: one of ["minmax", "exponential", "minmax_exponential"]
+        squash_temp: temperature for exponential squashing (only used if violation_mode != "minmax")
         eps_keep: epsilon for ancestor coherence log stability
         eps_val: epsilon for validity negatives
         debugger: optional debugger instance
@@ -417,7 +480,8 @@ def compute_nonconformity_score(
     log_validity = size_invariant_validity_negatives(log_coherent, y, eps_val, debugger)
 
     # (4) violation
-    V = violation_from_logQ(log_validity, eps=1e-12, debugger=debugger)
+    V = violation_from_logQ(log_validity, violation_mode=violation_mode, squash_temp=squash_temp,
+                           eps=1e-12, debugger=debugger)
 
     # (5) soft supremum
     tau_tilde, pi = soft_supremum_from_violation(tau_list, V, beta, lambda_, eps=1e-12, debugger=debugger)
@@ -499,6 +563,8 @@ def calibrate(
     beta: float = 8.0,
     gamma: float = 1.0,
     lambda_: float = 1.0,
+    violation_mode: str = "minmax",
+    squash_temp: float = 1.0,
     eps_keep: float = 1e-8,
     eps_val: float = 1e-6,
     regularization_strength: float = 1e-2,
@@ -532,7 +598,7 @@ def calibrate(
 
         tau_est = compute_nonconformity_score(
             x, y, n, scorer, C, beta_mix, margin, temp, beta, gamma, lambda_,
-            eps_keep, eps_val, debugger
+            violation_mode, squash_temp, eps_keep, eps_val, debugger
         )
         taus.append(tau_est)
 

@@ -172,7 +172,9 @@ class Trainer:
         """Calibrate and predict (shared logic)."""
         tau_quantile = calibrate(X_cal, Y_cal, noise_cal, self.model, alpha,
                        C=self.hp['C'], beta_mix=self.hp['beta_mix'], beta=self.hp['beta'],
-                       temp=self.hp['temp'], gamma=self.hp['gamma'], lambda_=self.hp['lambda_'])
+                       temp=self.hp['temp'], gamma=self.hp['gamma'], lambda_=self.hp['lambda_'],
+                       violation_mode=self.hp.get('violation_mode', 'minmax'),
+                       squash_temp=self.hp.get('squash_temp', 1.0))
         probs = predict(X_pred, noise_pred, self.model, tau_quantile,
                        C=self.hp['C'], beta_mix=self.hp['beta_mix'],
                        temp=self.hp['temp'], gamma=self.hp['gamma'])

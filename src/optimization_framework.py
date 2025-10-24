@@ -326,6 +326,60 @@ class HyperparamSearch:
                 f"lr{params.get('lr', 0)}_cal{params.get('cal_ratio', 0)}_"
                 f"train{params.get('train_ratio', 0)}_val{params.get('val_ratio', 0)}")
 
+    def _calculate_statistical_margin(
+        self,
+        target_coverage: float,
+        n_total: int = 202,  # Default dataset size
+        confidence_level: float = 1.0  # 1.0 SE = ~68% CI, 2.0 SE = ~95% CI
+    ) -> float:
+        """
+        Calculate statistical margin for acceptance threshold based on n_folds averaging.
+
+        When averaging coverage estimates across n_folds, the variance of the mean
+        decreases by a factor of n_folds. This method calculates the standard error
+        of the averaged coverage estimate to determine an appropriate acceptance margin.
+
+        Args:
+            target_coverage: Nominal coverage level (q = 1 - alpha)
+            n_total: Total dataset size (default 202 for MATH)
+            confidence_level: Number of standard errors for margin (1.0 = 68% CI, 2.0 = 95% CI)
+
+        Returns:
+            Statistical margin to subtract from target_coverage for acceptance threshold
+
+        Example:
+            For α=0.025 (target_coverage=0.975), n_folds=50, n_total=202:
+            - n_train = 202 * 0.7 = 141
+            - n_cal = 141 * 0.5 = 70 (per fold)
+            - var_single = 0.975 * 0.025 / 70 = 0.000348
+            - var_averaged = 0.000348 / 50 = 0.0000070
+            - se = sqrt(0.0000070) = 0.0026
+            - margin (1 SE) = 0.0026
+            - adjusted_threshold = 0.975 - 0.0026 = 0.9724
+        """
+        # Estimate calibration set size per fold
+        # Assume typical train_ratio=0.7 and cal_ratio=0.5
+        train_ratio = 0.7
+        cal_ratio = 0.5
+        n_train = int(n_total * train_ratio)
+        n_cal = int(n_train * cal_ratio)
+
+        # Variance of single-fold coverage estimate
+        # For conformal prediction, coverage ~ Binomial(n_cal, q) / n_cal
+        q = target_coverage
+        var_single = q * (1 - q) / n_cal
+
+        # Variance reduces when averaging across n_folds
+        var_averaged = var_single / self.config.n_folds
+
+        # Standard error of the averaged coverage
+        se = np.sqrt(var_averaged)
+
+        # Statistical margin (default 1 SE for ~68% confidence)
+        margin = confidence_level * se
+
+        return margin
+
     def find_best_model(
         self,
         results: List[Dict],
@@ -335,7 +389,9 @@ class HyperparamSearch:
         Find best model from results, prioritizing coverage then claims retained.
 
         Models were trained with conservative alpha (alpha - alpha_margin), so we
-        evaluate them against the nominal target coverage.
+        evaluate them against the nominal target coverage. Additionally, we adjust
+        the acceptance threshold by a statistical margin based on n_folds averaging
+        to avoid rejecting models that are statistically compatible with the target.
 
         Args:
             results: List of result dictionaries
@@ -349,14 +405,34 @@ class HyperparamSearch:
 
         df = pd.DataFrame(results)
 
-        # Filter for models that meet nominal coverage requirement
-        # (models were already trained conservatively with alpha - alpha_margin)
-        valid = df[df['hard_coverage'] >= target_coverage].copy()
+        # Optionally exclude models with perfect coverage (reject all claims)
+        if self.config.exclude_perfect_coverage:
+            n_before = len(df)
+            df = df[df['hard_coverage'] < 1.0].copy()
+            n_excluded = n_before - len(df)
+            if n_excluded > 0:
+                print(f"  ℹ️  Excluded {n_excluded} model(s) with perfect coverage (reject all claims)")
+
+            # Check if all models were excluded
+            if len(df) == 0:
+                print(f"  ❌ All models had perfect coverage (reject all claims)")
+                print(f"      No valid models found for α={1.0 - target_coverage:.3f}")
+                print(f"      Consider adjusting hyperparameters or disabling exclude_perfect_coverage")
+                return None
+
+        # Calculate statistical margin based on n_folds averaging
+        statistical_margin = self._calculate_statistical_margin(target_coverage)
+        adjusted_threshold = target_coverage - statistical_margin
+
+        # Filter for models that meet adjusted coverage requirement
+        # Adjusted threshold accounts for statistical uncertainty from finite samples
+        valid = df[df['hard_coverage'] >= adjusted_threshold].copy()
 
         if len(valid) == 0:
             # No models met target - use best available
             best = df.sort_values('hard_coverage', ascending=False).iloc[0].to_dict()
-            print(f"  ⚠️  No models met HARD coverage ≥ {target_coverage:.3f}")
+            print(f"  ⚠️  No models met adjusted coverage threshold ≥ {adjusted_threshold:.4f}")
+            print(f"      (nominal target: {target_coverage:.3f}, statistical margin: {statistical_margin:.4f}, n_folds: {self.config.n_folds})")
             print(f"      Using best available: coverage={best['hard_coverage']:.3f}, "
                   f"claims={best['hard_avg_claims_retained']:.3f}")
         else:
@@ -364,7 +440,8 @@ class HyperparamSearch:
             valid = valid.sort_values('hard_avg_claims_retained', ascending=False)
             best = valid.iloc[0].to_dict()
             print(f"  ✅ Best model (HARD metrics):")
-            print(f"      Coverage: {best['hard_coverage']:.3f} (target: {target_coverage:.3f})")
+            print(f"      Coverage: {best['hard_coverage']:.3f} (nominal target: {target_coverage:.3f})")
+            print(f"      Adjusted threshold: {adjusted_threshold:.4f} (margin: ±{statistical_margin:.4f}, {self.config.n_folds} folds)")
             print(f"      Claims: {best['hard_avg_claims_retained']:.3f}")
             nominal_alpha = 1.0 - target_coverage
             if self.config.alpha_margin_pct > 0:
@@ -375,6 +452,124 @@ class HyperparamSearch:
                 print(f"      (trained with α={trained_alpha:.3f}, absolute margin={self.config.alpha_margin:.3f})")
 
         return best
+
+    def _debug_top_models(self, results: List[Dict], target_coverage: float, top_k: int = 3):
+        """
+        Print detailed debugging information for top K models.
+
+        This includes:
+        - Full hyperparameters for each model
+        - Train, val, and test performance metrics
+        - Overfitting analysis (train-val gap, val-test gap)
+        - Model statistics (if available)
+
+        Args:
+            results: List of result dictionaries
+            target_coverage: Target coverage level
+            top_k: Number of top models to analyze
+        """
+        if not results or not self.config.debug_mode:
+            return
+
+        print("\n" + "=" * 80)
+        print(f"DEBUG MODE: Detailed Analysis of Top {top_k} Models")
+        print("=" * 80)
+
+        df = pd.DataFrame(results)
+
+        # Calculate statistical margin
+        statistical_margin = self._calculate_statistical_margin(target_coverage)
+        adjusted_threshold = target_coverage - statistical_margin
+
+        # Get top K models that meet adjusted threshold, sorted by claims retained
+        valid = df[df['hard_coverage'] >= adjusted_threshold].copy()
+
+        if len(valid) == 0:
+            print("\n⚠️  WARNING: No models met adjusted threshold. Showing top models anyway.\n")
+            # Show top K by coverage
+            top_models = df.nlargest(top_k, 'hard_coverage')
+        else:
+            # Show top K by claims retained (among valid models)
+            top_models = valid.nlargest(min(top_k, len(valid)), 'hard_avg_claims_retained')
+
+        for rank, (idx, model) in enumerate(top_models.iterrows(), 1):
+            print(f"\n{'─' * 80}")
+            print(f"RANK #{rank} MODEL")
+            print(f"{'─' * 80}")
+
+            # 1. HYPERPARAMETERS
+            print("\n[1] HYPERPARAMETERS:")
+            hyperparams = {
+                'temp': model.get('temp'),
+                'beta': model.get('beta'),
+                'gamma': model.get('gamma'),
+                'lambda_': model.get('lambda_'),
+                'lr': model.get('lr'),
+                'squash_temp': model.get('squash_temp'),
+                'violation_mode': model.get('violation_mode'),
+                'train_ratio': model.get('train_ratio'),
+                'val_ratio': model.get('val_ratio'),
+                'cal_ratio': model.get('cal_ratio')
+            }
+            for key, val in hyperparams.items():
+                if val is not None:
+                    print(f"  {key:20s} = {val}")
+
+            # 2. PERFORMANCE METRICS (HARD)
+            print("\n[2] HARD EVALUATION METRICS:")
+            print(f"  {'Coverage':25s} = {model.get('hard_coverage', 0):.4f} (target: {target_coverage:.3f}, adjusted: {adjusted_threshold:.4f})")
+            print(f"  {'Avg Claims Retained':25s} = {model.get('hard_avg_claims_retained', 0):.4f}")
+            print(f"  {'Precision':25s} = {model.get('hard_precision', 0):.4f}")
+
+            # 3. SOFT METRICS (from validation/test)
+            print("\n[3] SOFT EVALUATION METRICS:")
+            print(f"  {'Soft Coverage':25s} = {model.get('coverage', 0):.4f}")
+            print(f"  {'Soft Marginal Coverage':25s} = {model.get('marginal_coverage', 0):.4f}")
+            print(f"  {'Soft Avg Claims':25s} = {model.get('avg_claims', 0):.4f}")
+            print(f"  {'Loss':25s} = {model.get('loss', 0):.4f}")
+
+            # 4. OVERFITTING ANALYSIS
+            print("\n[4] OVERFITTING ANALYSIS:")
+            # Note: We don't have separate train metrics in current setup
+            # The training function only returns val and test metrics
+            # So we use soft (test) vs hard (test) as a proxy
+            hard_cov = model.get('hard_coverage', 0)
+            soft_cov = model.get('coverage', 0)
+            hard_claims = model.get('hard_avg_claims_retained', 0)
+            soft_claims = model.get('avg_claims', 0)
+
+            print(f"  {'Coverage gap (hard-soft)':30s} = {hard_cov - soft_cov:+.4f}")
+            print(f"  {'Claims gap (hard-soft)':30s} = {hard_claims - soft_claims:+.4f}")
+
+            # Additional overfitting indicators
+            loss = model.get('loss', 0)
+            if loss > 0.5:
+                print(f"  ⚠️  High validation loss ({loss:.4f}) may indicate poor fit")
+
+            # Check if coverage is too high (might indicate overfitting to validation set)
+            if hard_cov > target_coverage + 0.05:
+                print(f"  ⚠️  Coverage exceeds target by {hard_cov - target_coverage:.3f} (potential overfit)")
+
+            # 5. STATISTICAL ASSESSMENT
+            print("\n[5] STATISTICAL ASSESSMENT:")
+            meets_nominal = "✅ YES" if hard_cov >= target_coverage else "❌ NO"
+            meets_adjusted = "✅ YES" if hard_cov >= adjusted_threshold else "❌ NO"
+            print(f"  {'Meets nominal target':30s} = {meets_nominal}")
+            print(f"  {'Meets adjusted threshold':30s} = {meets_adjusted}")
+            print(f"  {'Statistical margin':30s} = ±{statistical_margin:.4f} ({self.config.n_folds} folds)")
+
+            # Estimate confidence interval for this model's coverage
+            # Using same formula as threshold calculation
+            q = hard_cov
+            n_total = 202  # Default for MATH
+            n_train = int(n_total * 0.7)
+            n_cal = int(n_train * 0.5)
+            se = np.sqrt(q * (1 - q) / (n_cal * self.config.n_folds))
+            ci_lower = max(0, q - 1.96 * se)
+            ci_upper = min(1, q + 1.96 * se)
+            print(f"  {'95% CI for coverage':30s} = [{ci_lower:.4f}, {ci_upper:.4f}]")
+
+        print("\n" + "=" * 80 + "\n")
 
     def run_alpha_sweep(self) -> Dict:
         """
@@ -430,6 +625,9 @@ class HyperparamSearch:
             best = self.find_best_model(results, target_coverage=1 - alpha)
             if best:
                 self.best_models.append(best)
+
+            # Debug mode: print detailed analysis of top models
+            self._debug_top_models(results, target_coverage=1 - alpha, top_k=3)
 
             # Store models if requested
             if models:
@@ -587,7 +785,7 @@ class HyperparamSearch:
                    'alpha_margin_pct': self.config.alpha_margin_pct}
         )
 
-        results_path = ResultsManager.save(standard_results, save_dir, prefix="optimization_results")
+        results_path = ResultsManager.save(standard_results, save_dir, prefix=self.config.output_filename)
 
         print(f"\n{'=' * 80}")
         print(f"All results saved to: {save_dir}")

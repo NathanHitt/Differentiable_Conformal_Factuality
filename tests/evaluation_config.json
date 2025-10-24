@@ -103,11 +103,34 @@
   },
   "_comment_alpha_margin": "Alpha margin for documentation. Absolute: train at alpha-margin. Percentage: train at alpha*(1-pct). Evaluation uses nominal alpha.",
   "alpha_margin": 0.0,
-  "alpha_margin_pct": 0.1,
+  "alpha_margin_pct": 0.0,
   "plotting": {
     "dpi": 300,
     "format": "png",
     "style": "seaborn-v0_8-darkgrid"
   },
-  "random_seed": 42
+  "random_seed": 42,
+  "calibration_validation": {
+    "dataset": "data/MATH_generated_annotations.json",
+    "alphas": [0.01, 0.02, 0.03, 0.04, 0.05, 0.06, 0.07, 0.08, 0.09, 0.1],
+    "hyperparams": {
+      "C": 6.0,
+      "beta_mix": 0.5,
+      "temp": 0.2,
+      "beta": 20.0,
+      "gamma": 1.0,
+      "lambda_": 1.0,
+      "margin": 1000,
+      "noise": 0.0,
+      "violation_mode": "exponential"
+    },
+    "convergence_temps": [1.0, 0.5, 0.2, 0.1, 0.05, 0.01],
+    "exact_match_epsilon": 1e-6,
+    "outlier_threshold": 0.1,
+    "output_dir": "tests/plots/calibration_validation",
+    "train_ratio": 0.4,
+    "val_ratio": 0.1,
+    "cal_ratio": 0.3,
+    "seed": 42
+  }
 }

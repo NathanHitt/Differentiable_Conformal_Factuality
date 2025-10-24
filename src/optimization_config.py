@@ -89,6 +89,9 @@ class SearchConfig:
     n_workers: int = 1
     save_models: bool = False
     output_dir: str = "./results"
+    output_filename: str = "optimization_results"  # Base filename for saved results (without extension)
+    debug_mode: bool = False  # Enable detailed debugging output for top models
+    exclude_perfect_coverage: bool = False  # Exclude models with coverage=1.0 (reject all claims)
 
     def __post_init__(self):
         """Validate configuration after initialization."""
@@ -161,7 +164,10 @@ class SearchConfig:
             'baseline_n_trials': self.baseline_n_trials,
             'n_workers': self.n_workers,
             'save_models': self.save_models,
-            'output_dir': self.output_dir
+            'output_dir': self.output_dir,
+            'output_filename': self.output_filename,
+            'debug_mode': self.debug_mode,
+            'exclude_perfect_coverage': self.exclude_perfect_coverage
         }
 
         with open(path, 'w') as f:
@@ -260,6 +266,8 @@ class SearchConfig:
         if self.evaluate_baseline:
             lines.append(f"  Baseline trials: {self.baseline_n_trials}")
         lines.append(f"  Save models: {self.save_models}")
+        lines.append(f"  Debug mode: {self.debug_mode}")
+        lines.append(f"  Exclude perfect coverage: {self.exclude_perfect_coverage}")
         lines.append(f"  Output directory: {self.output_dir}")
         lines.append("=" * 80)
 
