@@ -26,7 +26,7 @@
 
   "base_hyperparams": {
     "C": 6.0,
-    "beta_mix": 1.0
+    "beta_mix": 0.0
   },
 
   "exclude_perfect_coverage": false,
