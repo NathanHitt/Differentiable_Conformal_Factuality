@@ -46,7 +46,7 @@
 
   "search_space": {
     "temp": [0.1, 0.2, 0.5, 1.0],
-    "beta": [0.1, 1, 5, 20, 60],
+    "beta": [0.1, 1, 5, 20, 60, 100],
     "gamma": [0.8, 1, 1.2],
     "lambda_": [0.8, 1, 1.2],
     "violation_mode": ["exponential"],
