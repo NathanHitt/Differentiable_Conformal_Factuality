@@ -623,13 +623,22 @@ def predict(
     tau_tilde: torch.Tensor,
     C: float = 6.0,
     beta_mix: float = 0.0,
+    margin: float = 20.0,
     temp: float = 0.2,
+    beta: float = 20.0,
     gamma: float = 1.0,
-    eps_keep: float = 1e-8,
+    lambda_: float = 1.0,
+    eps: float = 1e-8,
     debugger: Optional['FactualityDebugger'] = None
 ) -> List[torch.Tensor]:
     """
-    Smooth prediction: construct prediction sets using learned threshold.
+    Soft prediction with argmax over threshold grid (mirrors hard Coherent Factuality).
+
+    Performs differentiable argmax optimization at test time:
+        U_filtered, τ_filtered = arg max_{(U,τ) | τ < τ_calibrated} τ
+
+    This finds the largest threshold below the calibrated threshold that still
+    yields a coherently factual subgraph.
 
     Args:
         X: list of test examples (dicts with 'features', 'adj', 'ancestors' tensors)
@@ -638,9 +647,12 @@ def predict(
         tau_tilde: learned threshold from calibration (scalar tensor)
         C: constant for risk transformation
         beta_mix: mixing parameter for risk computation
-        temp: temperature for soft operations
+        margin: margin for building threshold grid below tau_tilde
+        temp: temperature for soft keep operation
+        beta: sharpness parameter for soft argmax (higher = closer to hard argmax)
         gamma: ancestor decay factor
-        eps_keep: epsilon for ancestor coherence
+        lambda_: utility trade-off parameter (balances threshold size vs validity)
+        eps: epsilon for numerical stability
         debugger: optional debugger instance
 
     Returns:
@@ -651,39 +663,81 @@ def predict(
 
     predictions = []
 
-    # Ensure tau_tilde is a 1D tensor for soft_keep [T=1]
+    # Ensure tau_tilde is a tensor
     if not isinstance(tau_tilde, torch.Tensor):
-        tau_tilde = torch.tensor([tau_tilde], dtype=torch.float32)
-    elif tau_tilde.ndim == 0:
+        tau_tilde = torch.tensor(tau_tilde, dtype=torch.float32)
+    if tau_tilde.ndim == 0:
         tau_tilde = tau_tilde.unsqueeze(0)
 
     for i, (x, n) in enumerate(zip(X, noise)):
         if debugger:
             debugger.prediction_example(i+1, len(X))
 
-        # Extract data - expect proper tensor structure from Reasoning_Graph_Dataset
-        features = x['features']  # [n, m] tensor
-        adj = x['adj']  # [n, n] tensor
-        ancestors = x['ancestors']  # [n, n] tensor
+        # Extract data
+        features = x['features']  # [n_nodes, n_features] tensor
+        adj = x['adj']  # [n_nodes, n_nodes] tensor
+        ancestors = x['ancestors']  # [n_nodes, n_nodes] tensor
 
         # Get scores from model
-        scores = scorer.forward(features)  # [n] tensor
+        scores = scorer.forward(features)  # [n_nodes] tensor
 
         # Compute risks for all nodes
-        risks = compute_risk(scores, adj, C, beta_mix, n, debugger)  # [n] tensor
+        risks = compute_risk(scores, adj, C, beta_mix, n, debugger)  # [n_nodes] tensor
 
-        # Soft Keep: sigmoid-smoothed thresholding
-        p_keep = soft_keep(risks, tau_tilde, temp, debugger)  # [n, 1] tensor
+        # Build threshold grid below tau_tilde
+        # Create grid from min_risk - margin to tau_tilde
+        tau_grid_full = build_tau_grid(risks, margin, debugger)  # [T] tensor
 
-        # Ancestor Coherence: enforces graph structure
-        log_coherent = ancestor_coherence(p_keep, ancestors, gamma, eps_keep, debugger)  # [n, 1] tensor
+        # Filter to only thresholds below tau_tilde (using detached comparison for filtering)
+        tau_tilde_val = tau_tilde[0].detach() if tau_tilde.requires_grad else tau_tilde[0]
+        tau_grid = tau_grid_full[tau_grid_full < tau_tilde_val]  # [T_filtered] tensor
 
-        coherent_probs = log_coherent.exp().squeeze(-1)  # [n] tensor
+        if len(tau_grid) == 0:
+            # If no thresholds below tau_tilde, use tau_tilde itself
+            tau_grid = tau_tilde.clone()
+
+        T = len(tau_grid)  # Number of candidate thresholds
+
+        # Evaluate each threshold
+        all_probs = []  # [T, n_nodes] - probabilities for each threshold
+        utilities = []  # [T] - utility score for each threshold
+
+        for tau_idx in range(T):
+            tau_candidate = tau_grid[tau_idx].view(1)  # [1] tensor for soft_keep
+
+            # Soft keep at this threshold
+            p_keep_tau = soft_keep(risks, tau_candidate, temp, None)  # [n_nodes, 1]
+
+            # Ancestor coherence
+            log_coherent_tau = ancestor_coherence(p_keep_tau, ancestors, gamma, eps, None)  # [n_nodes, 1]
+            coherent_probs_tau = log_coherent_tau.exp().squeeze(-1)  # [n_nodes]
+
+            all_probs.append(coherent_probs_tau)
+
+            # Compute utility score: balance threshold size with validity
+            # validity_score = average coherence probability (how valid the subgraph is)
+            validity_score = coherent_probs_tau.mean()
+
+            # utility = λ * τ + validity_score
+            # Higher utility for larger thresholds that maintain validity
+            utility = lambda_ * tau_candidate.squeeze() + validity_score
+            utilities.append(utility)
+
+        # Stack probabilities and utilities
+        all_probs = torch.stack(all_probs, dim=0)  # [T, n_nodes]
+        utilities = torch.stack(utilities, dim=0)  # [T]
+
+        # Soft argmax: use softmax to weight toward high-utility thresholds
+        # As beta → ∞, this approaches hard argmax
+        weights = torch.softmax(beta * utilities, dim=0)  # [T]
+
+        # Weighted combination of probabilities
+        final_probs = (weights.unsqueeze(1) * all_probs).sum(dim=0)  # [n_nodes]
 
         if debugger:
-            debugger.prediction_results(risks, p_keep, coherent_probs)
+            debugger.prediction_results(risks, all_probs[-1].unsqueeze(-1), final_probs)
 
-        predictions.append(coherent_probs)
+        predictions.append(final_probs)
 
     if debugger:
         debugger.prediction_end()

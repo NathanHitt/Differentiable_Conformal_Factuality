@@ -11,16 +11,19 @@
     0.09,
     0.1
   ],
-  "dataset_path": "data/MATH_generated_annotations.json",
+  "dataset_path": "data/MATH_generated_annotations_with_nx_features.json",
   "feature_cols": [
     "frequency-score",
-    "claim_index",
-    "coherent_to_ancestors",
-    "inference_gap_size",
-    "has_missing_dependencies",
-    "has_unnecessary_dependencies",
-    "problem_relevance",
-    "uses_problem_data"
+    "nx_in_degree",
+    "nx_out_degree",
+    "nx_pagerank",
+    "nx_betweenness",
+    "nx_closeness",
+    "nx_clustering",
+    "nx_is_source",
+    "nx_is_sink",
+    "nx_reachability",
+    "nx_depth_from_sources"
   ],
   "base_hyperparams": {
     "C": 6.0,
@@ -69,7 +72,7 @@
   "n_workers": 6,
   "save_models": false,
   "output_dir": "./results",
-  "output_filename": "optimization_results_informative",
+  "output_filename": "optimization_results_frequency_graph",
   "debug_mode": true,
   "exclude_perfect_coverage": false
 }

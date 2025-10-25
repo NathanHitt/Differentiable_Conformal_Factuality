@@ -20,7 +20,7 @@ from src.differentiable_conformal_factuality import (
 )
 from src.utilities import *
 from src.models import *
-from src.hard_conformal_factuality.non_conformity import r_score, highest_risk_graph, graph_anno
+from src.hard.non_conformity import r_score, highest_risk_graph, graph_anno
 from src.reasonining_graph_dataset import Reasoning_Graph_Dataset
 
 

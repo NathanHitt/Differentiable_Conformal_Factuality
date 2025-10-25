@@ -16,7 +16,7 @@ sys.path.append(os.path.abspath(os.path.join(os.getcwd(), '..')))
 from src.differentiable_conformal_factuality import calibrate, predict, compute_soft_retention_loss
 from src.utilities import set_seed, split_indices, split_dataset, get_data_batch, compute_quantile
 from src.models import LogisticClaimScorer
-from src.hard_conformal_factuality.non_conformity import r_score, highest_risk_graph
+from src.hard.non_conformity import r_score, highest_risk_graph
 from src.reasonining_graph_dataset import Reasoning_Graph_Dataset
 from src.debugger import TrainingDebugger
 
@@ -177,7 +177,11 @@ class Trainer:
                        squash_temp=self.hp.get('squash_temp', 1.0))
         probs = predict(X_pred, noise_pred, self.model, tau_quantile,
                        C=self.hp['C'], beta_mix=self.hp['beta_mix'],
-                       temp=self.hp['temp'], gamma=self.hp['gamma'])
+                       margin=self.hp.get('margin', 20.0),
+                       temp=self.hp['temp'],
+                       beta=self.hp['beta'],
+                       gamma=self.hp['gamma'],
+                       lambda_=self.hp['lambda_'])
         return probs, tau_quantile
 
     def train_epoch(self, dataset, indices, noise_dict, alpha, cal_ratio, device):
