@@ -61,6 +61,13 @@ class HyperparamSearch:
         self.baseline_results = []
         self.trained_models = []
 
+        # Pre-load dataset ONCE to avoid redundant disk I/O (86k+ loads)
+        # This dramatically speeds up hyperparameter search
+        from src.reasonining_graph_dataset import Reasoning_Graph_Dataset
+        print(f"Pre-loading dataset: {config.dataset_path}")
+        self._dataset = Reasoning_Graph_Dataset(config.dataset_path, config.feature_cols)
+        print(f"✓ Dataset loaded: {len(self._dataset)} examples")
+
     def _generate_combinations(self) -> List[Dict[str, Any]]:
         """
         Generate all hyperparameter combinations from search space.
@@ -157,11 +164,10 @@ class HyperparamSearch:
             if seed is not None:
                 training_config['seed'] = seed
 
-            # REUSE existing training function
+            # REUSE existing training function with pre-loaded dataset
             model, metrics = train_conformal_scorer(
-                data_path=self.config.dataset_path,
+                dataset=self._dataset,  # Use pre-loaded dataset instead of path
                 hyperparams=hyperparams,
-                use_cols=self.config.feature_cols,
                 verbose=False,
                 **training_config
             )

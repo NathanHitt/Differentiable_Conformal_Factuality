@@ -250,8 +250,8 @@ class Trainer:
 # ============================================================================
 
 def train_conformal_scorer(
-    data_path: str,
-    hyperparams: Dict,
+    data_path: str = None,
+    hyperparams: Dict = None,
     n_epochs: int = 50,
     lr: float = 0.01,
     alpha: float = 0.1,
@@ -262,10 +262,16 @@ def train_conformal_scorer(
     cal_ratio: float = 0.5,
     train_ratio: float = 0.7,
     val_ratio: float = 0.15,
-    verbose: bool = True
+    verbose: bool = True,
+    dataset: Reasoning_Graph_Dataset = None
 ) -> Tuple[nn.Module, Dict[str, float]]:
     """
     Train a conformal scorer model.
+
+    Args:
+        data_path: Path to dataset JSON file (optional if dataset provided)
+        dataset: Pre-loaded dataset object (optional, for performance)
+        ... (other args)
 
     Returns:
         (trained_model, metrics_dict)
@@ -275,8 +281,9 @@ def train_conformal_scorer(
     device = torch.device(device)
     debugger = TrainingDebugger(enabled=verbose)
 
-    # Data
-    dataset = Reasoning_Graph_Dataset(data_path, use_cols or ['frequency-score'])
+    # Data - load only if not pre-loaded
+    if dataset is None:
+        dataset = Reasoning_Graph_Dataset(data_path, use_cols or ['frequency-score'])
     noise_dict = {i: np.random.normal(0, 1) for i in range(len(dataset))}
     train_idx, val_idx, test_idx = split_dataset(dataset, train_ratio, val_ratio, seed)
 
