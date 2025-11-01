@@ -48,7 +48,7 @@
     "temp": [0.1, 0.2, 0.5, 1.0],
     "beta": [1, 5, 40, 100],
     "gamma": [1],
-    "lambda_": [0.8, 1, 1.2],
+    "lambda_": [0.1, 0.3, 1],
     "violation_mode": ["exponential"],
     "squash_temp": [0.8, 1.0],
     "cutoff_temp": [0.01],
