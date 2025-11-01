@@ -517,6 +517,7 @@ class HyperparamSearch:
                 'lambda_': model.get('lambda_'),
                 'lr': model.get('lr'),
                 'squash_temp': model.get('squash_temp'),
+                'cutoff_temp': model.get('cutoff_temp'),
                 'violation_mode': model.get('violation_mode'),
                 'train_ratio': model.get('train_ratio'),
                 'val_ratio': model.get('val_ratio'),
