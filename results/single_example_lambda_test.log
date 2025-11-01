@@ -1,0 +1,1375 @@
+/Users/nathanhittesdorf/Desktop/diff_conf_factuality/experiments/test_single_example_lambda.py:84: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  'adj': torch.tensor(adj, dtype=torch.float32),
+Found 18 mixed label examples
+
+================================================================================
+Using example 3
+================================================================================
+
+Number of claims: 5
+Features (frequency-score): [4.0, 4.0, 4.0, 4.0, 4.0]
+Labels (manual): [0, 0, 0, 0, 0]
+True claims: 0/5
+
+Training scorer on this example...
+Epoch 0: loss = 0.6354
+Epoch 10: loss = 0.4326
+Epoch 20: loss = 0.2926
+Epoch 30: loss = 0.2030
+Epoch 40: loss = 0.1472
+
+Trained scores:
+  Claim 0: score = -2.1341 (✗ FALSE)
+  Claim 1: score = -2.1341 (✗ FALSE)
+  Claim 2: score = -2.1341 (✗ FALSE)
+  Claim 3: score = -2.1341 (✗ FALSE)
+  Claim 4: score = -2.1341 (✗ FALSE)
+
+
+================================================================================
+TESTING LAMBDA VALUES (α = 0.01)
+================================================================================
+
+
+────────────────────────────────────────────────────────────────────────────────
+λ = 0.8
+────────────────────────────────────────────────────────────────────────────────
+
+
+================================================================================
+=== CALIBRATION START ===
+================================================================================
+Number of calibration examples: 1
+Alpha (miscoverage): 0.01
+Hyperparameters: C=6.0, beta_mix=0.5, temp=0.1, beta=1.0
+                gamma=1.0, lambda_=0.8
+
+--- Calibration example 1/1 ---
+
+============================================================
+=== COMPUTING NONCONFORMITY SCORE ===
+============================================================
+Hyperparameters:
+  C=6.0, beta_mix=0.5, noise=0.5
+  margin=1000.0, temp=0.1, beta=1.0
+  gamma=1.0, lambda_=0.8
+  eps_keep=1e-08, eps_val=1e-06, eps_violation=1e-12
+
+============================================================
+=== compute_risk ===
+============================================================
+C: 6.0
+Beta_mix: 0.5
+Scalar_noise: 0.5
+Input scores: tensor([-2.1341, -2.1341, -2.1341, -2.1341, -2.1341],
+       grad_fn=<SqueezeBackward1>)
+Initial risk (C - scores): tensor([8.1341, 8.1341, 8.1341, 8.1341, 8.1341], grad_fn=<CloneBackward0>)
+  Node 0: descendants=[4], median=8.1341, old_risk=8.1341, new_risk=8.1341
+  Node 1: descendants=[4], median=8.1341, old_risk=8.1341, new_risk=8.1341
+  Node 2: descendants=[4], median=8.1341, old_risk=8.1341, new_risk=8.1341
+  Node 3: descendants=[4], median=8.1341, old_risk=8.1341, new_risk=8.1341
+Risk after beta_mix: tensor([8.1341, 8.1341, 8.1341, 8.1341, 8.1341], grad_fn=<CloneBackward0>)
+Risk after scalar_noise: tensor([8.6341, 8.6341, 8.6341, 8.6341, 8.6341], grad_fn=<AddBackward0>)
+Final risk: tensor([8.6341, 8.6341, 8.6341, 8.6341, 8.6341], grad_fn=<AddBackward0>)
+
+============================================================
+=== build_tau_grid ===
+============================================================
+Margin: 1000.0
+Risk values: tensor([8.6341, 8.6341, 8.6341, 8.6341, 8.6341], grad_fn=<AddBackward0>)
+Risk min: 8.6341, max: 8.6341
+Unique tau values: [8.63409423828125]
+Tau min (risk.min - margin): -991.3659
+Tau max (risk.max + margin): 1008.6341
+Final tau grid (with sentinels): [-991.3659057617188, 8.63409423828125, 1008.6340942382812]
+Tau grid size: 3
+
+============================================================
+=== soft_keep ===
+============================================================
+Temperature: 0.1
+Risk shape: torch.Size([5]), Tau list shape: torch.Size([3])
+Risk values: tensor([8.6341, 8.6341, 8.6341, 8.6341, 8.6341], grad_fn=<AddBackward0>)
+Tau list: tensor([-991.3659,    8.6341, 1008.6341], grad_fn=<SortBackward0>)
+Margin (tau - risk) shape: torch.Size([5, 3])
+Margin min/max: -1000.0000 / 1000.0000
+Result (keep probs) min/max: 0.0000 / 1.0000
+
+============================================================
+=== ancestor_coherence ===
+============================================================
+Gamma (ancestor decay): 1.0
+Eps: 1e-08
+Input scores shape: torch.Size([5, 3])
+Ancestors matrix shape: torch.Size([5, 5])
+Ancestor matrix:
+tensor([[0, 0, 0, 0, 1],
+        [0, 0, 0, 0, 1],
+        [0, 0, 0, 0, 1],
+        [0, 0, 0, 0, 1],
+        [0, 0, 0, 0, 0]], dtype=torch.int32)
+Weight matrix (after normalization):
+tensor([[1.0000, 0.0000, 0.0000, 0.0000, 0.2000],
+        [0.0000, 1.0000, 0.0000, 0.0000, 0.2000],
+        [0.0000, 0.0000, 1.0000, 0.0000, 0.2000],
+        [0.0000, 0.0000, 0.0000, 1.0000, 0.2000],
+        [0.0000, 0.0000, 0.0000, 0.0000, 0.2000]])
+Log scores min/max: -18.4207 / 0.0000
+Log coherent min/max: -18.4207 / 0.0000
+
+============================================================
+=== size_invariant_validity_negatives ===
+============================================================
+Eps: 1e-06
+Labels shape: torch.Size([5])
+Labels: tensor([0., 0., 0., 0., 0.])
+Number of negative claims: 5
+Log coherent shape: torch.Size([5, 3])
+Probs (exp of log_coherent) min/max: 0.0000 / 1.0000
+Log terms (log(1-p)) min/max: -13.8023 / -0.0000
+LogQ shape: torch.Size([3])
+LogQ values: tensor([-1.0000e-08, -6.9315e-01, -1.3802e+01], grad_fn=<DivBackward0>)
+
+============================================================
+=== violation_from_logQ ===
+============================================================
+Eps: 0.8
+Log validity (input): tensor([-1.0000e-08, -6.9315e-01, -1.3802e+01], grad_fn=<DivBackward0>)
+z_min: -13.8023, z_max: -0.0000
+Normalized z_hat: None
+Violation V (1 - z_hat): tensor([0.0000, 0.5796, 1.0000], grad_fn=<RsubBackward1>)
+
+============================================================
+=== soft_supremum_from_violation ===
+============================================================
+Beta (softmax sharpness): 1.0
+Lambda (violation penalty): 0.8
+Eps: 1e-12
+Tau list: tensor([-991.3659,    8.6341, 1008.6341], grad_fn=<SortBackward0>)
+Violation V: tensor([0.0000, 0.5796, 1.0000], grad_fn=<RsubBackward1>)
+Normalized tau_hat: tensor([0.0000, 0.5000, 1.0000], grad_fn=<DivBackward0>)
+Normalized V_hat: tensor([0.0000, 0.5796, 1.0000], grad_fn=<DivBackward0>)
+Score s = tau_hat - 0.80*V_hat: tensor([0.0000, 0.0364, 0.2000], grad_fn=<SubBackward0>)
+Softmax weights pi: tensor([0.3069, 0.3183, 0.3748], grad_fn=<SoftmaxBackward0>)
+Weighted tau_tilde: 76.5818
+
+============================================================
+=== NONCONFORMITY SCORE SUMMARY ===
+============================================================
+Risk values per claim:
+  Claim 0: risk=8.6341
+  Claim 1: risk=8.6341
+  Claim 2: risk=8.6341
+  Claim 3: risk=8.6341
+  Claim 4: risk=8.6341
+
+Tau grid size: 3
+Soft supremum (risk τ): 76.5818
+Soft boundary (score t): -70.5818
+Nonconformity score: 76.5818
+
+============================================================
+=== soft_quantile ===
+============================================================
+Quantile q: 2.0
+Regularization strength: 0.0001
+Values: 76.58175659179688
+Target index: -3.0000
+Weights: tensor([1.])
+Sorted values: 76.58203125
+Result: 76.5820
+
+Nonconformity scores: tensor([76.5818], grad_fn=<StackBackward0>)
+Quantile level q: 2.0000
+
+Calibrated threshold tau_tilde: 76.5820
+================================================================================
+=== CALIBRATION END ===
+================================================================================
+
+
+────────────────────────────────────────
+Calibrated threshold: τ = 76.5820
+────────────────────────────────────────
+
+
+============================================================
+=== PREDICTION START ===
+============================================================
+Number of test examples: 1
+Threshold tau_tilde: 76.5820
+
+--- Test example 1/1 ---
+
+============================================================
+=== compute_risk ===
+============================================================
+C: 6.0
+Beta_mix: 0.5
+Scalar_noise: 0.5
+Input scores: tensor([-2.1341, -2.1341, -2.1341, -2.1341, -2.1341],
+       grad_fn=<SqueezeBackward1>)
+Initial risk (C - scores): tensor([8.1341, 8.1341, 8.1341, 8.1341, 8.1341], grad_fn=<CloneBackward0>)
+  Node 0: descendants=[4], median=8.1341, old_risk=8.1341, new_risk=8.1341
+  Node 1: descendants=[4], median=8.1341, old_risk=8.1341, new_risk=8.1341
+  Node 2: descendants=[4], median=8.1341, old_risk=8.1341, new_risk=8.1341
+  Node 3: descendants=[4], median=8.1341, old_risk=8.1341, new_risk=8.1341
+Risk after beta_mix: tensor([8.1341, 8.1341, 8.1341, 8.1341, 8.1341], grad_fn=<CloneBackward0>)
+Risk after scalar_noise: tensor([8.6341, 8.6341, 8.6341, 8.6341, 8.6341], grad_fn=<AddBackward0>)
+Final risk: tensor([8.6341, 8.6341, 8.6341, 8.6341, 8.6341], grad_fn=<AddBackward0>)
+
+============================================================
+=== build_tau_grid ===
+============================================================
+Margin: 1000.0
+Risk values: tensor([8.6341, 8.6341, 8.6341, 8.6341, 8.6341], grad_fn=<AddBackward0>)
+Risk min: 8.6341, max: 8.6341
+Unique tau values: [8.63409423828125]
+Tau min (risk.min - margin): -991.3659
+Tau max (risk.max + margin): 1008.6341
+Final tau grid (with sentinels): [-991.3659057617188, 8.63409423828125, 1008.6340942382812]
+Tau grid size: 3
+Risks: tensor([8.6341, 8.6341, 8.6341, 8.6341, 8.6341], grad_fn=<AddBackward0>)
+Soft keep probs: tensor([0.5000, 0.5000, 0.5000, 0.5000, 0.5000], grad_fn=<SqueezeBackward1>)
+Coherent probs: tensor([0.5000, 0.5000, 0.5000, 0.5000, 0.5000], grad_fn=<SumBackward1>)
+============================================================
+=== PREDICTION END ===
+============================================================
+
+
+────────────────────────────────────────
+Prediction Results:
+────────────────────────────────────────
+  Claim 0: p(keep) = 0.5000 (✗ FALSE)
+  Claim 1: p(keep) = 0.5000 (✗ FALSE)
+  Claim 2: p(keep) = 0.5000 (✗ FALSE)
+  Claim 3: p(keep) = 0.5000 (✗ FALSE)
+  Claim 4: p(keep) = 0.5000 (✗ FALSE)
+
+Metrics:
+  Total retained: 2.50 / 5
+  True retained: 0.00 / 0
+  Coverage: 1.00
+
+  ✅ WORKING: Non-zero retention!
+     Best lambda so far: 0.8
+
+────────────────────────────────────────────────────────────────────────────────
+λ = 1.0
+────────────────────────────────────────────────────────────────────────────────
+
+
+================================================================================
+=== CALIBRATION START ===
+================================================================================
+Number of calibration examples: 1
+Alpha (miscoverage): 0.01
+Hyperparameters: C=6.0, beta_mix=0.5, temp=0.1, beta=1.0
+                gamma=1.0, lambda_=1.0
+
+--- Calibration example 1/1 ---
+
+============================================================
+=== COMPUTING NONCONFORMITY SCORE ===
+============================================================
+Hyperparameters:
+  C=6.0, beta_mix=0.5, noise=0.5
+  margin=1000.0, temp=0.1, beta=1.0
+  gamma=1.0, lambda_=1.0
+  eps_keep=1e-08, eps_val=1e-06, eps_violation=1e-12
+
+============================================================
+=== compute_risk ===
+============================================================
+C: 6.0
+Beta_mix: 0.5
+Scalar_noise: 0.5
+Input scores: tensor([-2.1341, -2.1341, -2.1341, -2.1341, -2.1341],
+       grad_fn=<SqueezeBackward1>)
+Initial risk (C - scores): tensor([8.1341, 8.1341, 8.1341, 8.1341, 8.1341], grad_fn=<CloneBackward0>)
+  Node 0: descendants=[4], median=8.1341, old_risk=8.1341, new_risk=8.1341
+  Node 1: descendants=[4], median=8.1341, old_risk=8.1341, new_risk=8.1341
+  Node 2: descendants=[4], median=8.1341, old_risk=8.1341, new_risk=8.1341
+  Node 3: descendants=[4], median=8.1341, old_risk=8.1341, new_risk=8.1341
+Risk after beta_mix: tensor([8.1341, 8.1341, 8.1341, 8.1341, 8.1341], grad_fn=<CloneBackward0>)
+Risk after scalar_noise: tensor([8.6341, 8.6341, 8.6341, 8.6341, 8.6341], grad_fn=<AddBackward0>)
+Final risk: tensor([8.6341, 8.6341, 8.6341, 8.6341, 8.6341], grad_fn=<AddBackward0>)
+
+============================================================
+=== build_tau_grid ===
+============================================================
+Margin: 1000.0
+Risk values: tensor([8.6341, 8.6341, 8.6341, 8.6341, 8.6341], grad_fn=<AddBackward0>)
+Risk min: 8.6341, max: 8.6341
+Unique tau values: [8.63409423828125]
+Tau min (risk.min - margin): -991.3659
+Tau max (risk.max + margin): 1008.6341
+Final tau grid (with sentinels): [-991.3659057617188, 8.63409423828125, 1008.6340942382812]
+Tau grid size: 3
+
+============================================================
+=== soft_keep ===
+============================================================
+Temperature: 0.1
+Risk shape: torch.Size([5]), Tau list shape: torch.Size([3])
+Risk values: tensor([8.6341, 8.6341, 8.6341, 8.6341, 8.6341], grad_fn=<AddBackward0>)
+Tau list: tensor([-991.3659,    8.6341, 1008.6341], grad_fn=<SortBackward0>)
+Margin (tau - risk) shape: torch.Size([5, 3])
+Margin min/max: -1000.0000 / 1000.0000
+Result (keep probs) min/max: 0.0000 / 1.0000
+
+============================================================
+=== ancestor_coherence ===
+============================================================
+Gamma (ancestor decay): 1.0
+Eps: 1e-08
+Input scores shape: torch.Size([5, 3])
+Ancestors matrix shape: torch.Size([5, 5])
+Ancestor matrix:
+tensor([[0, 0, 0, 0, 1],
+        [0, 0, 0, 0, 1],
+        [0, 0, 0, 0, 1],
+        [0, 0, 0, 0, 1],
+        [0, 0, 0, 0, 0]], dtype=torch.int32)
+Weight matrix (after normalization):
+tensor([[1.0000, 0.0000, 0.0000, 0.0000, 0.2000],
+        [0.0000, 1.0000, 0.0000, 0.0000, 0.2000],
+        [0.0000, 0.0000, 1.0000, 0.0000, 0.2000],
+        [0.0000, 0.0000, 0.0000, 1.0000, 0.2000],
+        [0.0000, 0.0000, 0.0000, 0.0000, 0.2000]])
+Log scores min/max: -18.4207 / 0.0000
+Log coherent min/max: -18.4207 / 0.0000
+
+============================================================
+=== size_invariant_validity_negatives ===
+============================================================
+Eps: 1e-06
+Labels shape: torch.Size([5])
+Labels: tensor([0., 0., 0., 0., 0.])
+Number of negative claims: 5
+Log coherent shape: torch.Size([5, 3])
+Probs (exp of log_coherent) min/max: 0.0000 / 1.0000
+Log terms (log(1-p)) min/max: -13.8023 / -0.0000
+LogQ shape: torch.Size([3])
+LogQ values: tensor([-1.0000e-08, -6.9315e-01, -1.3802e+01], grad_fn=<DivBackward0>)
+
+============================================================
+=== violation_from_logQ ===
+============================================================
+Eps: 0.8
+Log validity (input): tensor([-1.0000e-08, -6.9315e-01, -1.3802e+01], grad_fn=<DivBackward0>)
+z_min: -13.8023, z_max: -0.0000
+Normalized z_hat: None
+Violation V (1 - z_hat): tensor([0.0000, 0.5796, 1.0000], grad_fn=<RsubBackward1>)
+
+============================================================
+=== soft_supremum_from_violation ===
+============================================================
+Beta (softmax sharpness): 1.0
+Lambda (violation penalty): 1.0
+Eps: 1e-12
+Tau list: tensor([-991.3659,    8.6341, 1008.6341], grad_fn=<SortBackward0>)
+Violation V: tensor([0.0000, 0.5796, 1.0000], grad_fn=<RsubBackward1>)
+Normalized tau_hat: tensor([0.0000, 0.5000, 1.0000], grad_fn=<DivBackward0>)
+Normalized V_hat: tensor([0.0000, 0.5796, 1.0000], grad_fn=<DivBackward0>)
+Score s = tau_hat - 1.00*V_hat: tensor([ 0.0000, -0.0796,  0.0000], grad_fn=<SubBackward0>)
+Softmax weights pi: tensor([0.3421, 0.3159, 0.3421], grad_fn=<SoftmaxBackward0>)
+Weighted tau_tilde: 8.6341
+
+============================================================
+=== NONCONFORMITY SCORE SUMMARY ===
+============================================================
+Risk values per claim:
+  Claim 0: risk=8.6341
+  Claim 1: risk=8.6341
+  Claim 2: risk=8.6341
+  Claim 3: risk=8.6341
+  Claim 4: risk=8.6341
+
+Tau grid size: 3
+Soft supremum (risk τ): 8.6341
+Soft boundary (score t): -2.6341
+Nonconformity score: 8.6341
+
+============================================================
+=== soft_quantile ===
+============================================================
+Quantile q: 2.0
+Regularization strength: 0.0001
+Values: 8.63409423828125
+Target index: -3.0000
+Weights: tensor([1.])
+Sorted values: 8.6337890625
+Result: 8.6338
+
+Nonconformity scores: tensor([8.6341], grad_fn=<StackBackward0>)
+Quantile level q: 2.0000
+
+Calibrated threshold tau_tilde: 8.6338
+================================================================================
+=== CALIBRATION END ===
+================================================================================
+
+
+────────────────────────────────────────
+Calibrated threshold: τ = 8.6338
+────────────────────────────────────────
+
+
+============================================================
+=== PREDICTION START ===
+============================================================
+Number of test examples: 1
+Threshold tau_tilde: 8.6338
+
+--- Test example 1/1 ---
+
+============================================================
+=== compute_risk ===
+============================================================
+C: 6.0
+Beta_mix: 0.5
+Scalar_noise: 0.5
+Input scores: tensor([-2.1341, -2.1341, -2.1341, -2.1341, -2.1341],
+       grad_fn=<SqueezeBackward1>)
+Initial risk (C - scores): tensor([8.1341, 8.1341, 8.1341, 8.1341, 8.1341], grad_fn=<CloneBackward0>)
+  Node 0: descendants=[4], median=8.1341, old_risk=8.1341, new_risk=8.1341
+  Node 1: descendants=[4], median=8.1341, old_risk=8.1341, new_risk=8.1341
+  Node 2: descendants=[4], median=8.1341, old_risk=8.1341, new_risk=8.1341
+  Node 3: descendants=[4], median=8.1341, old_risk=8.1341, new_risk=8.1341
+Risk after beta_mix: tensor([8.1341, 8.1341, 8.1341, 8.1341, 8.1341], grad_fn=<CloneBackward0>)
+Risk after scalar_noise: tensor([8.6341, 8.6341, 8.6341, 8.6341, 8.6341], grad_fn=<AddBackward0>)
+Final risk: tensor([8.6341, 8.6341, 8.6341, 8.6341, 8.6341], grad_fn=<AddBackward0>)
+
+============================================================
+=== build_tau_grid ===
+============================================================
+Margin: 1000.0
+Risk values: tensor([8.6341, 8.6341, 8.6341, 8.6341, 8.6341], grad_fn=<AddBackward0>)
+Risk min: 8.6341, max: 8.6341
+Unique tau values: [8.63409423828125]
+Tau min (risk.min - margin): -991.3659
+Tau max (risk.max + margin): 1008.6341
+Final tau grid (with sentinels): [-991.3659057617188, 8.63409423828125, 1008.6340942382812]
+Tau grid size: 3
+Risks: tensor([8.6341, 8.6341, 8.6341, 8.6341, 8.6341], grad_fn=<AddBackward0>)
+Soft keep probs: tensor([0., 0., 0., 0., 0.], grad_fn=<SqueezeBackward1>)
+Coherent probs: tensor([1.0000e-08, 1.0000e-08, 1.0000e-08, 1.0000e-08, 1.0000e-08],
+       grad_fn=<SumBackward1>)
+============================================================
+=== PREDICTION END ===
+============================================================
+
+
+────────────────────────────────────────
+Prediction Results:
+────────────────────────────────────────
+  Claim 0: p(keep) = 0.0000 (✗ FALSE)
+  Claim 1: p(keep) = 0.0000 (✗ FALSE)
+  Claim 2: p(keep) = 0.0000 (✗ FALSE)
+  Claim 3: p(keep) = 0.0000 (✗ FALSE)
+  Claim 4: p(keep) = 0.0000 (✗ FALSE)
+
+Metrics:
+  Total retained: 0.00 / 5
+  True retained: 0.00 / 0
+  Coverage: 0.00
+
+  ❌ COLLAPSED: All probabilities near zero!
+
+────────────────────────────────────────────────────────────────────────────────
+λ = 2.0
+────────────────────────────────────────────────────────────────────────────────
+
+
+================================================================================
+=== CALIBRATION START ===
+================================================================================
+Number of calibration examples: 1
+Alpha (miscoverage): 0.01
+Hyperparameters: C=6.0, beta_mix=0.5, temp=0.1, beta=1.0
+                gamma=1.0, lambda_=2.0
+
+--- Calibration example 1/1 ---
+
+============================================================
+=== COMPUTING NONCONFORMITY SCORE ===
+============================================================
+Hyperparameters:
+  C=6.0, beta_mix=0.5, noise=0.5
+  margin=1000.0, temp=0.1, beta=1.0
+  gamma=1.0, lambda_=2.0
+  eps_keep=1e-08, eps_val=1e-06, eps_violation=1e-12
+
+============================================================
+=== compute_risk ===
+============================================================
+C: 6.0
+Beta_mix: 0.5
+Scalar_noise: 0.5
+Input scores: tensor([-2.1341, -2.1341, -2.1341, -2.1341, -2.1341],
+       grad_fn=<SqueezeBackward1>)
+Initial risk (C - scores): tensor([8.1341, 8.1341, 8.1341, 8.1341, 8.1341], grad_fn=<CloneBackward0>)
+  Node 0: descendants=[4], median=8.1341, old_risk=8.1341, new_risk=8.1341
+  Node 1: descendants=[4], median=8.1341, old_risk=8.1341, new_risk=8.1341
+  Node 2: descendants=[4], median=8.1341, old_risk=8.1341, new_risk=8.1341
+  Node 3: descendants=[4], median=8.1341, old_risk=8.1341, new_risk=8.1341
+Risk after beta_mix: tensor([8.1341, 8.1341, 8.1341, 8.1341, 8.1341], grad_fn=<CloneBackward0>)
+Risk after scalar_noise: tensor([8.6341, 8.6341, 8.6341, 8.6341, 8.6341], grad_fn=<AddBackward0>)
+Final risk: tensor([8.6341, 8.6341, 8.6341, 8.6341, 8.6341], grad_fn=<AddBackward0>)
+
+============================================================
+=== build_tau_grid ===
+============================================================
+Margin: 1000.0
+Risk values: tensor([8.6341, 8.6341, 8.6341, 8.6341, 8.6341], grad_fn=<AddBackward0>)
+Risk min: 8.6341, max: 8.6341
+Unique tau values: [8.63409423828125]
+Tau min (risk.min - margin): -991.3659
+Tau max (risk.max + margin): 1008.6341
+Final tau grid (with sentinels): [-991.3659057617188, 8.63409423828125, 1008.6340942382812]
+Tau grid size: 3
+
+============================================================
+=== soft_keep ===
+============================================================
+Temperature: 0.1
+Risk shape: torch.Size([5]), Tau list shape: torch.Size([3])
+Risk values: tensor([8.6341, 8.6341, 8.6341, 8.6341, 8.6341], grad_fn=<AddBackward0>)
+Tau list: tensor([-991.3659,    8.6341, 1008.6341], grad_fn=<SortBackward0>)
+Margin (tau - risk) shape: torch.Size([5, 3])
+Margin min/max: -1000.0000 / 1000.0000
+Result (keep probs) min/max: 0.0000 / 1.0000
+
+============================================================
+=== ancestor_coherence ===
+============================================================
+Gamma (ancestor decay): 1.0
+Eps: 1e-08
+Input scores shape: torch.Size([5, 3])
+Ancestors matrix shape: torch.Size([5, 5])
+Ancestor matrix:
+tensor([[0, 0, 0, 0, 1],
+        [0, 0, 0, 0, 1],
+        [0, 0, 0, 0, 1],
+        [0, 0, 0, 0, 1],
+        [0, 0, 0, 0, 0]], dtype=torch.int32)
+Weight matrix (after normalization):
+tensor([[1.0000, 0.0000, 0.0000, 0.0000, 0.2000],
+        [0.0000, 1.0000, 0.0000, 0.0000, 0.2000],
+        [0.0000, 0.0000, 1.0000, 0.0000, 0.2000],
+        [0.0000, 0.0000, 0.0000, 1.0000, 0.2000],
+        [0.0000, 0.0000, 0.0000, 0.0000, 0.2000]])
+Log scores min/max: -18.4207 / 0.0000
+Log coherent min/max: -18.4207 / 0.0000
+
+============================================================
+=== size_invariant_validity_negatives ===
+============================================================
+Eps: 1e-06
+Labels shape: torch.Size([5])
+Labels: tensor([0., 0., 0., 0., 0.])
+Number of negative claims: 5
+Log coherent shape: torch.Size([5, 3])
+Probs (exp of log_coherent) min/max: 0.0000 / 1.0000
+Log terms (log(1-p)) min/max: -13.8023 / -0.0000
+LogQ shape: torch.Size([3])
+LogQ values: tensor([-1.0000e-08, -6.9315e-01, -1.3802e+01], grad_fn=<DivBackward0>)
+
+============================================================
+=== violation_from_logQ ===
+============================================================
+Eps: 0.8
+Log validity (input): tensor([-1.0000e-08, -6.9315e-01, -1.3802e+01], grad_fn=<DivBackward0>)
+z_min: -13.8023, z_max: -0.0000
+Normalized z_hat: None
+Violation V (1 - z_hat): tensor([0.0000, 0.5796, 1.0000], grad_fn=<RsubBackward1>)
+
+============================================================
+=== soft_supremum_from_violation ===
+============================================================
+Beta (softmax sharpness): 1.0
+Lambda (violation penalty): 2.0
+Eps: 1e-12
+Tau list: tensor([-991.3659,    8.6341, 1008.6341], grad_fn=<SortBackward0>)
+Violation V: tensor([0.0000, 0.5796, 1.0000], grad_fn=<RsubBackward1>)
+Normalized tau_hat: tensor([0.0000, 0.5000, 1.0000], grad_fn=<DivBackward0>)
+Normalized V_hat: tensor([0.0000, 0.5796, 1.0000], grad_fn=<DivBackward0>)
+Score s = tau_hat - 2.00*V_hat: tensor([ 0.0000, -0.6591, -1.0000], grad_fn=<SubBackward0>)
+Softmax weights pi: tensor([0.5304, 0.2744, 0.1951], grad_fn=<SoftmaxBackward0>)
+Weighted tau_tilde: -326.6738
+
+============================================================
+=== NONCONFORMITY SCORE SUMMARY ===
+============================================================
+Risk values per claim:
+  Claim 0: risk=8.6341
+  Claim 1: risk=8.6341
+  Claim 2: risk=8.6341
+  Claim 3: risk=8.6341
+  Claim 4: risk=8.6341
+
+Tau grid size: 3
+Soft supremum (risk τ): -326.6738
+Soft boundary (score t): 332.6738
+Nonconformity score: -326.6738
+
+============================================================
+=== soft_quantile ===
+============================================================
+Quantile q: 2.0
+Regularization strength: 0.0001
+Values: -326.673828125
+Target index: -3.0000
+Weights: tensor([1.])
+Sorted values: -326.673828125
+Result: -326.6738
+
+Nonconformity scores: tensor([-326.6738], grad_fn=<StackBackward0>)
+Quantile level q: 2.0000
+
+Calibrated threshold tau_tilde: -326.6738
+================================================================================
+=== CALIBRATION END ===
+================================================================================
+
+
+────────────────────────────────────────
+Calibrated threshold: τ = -326.6738
+────────────────────────────────────────
+
+
+============================================================
+=== PREDICTION START ===
+============================================================
+Number of test examples: 1
+Threshold tau_tilde: -326.6738
+
+--- Test example 1/1 ---
+
+============================================================
+=== compute_risk ===
+============================================================
+C: 6.0
+Beta_mix: 0.5
+Scalar_noise: 0.5
+Input scores: tensor([-2.1341, -2.1341, -2.1341, -2.1341, -2.1341],
+       grad_fn=<SqueezeBackward1>)
+Initial risk (C - scores): tensor([8.1341, 8.1341, 8.1341, 8.1341, 8.1341], grad_fn=<CloneBackward0>)
+  Node 0: descendants=[4], median=8.1341, old_risk=8.1341, new_risk=8.1341
+  Node 1: descendants=[4], median=8.1341, old_risk=8.1341, new_risk=8.1341
+  Node 2: descendants=[4], median=8.1341, old_risk=8.1341, new_risk=8.1341
+  Node 3: descendants=[4], median=8.1341, old_risk=8.1341, new_risk=8.1341
+Risk after beta_mix: tensor([8.1341, 8.1341, 8.1341, 8.1341, 8.1341], grad_fn=<CloneBackward0>)
+Risk after scalar_noise: tensor([8.6341, 8.6341, 8.6341, 8.6341, 8.6341], grad_fn=<AddBackward0>)
+Final risk: tensor([8.6341, 8.6341, 8.6341, 8.6341, 8.6341], grad_fn=<AddBackward0>)
+
+============================================================
+=== build_tau_grid ===
+============================================================
+Margin: 1000.0
+Risk values: tensor([8.6341, 8.6341, 8.6341, 8.6341, 8.6341], grad_fn=<AddBackward0>)
+Risk min: 8.6341, max: 8.6341
+Unique tau values: [8.63409423828125]
+Tau min (risk.min - margin): -991.3659
+Tau max (risk.max + margin): 1008.6341
+Final tau grid (with sentinels): [-991.3659057617188, 8.63409423828125, 1008.6340942382812]
+Tau grid size: 3
+Risks: tensor([8.6341, 8.6341, 8.6341, 8.6341, 8.6341], grad_fn=<AddBackward0>)
+Soft keep probs: tensor([0., 0., 0., 0., 0.], grad_fn=<SqueezeBackward1>)
+Coherent probs: tensor([1.0000e-08, 1.0000e-08, 1.0000e-08, 1.0000e-08, 1.0000e-08],
+       grad_fn=<SumBackward1>)
+============================================================
+=== PREDICTION END ===
+============================================================
+
+
+────────────────────────────────────────
+Prediction Results:
+────────────────────────────────────────
+  Claim 0: p(keep) = 0.0000 (✗ FALSE)
+  Claim 1: p(keep) = 0.0000 (✗ FALSE)
+  Claim 2: p(keep) = 0.0000 (✗ FALSE)
+  Claim 3: p(keep) = 0.0000 (✗ FALSE)
+  Claim 4: p(keep) = 0.0000 (✗ FALSE)
+
+Metrics:
+  Total retained: 0.00 / 5
+  True retained: 0.00 / 0
+  Coverage: 0.00
+
+  ❌ COLLAPSED: All probabilities near zero!
+
+────────────────────────────────────────────────────────────────────────────────
+λ = 5.0
+────────────────────────────────────────────────────────────────────────────────
+
+
+================================================================================
+=== CALIBRATION START ===
+================================================================================
+Number of calibration examples: 1
+Alpha (miscoverage): 0.01
+Hyperparameters: C=6.0, beta_mix=0.5, temp=0.1, beta=1.0
+                gamma=1.0, lambda_=5.0
+
+--- Calibration example 1/1 ---
+
+============================================================
+=== COMPUTING NONCONFORMITY SCORE ===
+============================================================
+Hyperparameters:
+  C=6.0, beta_mix=0.5, noise=0.5
+  margin=1000.0, temp=0.1, beta=1.0
+  gamma=1.0, lambda_=5.0
+  eps_keep=1e-08, eps_val=1e-06, eps_violation=1e-12
+
+============================================================
+=== compute_risk ===
+============================================================
+C: 6.0
+Beta_mix: 0.5
+Scalar_noise: 0.5
+Input scores: tensor([-2.1341, -2.1341, -2.1341, -2.1341, -2.1341],
+       grad_fn=<SqueezeBackward1>)
+Initial risk (C - scores): tensor([8.1341, 8.1341, 8.1341, 8.1341, 8.1341], grad_fn=<CloneBackward0>)
+  Node 0: descendants=[4], median=8.1341, old_risk=8.1341, new_risk=8.1341
+  Node 1: descendants=[4], median=8.1341, old_risk=8.1341, new_risk=8.1341
+  Node 2: descendants=[4], median=8.1341, old_risk=8.1341, new_risk=8.1341
+  Node 3: descendants=[4], median=8.1341, old_risk=8.1341, new_risk=8.1341
+Risk after beta_mix: tensor([8.1341, 8.1341, 8.1341, 8.1341, 8.1341], grad_fn=<CloneBackward0>)
+Risk after scalar_noise: tensor([8.6341, 8.6341, 8.6341, 8.6341, 8.6341], grad_fn=<AddBackward0>)
+Final risk: tensor([8.6341, 8.6341, 8.6341, 8.6341, 8.6341], grad_fn=<AddBackward0>)
+
+============================================================
+=== build_tau_grid ===
+============================================================
+Margin: 1000.0
+Risk values: tensor([8.6341, 8.6341, 8.6341, 8.6341, 8.6341], grad_fn=<AddBackward0>)
+Risk min: 8.6341, max: 8.6341
+Unique tau values: [8.63409423828125]
+Tau min (risk.min - margin): -991.3659
+Tau max (risk.max + margin): 1008.6341
+Final tau grid (with sentinels): [-991.3659057617188, 8.63409423828125, 1008.6340942382812]
+Tau grid size: 3
+
+============================================================
+=== soft_keep ===
+============================================================
+Temperature: 0.1
+Risk shape: torch.Size([5]), Tau list shape: torch.Size([3])
+Risk values: tensor([8.6341, 8.6341, 8.6341, 8.6341, 8.6341], grad_fn=<AddBackward0>)
+Tau list: tensor([-991.3659,    8.6341, 1008.6341], grad_fn=<SortBackward0>)
+Margin (tau - risk) shape: torch.Size([5, 3])
+Margin min/max: -1000.0000 / 1000.0000
+Result (keep probs) min/max: 0.0000 / 1.0000
+
+============================================================
+=== ancestor_coherence ===
+============================================================
+Gamma (ancestor decay): 1.0
+Eps: 1e-08
+Input scores shape: torch.Size([5, 3])
+Ancestors matrix shape: torch.Size([5, 5])
+Ancestor matrix:
+tensor([[0, 0, 0, 0, 1],
+        [0, 0, 0, 0, 1],
+        [0, 0, 0, 0, 1],
+        [0, 0, 0, 0, 1],
+        [0, 0, 0, 0, 0]], dtype=torch.int32)
+Weight matrix (after normalization):
+tensor([[1.0000, 0.0000, 0.0000, 0.0000, 0.2000],
+        [0.0000, 1.0000, 0.0000, 0.0000, 0.2000],
+        [0.0000, 0.0000, 1.0000, 0.0000, 0.2000],
+        [0.0000, 0.0000, 0.0000, 1.0000, 0.2000],
+        [0.0000, 0.0000, 0.0000, 0.0000, 0.2000]])
+Log scores min/max: -18.4207 / 0.0000
+Log coherent min/max: -18.4207 / 0.0000
+
+============================================================
+=== size_invariant_validity_negatives ===
+============================================================
+Eps: 1e-06
+Labels shape: torch.Size([5])
+Labels: tensor([0., 0., 0., 0., 0.])
+Number of negative claims: 5
+Log coherent shape: torch.Size([5, 3])
+Probs (exp of log_coherent) min/max: 0.0000 / 1.0000
+Log terms (log(1-p)) min/max: -13.8023 / -0.0000
+LogQ shape: torch.Size([3])
+LogQ values: tensor([-1.0000e-08, -6.9315e-01, -1.3802e+01], grad_fn=<DivBackward0>)
+
+============================================================
+=== violation_from_logQ ===
+============================================================
+Eps: 0.8
+Log validity (input): tensor([-1.0000e-08, -6.9315e-01, -1.3802e+01], grad_fn=<DivBackward0>)
+z_min: -13.8023, z_max: -0.0000
+Normalized z_hat: None
+Violation V (1 - z_hat): tensor([0.0000, 0.5796, 1.0000], grad_fn=<RsubBackward1>)
+
+============================================================
+=== soft_supremum_from_violation ===
+============================================================
+Beta (softmax sharpness): 1.0
+Lambda (violation penalty): 5.0
+Eps: 1e-12
+Tau list: tensor([-991.3659,    8.6341, 1008.6341], grad_fn=<SortBackward0>)
+Violation V: tensor([0.0000, 0.5796, 1.0000], grad_fn=<RsubBackward1>)
+Normalized tau_hat: tensor([0.0000, 0.5000, 1.0000], grad_fn=<DivBackward0>)
+Normalized V_hat: tensor([0.0000, 0.5796, 1.0000], grad_fn=<DivBackward0>)
+Score s = tau_hat - 5.00*V_hat: tensor([ 0.0000, -2.3978, -4.0000], grad_fn=<SubBackward0>)
+Softmax weights pi: tensor([0.9015, 0.0820, 0.0165], grad_fn=<SoftmaxBackward0>)
+Weighted tau_tilde: -876.3746
+
+============================================================
+=== NONCONFORMITY SCORE SUMMARY ===
+============================================================
+Risk values per claim:
+  Claim 0: risk=8.6341
+  Claim 1: risk=8.6341
+  Claim 2: risk=8.6341
+  Claim 3: risk=8.6341
+  Claim 4: risk=8.6341
+
+Tau grid size: 3
+Soft supremum (risk τ): -876.3746
+Soft boundary (score t): 882.3746
+Nonconformity score: -876.3746
+
+============================================================
+=== soft_quantile ===
+============================================================
+Quantile q: 2.0
+Regularization strength: 0.0001
+Values: -876.3745727539062
+Target index: -3.0000
+Weights: tensor([1.])
+Sorted values: -876.375
+Result: -876.3750
+
+Nonconformity scores: tensor([-876.3746], grad_fn=<StackBackward0>)
+Quantile level q: 2.0000
+
+Calibrated threshold tau_tilde: -876.3750
+================================================================================
+=== CALIBRATION END ===
+================================================================================
+
+
+────────────────────────────────────────
+Calibrated threshold: τ = -876.3750
+────────────────────────────────────────
+
+
+============================================================
+=== PREDICTION START ===
+============================================================
+Number of test examples: 1
+Threshold tau_tilde: -876.3750
+
+--- Test example 1/1 ---
+
+============================================================
+=== compute_risk ===
+============================================================
+C: 6.0
+Beta_mix: 0.5
+Scalar_noise: 0.5
+Input scores: tensor([-2.1341, -2.1341, -2.1341, -2.1341, -2.1341],
+       grad_fn=<SqueezeBackward1>)
+Initial risk (C - scores): tensor([8.1341, 8.1341, 8.1341, 8.1341, 8.1341], grad_fn=<CloneBackward0>)
+  Node 0: descendants=[4], median=8.1341, old_risk=8.1341, new_risk=8.1341
+  Node 1: descendants=[4], median=8.1341, old_risk=8.1341, new_risk=8.1341
+  Node 2: descendants=[4], median=8.1341, old_risk=8.1341, new_risk=8.1341
+  Node 3: descendants=[4], median=8.1341, old_risk=8.1341, new_risk=8.1341
+Risk after beta_mix: tensor([8.1341, 8.1341, 8.1341, 8.1341, 8.1341], grad_fn=<CloneBackward0>)
+Risk after scalar_noise: tensor([8.6341, 8.6341, 8.6341, 8.6341, 8.6341], grad_fn=<AddBackward0>)
+Final risk: tensor([8.6341, 8.6341, 8.6341, 8.6341, 8.6341], grad_fn=<AddBackward0>)
+
+============================================================
+=== build_tau_grid ===
+============================================================
+Margin: 1000.0
+Risk values: tensor([8.6341, 8.6341, 8.6341, 8.6341, 8.6341], grad_fn=<AddBackward0>)
+Risk min: 8.6341, max: 8.6341
+Unique tau values: [8.63409423828125]
+Tau min (risk.min - margin): -991.3659
+Tau max (risk.max + margin): 1008.6341
+Final tau grid (with sentinels): [-991.3659057617188, 8.63409423828125, 1008.6340942382812]
+Tau grid size: 3
+Risks: tensor([8.6341, 8.6341, 8.6341, 8.6341, 8.6341], grad_fn=<AddBackward0>)
+Soft keep probs: tensor([0., 0., 0., 0., 0.], grad_fn=<SqueezeBackward1>)
+Coherent probs: tensor([1.0000e-08, 1.0000e-08, 1.0000e-08, 1.0000e-08, 1.0000e-08],
+       grad_fn=<SumBackward1>)
+============================================================
+=== PREDICTION END ===
+============================================================
+
+
+────────────────────────────────────────
+Prediction Results:
+────────────────────────────────────────
+  Claim 0: p(keep) = 0.0000 (✗ FALSE)
+  Claim 1: p(keep) = 0.0000 (✗ FALSE)
+  Claim 2: p(keep) = 0.0000 (✗ FALSE)
+  Claim 3: p(keep) = 0.0000 (✗ FALSE)
+  Claim 4: p(keep) = 0.0000 (✗ FALSE)
+
+Metrics:
+  Total retained: 0.00 / 5
+  True retained: 0.00 / 0
+  Coverage: 0.00
+
+  ❌ COLLAPSED: All probabilities near zero!
+
+────────────────────────────────────────────────────────────────────────────────
+λ = 10.0
+────────────────────────────────────────────────────────────────────────────────
+
+
+================================================================================
+=== CALIBRATION START ===
+================================================================================
+Number of calibration examples: 1
+Alpha (miscoverage): 0.01
+Hyperparameters: C=6.0, beta_mix=0.5, temp=0.1, beta=1.0
+                gamma=1.0, lambda_=10.0
+
+--- Calibration example 1/1 ---
+
+============================================================
+=== COMPUTING NONCONFORMITY SCORE ===
+============================================================
+Hyperparameters:
+  C=6.0, beta_mix=0.5, noise=0.5
+  margin=1000.0, temp=0.1, beta=1.0
+  gamma=1.0, lambda_=10.0
+  eps_keep=1e-08, eps_val=1e-06, eps_violation=1e-12
+
+============================================================
+=== compute_risk ===
+============================================================
+C: 6.0
+Beta_mix: 0.5
+Scalar_noise: 0.5
+Input scores: tensor([-2.1341, -2.1341, -2.1341, -2.1341, -2.1341],
+       grad_fn=<SqueezeBackward1>)
+Initial risk (C - scores): tensor([8.1341, 8.1341, 8.1341, 8.1341, 8.1341], grad_fn=<CloneBackward0>)
+  Node 0: descendants=[4], median=8.1341, old_risk=8.1341, new_risk=8.1341
+  Node 1: descendants=[4], median=8.1341, old_risk=8.1341, new_risk=8.1341
+  Node 2: descendants=[4], median=8.1341, old_risk=8.1341, new_risk=8.1341
+  Node 3: descendants=[4], median=8.1341, old_risk=8.1341, new_risk=8.1341
+Risk after beta_mix: tensor([8.1341, 8.1341, 8.1341, 8.1341, 8.1341], grad_fn=<CloneBackward0>)
+Risk after scalar_noise: tensor([8.6341, 8.6341, 8.6341, 8.6341, 8.6341], grad_fn=<AddBackward0>)
+Final risk: tensor([8.6341, 8.6341, 8.6341, 8.6341, 8.6341], grad_fn=<AddBackward0>)
+
+============================================================
+=== build_tau_grid ===
+============================================================
+Margin: 1000.0
+Risk values: tensor([8.6341, 8.6341, 8.6341, 8.6341, 8.6341], grad_fn=<AddBackward0>)
+Risk min: 8.6341, max: 8.6341
+Unique tau values: [8.63409423828125]
+Tau min (risk.min - margin): -991.3659
+Tau max (risk.max + margin): 1008.6341
+Final tau grid (with sentinels): [-991.3659057617188, 8.63409423828125, 1008.6340942382812]
+Tau grid size: 3
+
+============================================================
+=== soft_keep ===
+============================================================
+Temperature: 0.1
+Risk shape: torch.Size([5]), Tau list shape: torch.Size([3])
+Risk values: tensor([8.6341, 8.6341, 8.6341, 8.6341, 8.6341], grad_fn=<AddBackward0>)
+Tau list: tensor([-991.3659,    8.6341, 1008.6341], grad_fn=<SortBackward0>)
+Margin (tau - risk) shape: torch.Size([5, 3])
+Margin min/max: -1000.0000 / 1000.0000
+Result (keep probs) min/max: 0.0000 / 1.0000
+
+============================================================
+=== ancestor_coherence ===
+============================================================
+Gamma (ancestor decay): 1.0
+Eps: 1e-08
+Input scores shape: torch.Size([5, 3])
+Ancestors matrix shape: torch.Size([5, 5])
+Ancestor matrix:
+tensor([[0, 0, 0, 0, 1],
+        [0, 0, 0, 0, 1],
+        [0, 0, 0, 0, 1],
+        [0, 0, 0, 0, 1],
+        [0, 0, 0, 0, 0]], dtype=torch.int32)
+Weight matrix (after normalization):
+tensor([[1.0000, 0.0000, 0.0000, 0.0000, 0.2000],
+        [0.0000, 1.0000, 0.0000, 0.0000, 0.2000],
+        [0.0000, 0.0000, 1.0000, 0.0000, 0.2000],
+        [0.0000, 0.0000, 0.0000, 1.0000, 0.2000],
+        [0.0000, 0.0000, 0.0000, 0.0000, 0.2000]])
+Log scores min/max: -18.4207 / 0.0000
+Log coherent min/max: -18.4207 / 0.0000
+
+============================================================
+=== size_invariant_validity_negatives ===
+============================================================
+Eps: 1e-06
+Labels shape: torch.Size([5])
+Labels: tensor([0., 0., 0., 0., 0.])
+Number of negative claims: 5
+Log coherent shape: torch.Size([5, 3])
+Probs (exp of log_coherent) min/max: 0.0000 / 1.0000
+Log terms (log(1-p)) min/max: -13.8023 / -0.0000
+LogQ shape: torch.Size([3])
+LogQ values: tensor([-1.0000e-08, -6.9315e-01, -1.3802e+01], grad_fn=<DivBackward0>)
+
+============================================================
+=== violation_from_logQ ===
+============================================================
+Eps: 0.8
+Log validity (input): tensor([-1.0000e-08, -6.9315e-01, -1.3802e+01], grad_fn=<DivBackward0>)
+z_min: -13.8023, z_max: -0.0000
+Normalized z_hat: None
+Violation V (1 - z_hat): tensor([0.0000, 0.5796, 1.0000], grad_fn=<RsubBackward1>)
+
+============================================================
+=== soft_supremum_from_violation ===
+============================================================
+Beta (softmax sharpness): 1.0
+Lambda (violation penalty): 10.0
+Eps: 1e-12
+Tau list: tensor([-991.3659,    8.6341, 1008.6341], grad_fn=<SortBackward0>)
+Violation V: tensor([0.0000, 0.5796, 1.0000], grad_fn=<RsubBackward1>)
+Normalized tau_hat: tensor([0.0000, 0.5000, 1.0000], grad_fn=<DivBackward0>)
+Normalized V_hat: tensor([0.0000, 0.5796, 1.0000], grad_fn=<DivBackward0>)
+Score s = tau_hat - 10.00*V_hat: tensor([ 0.0000, -5.2955, -9.0000], grad_fn=<SubBackward0>)
+Softmax weights pi: tensor([9.9489e-01, 4.9884e-03, 1.2278e-04], grad_fn=<SoftmaxBackward0>)
+Weighted tau_tilde: -986.1320
+
+============================================================
+=== NONCONFORMITY SCORE SUMMARY ===
+============================================================
+Risk values per claim:
+  Claim 0: risk=8.6341
+  Claim 1: risk=8.6341
+  Claim 2: risk=8.6341
+  Claim 3: risk=8.6341
+  Claim 4: risk=8.6341
+
+Tau grid size: 3
+Soft supremum (risk τ): -986.1320
+Soft boundary (score t): 992.1320
+Nonconformity score: -986.1320
+
+============================================================
+=== soft_quantile ===
+============================================================
+Quantile q: 2.0
+Regularization strength: 0.0001
+Values: -986.1319580078125
+Target index: -3.0000
+Weights: tensor([1.])
+Sorted values: -986.1318359375
+Result: -986.1318
+
+Nonconformity scores: tensor([-986.1320], grad_fn=<StackBackward0>)
+Quantile level q: 2.0000
+
+Calibrated threshold tau_tilde: -986.1318
+================================================================================
+=== CALIBRATION END ===
+================================================================================
+
+
+────────────────────────────────────────
+Calibrated threshold: τ = -986.1318
+────────────────────────────────────────
+
+
+============================================================
+=== PREDICTION START ===
+============================================================
+Number of test examples: 1
+Threshold tau_tilde: -986.1318
+
+--- Test example 1/1 ---
+
+============================================================
+=== compute_risk ===
+============================================================
+C: 6.0
+Beta_mix: 0.5
+Scalar_noise: 0.5
+Input scores: tensor([-2.1341, -2.1341, -2.1341, -2.1341, -2.1341],
+       grad_fn=<SqueezeBackward1>)
+Initial risk (C - scores): tensor([8.1341, 8.1341, 8.1341, 8.1341, 8.1341], grad_fn=<CloneBackward0>)
+  Node 0: descendants=[4], median=8.1341, old_risk=8.1341, new_risk=8.1341
+  Node 1: descendants=[4], median=8.1341, old_risk=8.1341, new_risk=8.1341
+  Node 2: descendants=[4], median=8.1341, old_risk=8.1341, new_risk=8.1341
+  Node 3: descendants=[4], median=8.1341, old_risk=8.1341, new_risk=8.1341
+Risk after beta_mix: tensor([8.1341, 8.1341, 8.1341, 8.1341, 8.1341], grad_fn=<CloneBackward0>)
+Risk after scalar_noise: tensor([8.6341, 8.6341, 8.6341, 8.6341, 8.6341], grad_fn=<AddBackward0>)
+Final risk: tensor([8.6341, 8.6341, 8.6341, 8.6341, 8.6341], grad_fn=<AddBackward0>)
+
+============================================================
+=== build_tau_grid ===
+============================================================
+Margin: 1000.0
+Risk values: tensor([8.6341, 8.6341, 8.6341, 8.6341, 8.6341], grad_fn=<AddBackward0>)
+Risk min: 8.6341, max: 8.6341
+Unique tau values: [8.63409423828125]
+Tau min (risk.min - margin): -991.3659
+Tau max (risk.max + margin): 1008.6341
+Final tau grid (with sentinels): [-991.3659057617188, 8.63409423828125, 1008.6340942382812]
+Tau grid size: 3
+Risks: tensor([8.6341, 8.6341, 8.6341, 8.6341, 8.6341], grad_fn=<AddBackward0>)
+Soft keep probs: tensor([0., 0., 0., 0., 0.], grad_fn=<SqueezeBackward1>)
+Coherent probs: tensor([1.0000e-08, 1.0000e-08, 1.0000e-08, 1.0000e-08, 1.0000e-08],
+       grad_fn=<SumBackward1>)
+============================================================
+=== PREDICTION END ===
+============================================================
+
+
+────────────────────────────────────────
+Prediction Results:
+────────────────────────────────────────
+  Claim 0: p(keep) = 0.0000 (✗ FALSE)
+  Claim 1: p(keep) = 0.0000 (✗ FALSE)
+  Claim 2: p(keep) = 0.0000 (✗ FALSE)
+  Claim 3: p(keep) = 0.0000 (✗ FALSE)
+  Claim 4: p(keep) = 0.0000 (✗ FALSE)
+
+Metrics:
+  Total retained: 0.00 / 5
+  True retained: 0.00 / 0
+  Coverage: 0.00
+
+  ❌ COLLAPSED: All probabilities near zero!
+
+────────────────────────────────────────────────────────────────────────────────
+λ = 20.0
+────────────────────────────────────────────────────────────────────────────────
+
+
+================================================================================
+=== CALIBRATION START ===
+================================================================================
+Number of calibration examples: 1
+Alpha (miscoverage): 0.01
+Hyperparameters: C=6.0, beta_mix=0.5, temp=0.1, beta=1.0
+                gamma=1.0, lambda_=20.0
+
+--- Calibration example 1/1 ---
+
+============================================================
+=== COMPUTING NONCONFORMITY SCORE ===
+============================================================
+Hyperparameters:
+  C=6.0, beta_mix=0.5, noise=0.5
+  margin=1000.0, temp=0.1, beta=1.0
+  gamma=1.0, lambda_=20.0
+  eps_keep=1e-08, eps_val=1e-06, eps_violation=1e-12
+
+============================================================
+=== compute_risk ===
+============================================================
+C: 6.0
+Beta_mix: 0.5
+Scalar_noise: 0.5
+Input scores: tensor([-2.1341, -2.1341, -2.1341, -2.1341, -2.1341],
+       grad_fn=<SqueezeBackward1>)
+Initial risk (C - scores): tensor([8.1341, 8.1341, 8.1341, 8.1341, 8.1341], grad_fn=<CloneBackward0>)
+  Node 0: descendants=[4], median=8.1341, old_risk=8.1341, new_risk=8.1341
+  Node 1: descendants=[4], median=8.1341, old_risk=8.1341, new_risk=8.1341
+  Node 2: descendants=[4], median=8.1341, old_risk=8.1341, new_risk=8.1341
+  Node 3: descendants=[4], median=8.1341, old_risk=8.1341, new_risk=8.1341
+Risk after beta_mix: tensor([8.1341, 8.1341, 8.1341, 8.1341, 8.1341], grad_fn=<CloneBackward0>)
+Risk after scalar_noise: tensor([8.6341, 8.6341, 8.6341, 8.6341, 8.6341], grad_fn=<AddBackward0>)
+Final risk: tensor([8.6341, 8.6341, 8.6341, 8.6341, 8.6341], grad_fn=<AddBackward0>)
+
+============================================================
+=== build_tau_grid ===
+============================================================
+Margin: 1000.0
+Risk values: tensor([8.6341, 8.6341, 8.6341, 8.6341, 8.6341], grad_fn=<AddBackward0>)
+Risk min: 8.6341, max: 8.6341
+Unique tau values: [8.63409423828125]
+Tau min (risk.min - margin): -991.3659
+Tau max (risk.max + margin): 1008.6341
+Final tau grid (with sentinels): [-991.3659057617188, 8.63409423828125, 1008.6340942382812]
+Tau grid size: 3
+
+============================================================
+=== soft_keep ===
+============================================================
+Temperature: 0.1
+Risk shape: torch.Size([5]), Tau list shape: torch.Size([3])
+Risk values: tensor([8.6341, 8.6341, 8.6341, 8.6341, 8.6341], grad_fn=<AddBackward0>)
+Tau list: tensor([-991.3659,    8.6341, 1008.6341], grad_fn=<SortBackward0>)
+Margin (tau - risk) shape: torch.Size([5, 3])
+Margin min/max: -1000.0000 / 1000.0000
+Result (keep probs) min/max: 0.0000 / 1.0000
+
+============================================================
+=== ancestor_coherence ===
+============================================================
+Gamma (ancestor decay): 1.0
+Eps: 1e-08
+Input scores shape: torch.Size([5, 3])
+Ancestors matrix shape: torch.Size([5, 5])
+Ancestor matrix:
+tensor([[0, 0, 0, 0, 1],
+        [0, 0, 0, 0, 1],
+        [0, 0, 0, 0, 1],
+        [0, 0, 0, 0, 1],
+        [0, 0, 0, 0, 0]], dtype=torch.int32)
+Weight matrix (after normalization):
+tensor([[1.0000, 0.0000, 0.0000, 0.0000, 0.2000],
+        [0.0000, 1.0000, 0.0000, 0.0000, 0.2000],
+        [0.0000, 0.0000, 1.0000, 0.0000, 0.2000],
+        [0.0000, 0.0000, 0.0000, 1.0000, 0.2000],
+        [0.0000, 0.0000, 0.0000, 0.0000, 0.2000]])
+Log scores min/max: -18.4207 / 0.0000
+Log coherent min/max: -18.4207 / 0.0000
+
+============================================================
+=== size_invariant_validity_negatives ===
+============================================================
+Eps: 1e-06
+Labels shape: torch.Size([5])
+Labels: tensor([0., 0., 0., 0., 0.])
+Number of negative claims: 5
+Log coherent shape: torch.Size([5, 3])
+Probs (exp of log_coherent) min/max: 0.0000 / 1.0000
+Log terms (log(1-p)) min/max: -13.8023 / -0.0000
+LogQ shape: torch.Size([3])
+LogQ values: tensor([-1.0000e-08, -6.9315e-01, -1.3802e+01], grad_fn=<DivBackward0>)
+
+============================================================
+=== violation_from_logQ ===
+============================================================
+Eps: 0.8
+Log validity (input): tensor([-1.0000e-08, -6.9315e-01, -1.3802e+01], grad_fn=<DivBackward0>)
+z_min: -13.8023, z_max: -0.0000
+Normalized z_hat: None
+Violation V (1 - z_hat): tensor([0.0000, 0.5796, 1.0000], grad_fn=<RsubBackward1>)
+
+============================================================
+=== soft_supremum_from_violation ===
+============================================================
+Beta (softmax sharpness): 1.0
+Lambda (violation penalty): 20.0
+Eps: 1e-12
+Tau list: tensor([-991.3659,    8.6341, 1008.6341], grad_fn=<SortBackward0>)
+Violation V: tensor([0.0000, 0.5796, 1.0000], grad_fn=<RsubBackward1>)
+Normalized tau_hat: tensor([0.0000, 0.5000, 1.0000], grad_fn=<DivBackward0>)
+Normalized V_hat: tensor([0.0000, 0.5796, 1.0000], grad_fn=<DivBackward0>)
+Score s = tau_hat - 20.00*V_hat: tensor([  0.0000, -11.0910, -19.0000], grad_fn=<SubBackward0>)
+Softmax weights pi: tensor([9.9998e-01, 1.5248e-05, 5.6027e-09], grad_fn=<SoftmaxBackward0>)
+Weighted tau_tilde: -991.3506
+
+============================================================
+=== NONCONFORMITY SCORE SUMMARY ===
+============================================================
+Risk values per claim:
+  Claim 0: risk=8.6341
+  Claim 1: risk=8.6341
+  Claim 2: risk=8.6341
+  Claim 3: risk=8.6341
+  Claim 4: risk=8.6341
+
+Tau grid size: 3
+Soft supremum (risk τ): -991.3506
+Soft boundary (score t): 997.3506
+Nonconformity score: -991.3506
+
+============================================================
+=== soft_quantile ===
+============================================================
+Quantile q: 2.0
+Regularization strength: 0.0001
+Values: -991.3506469726562
+Target index: -3.0000
+Weights: tensor([1.])
+Sorted values: -991.3505859375
+Result: -991.3506
+
+Nonconformity scores: tensor([-991.3506], grad_fn=<StackBackward0>)
+Quantile level q: 2.0000
+
+Calibrated threshold tau_tilde: -991.3506
+================================================================================
+=== CALIBRATION END ===
+================================================================================
+
+
+────────────────────────────────────────
+Calibrated threshold: τ = -991.3506
+────────────────────────────────────────
+
+
+============================================================
+=== PREDICTION START ===
+============================================================
+Number of test examples: 1
+Threshold tau_tilde: -991.3506
+
+--- Test example 1/1 ---
+
+============================================================
+=== compute_risk ===
+============================================================
+C: 6.0
+Beta_mix: 0.5
+Scalar_noise: 0.5
+Input scores: tensor([-2.1341, -2.1341, -2.1341, -2.1341, -2.1341],
+       grad_fn=<SqueezeBackward1>)
+Initial risk (C - scores): tensor([8.1341, 8.1341, 8.1341, 8.1341, 8.1341], grad_fn=<CloneBackward0>)
+  Node 0: descendants=[4], median=8.1341, old_risk=8.1341, new_risk=8.1341
+  Node 1: descendants=[4], median=8.1341, old_risk=8.1341, new_risk=8.1341
+  Node 2: descendants=[4], median=8.1341, old_risk=8.1341, new_risk=8.1341
+  Node 3: descendants=[4], median=8.1341, old_risk=8.1341, new_risk=8.1341
+Risk after beta_mix: tensor([8.1341, 8.1341, 8.1341, 8.1341, 8.1341], grad_fn=<CloneBackward0>)
+Risk after scalar_noise: tensor([8.6341, 8.6341, 8.6341, 8.6341, 8.6341], grad_fn=<AddBackward0>)
+Final risk: tensor([8.6341, 8.6341, 8.6341, 8.6341, 8.6341], grad_fn=<AddBackward0>)
+
+============================================================
+=== build_tau_grid ===
+============================================================
+Margin: 1000.0
+Risk values: tensor([8.6341, 8.6341, 8.6341, 8.6341, 8.6341], grad_fn=<AddBackward0>)
+Risk min: 8.6341, max: 8.6341
+Unique tau values: [8.63409423828125]
+Tau min (risk.min - margin): -991.3659
+Tau max (risk.max + margin): 1008.6341
+Final tau grid (with sentinels): [-991.3659057617188, 8.63409423828125, 1008.6340942382812]
+Tau grid size: 3
+Risks: tensor([8.6341, 8.6341, 8.6341, 8.6341, 8.6341], grad_fn=<AddBackward0>)
+Soft keep probs: tensor([0., 0., 0., 0., 0.], grad_fn=<SqueezeBackward1>)
+Coherent probs: tensor([1.0000e-08, 1.0000e-08, 1.0000e-08, 1.0000e-08, 1.0000e-08],
+       grad_fn=<SumBackward1>)
+============================================================
+=== PREDICTION END ===
+============================================================
+
+
+────────────────────────────────────────
+Prediction Results:
+────────────────────────────────────────
+  Claim 0: p(keep) = 0.0000 (✗ FALSE)
+  Claim 1: p(keep) = 0.0000 (✗ FALSE)
+  Claim 2: p(keep) = 0.0000 (✗ FALSE)
+  Claim 3: p(keep) = 0.0000 (✗ FALSE)
+  Claim 4: p(keep) = 0.0000 (✗ FALSE)
+
+Metrics:
+  Total retained: 0.00 / 5
+  True retained: 0.00 / 0
+  Coverage: 0.00
+
+  ❌ COLLAPSED: All probabilities near zero!
+
+================================================================================
+DONE
+================================================================================
+

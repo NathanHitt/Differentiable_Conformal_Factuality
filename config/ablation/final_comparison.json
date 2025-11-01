@@ -1,0 +1,106 @@
+{
+  "dataset_path": "data/MATH_generated_annotations_with_nx_features.json",
+
+  "feature_cols": [
+    "frequency-score",
+    "claim_index",
+    "coherent_to_ancestors",
+    "inference_gap_size",
+    "has_missing_dependencies",
+    "has_unnecessary_dependencies",
+    "problem_relevance",
+    "uses_problem_data",
+    "linear_equations",
+    "quadratic_equations",
+    "polynomial_algebra",
+    "rational_expressions",
+    "exponents_logarithms",
+    "inequalities",
+    "sequences_series",
+    "functions",
+    "word_problems",
+    "coordinate_geometry",
+    "abstract_algebra",
+    "complex_numbers",
+    "nx_in_degree",
+    "nx_out_degree",
+    "nx_pagerank",
+    "nx_betweenness",
+    "nx_closeness",
+    "nx_clustering",
+    "nx_is_source",
+    "nx_is_sink",
+    "nx_reachability",
+    "nx_depth_from_sources"
+  ],
+
+  "alphas": [0.01, 0.02, 0.03, 0.04, 0.05, 0.06, 0.07, 0.08, 0.09, 0.1],
+
+  "evaluation_protocol": {
+    "n_trials": 20,
+    "train_ratio": 0.7,
+    "cal_ratio": 0.5,
+    "test_ratio": 0.15,
+    "base_seed": 42
+  },
+
+  "methods": {
+    "differentiable_coherent": {
+      "enabled": true,
+      "feature_cols": "all",
+      "use_precomputed_results": true,
+      "hyperparams_path": "results/math/optimization_results_all_graph.json",
+      "hyperparams": {
+        "C": 6.0,
+        "beta_mix": 0.0,
+        "margin": 20.0
+      }
+    },
+
+    "hard_baseline": {
+      "enabled": true,
+      "feature_cols": ["frequency-score"],
+      "use_precomputed_results": true,
+      "hyperparams_path": "results/math/optimization_results_all_graph.json",
+      "hyperparams": {
+        "C": 6.0,
+        "beta_mix": 0.5
+      }
+    },
+
+    "hashimoto_independent": {
+      "enabled": true,
+      "feature_cols": ["frequency-score"],
+      "n_trials": 50,
+      "hyperparams": {
+        "C": 6.0
+      }
+    },
+
+    "boosted_independent": {
+      "enabled": true,
+      "feature_cols": "all",
+      "n_trials": 1,
+      "hyperparams": {
+        "C": 6.0
+      },
+      "learning_config": {
+        "enable_tuning": true,
+        "n_tuning_folds": 20,
+        "lr_search": [0.005, 0.01, 0.02],
+        "n_iters_search": [100, 200],
+        "l2_reg_search": [0.0, 0.001, 0.01],
+        "lr": 0.01,
+        "n_iters": 100,
+        "l2_reg": 0.0
+      }
+    }
+  },
+
+  "output": {
+    "dir": "./results/ablation/final",
+    "save_predictions": false,
+    "save_plots": true,
+    "latex_tables": true
+  }
+}

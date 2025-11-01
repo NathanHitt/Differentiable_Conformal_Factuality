@@ -627,18 +627,25 @@ def predict(
     temp: float = 0.2,
     beta: float = 20.0,
     gamma: float = 1.0,
-    lambda_: float = 1.0,
+    cutoff_temp: float = 0.01,
     eps: float = 1e-8,
     debugger: Optional['FactualityDebugger'] = None
 ) -> List[torch.Tensor]:
     """
-    Soft prediction with argmax over threshold grid (mirrors hard Coherent Factuality).
+    Soft prediction with differentiable soft-gated weighted argmax over threshold grid.
 
-    Performs differentiable argmax optimization at test time:
-        U_filtered, τ_filtered = arg max_{(U,τ) | τ < τ_calibrated} τ
+    Implements soft relaxation of the hard Coherent Factuality prediction algorithm:
+        Hard: argmax_{τ} τ  s.t. τ ≤ τ_calibrated
+        Soft: w_τ = exp(beta*τ) * sigmoid((tau_alpha - τ)/z), then normalize and weight
 
-    This finds the largest threshold below the calibrated threshold that still
-    yields a coherently factual subgraph.
+    The soft version uses:
+    - exp(beta * τ) to weight toward larger thresholds
+    - sigmoid((tau_alpha - τ)/cutoff_temp) to soft-gate thresholds above tau_alpha
+    As cutoff_temp → 0, sigmoid becomes a hard cutoff at tau_alpha
+    As beta → ∞, this converges to selecting only the maximum threshold below tau_alpha
+
+    This formulation is fully differentiable (no hard cutoff) while maintaining
+    the same behavior in the limit.
 
     Args:
         X: list of test examples (dicts with 'features', 'adj', 'ancestors' tensors)
@@ -648,10 +655,10 @@ def predict(
         C: constant for risk transformation
         beta_mix: mixing parameter for risk computation
         margin: margin for building threshold grid below tau_tilde
-        temp: temperature for soft keep operation
-        beta: sharpness parameter for soft argmax (higher = closer to hard argmax)
-        gamma: ancestor decay factor
-        lambda_: utility trade-off parameter (balances threshold size vs validity)
+        temp: temperature for soft keep operation (controls sigmoid sharpness)
+        beta: sharpness for soft argmax over thresholds (higher = closer to hard argmax)
+        gamma: ancestor coherence decay factor
+        cutoff_temp: temperature for soft cutoff gate (lower = closer to hard cutoff)
         eps: epsilon for numerical stability
         debugger: optional debugger instance
 
@@ -684,19 +691,9 @@ def predict(
         # Compute risks for all nodes
         risks = compute_risk(scores, adj, C, beta_mix, n, debugger)  # [n_nodes] tensor
 
-        # Build threshold grid below tau_tilde
-        # Create grid from min_risk - margin to tau_tilde
-        tau_grid_full = build_tau_grid(risks, margin, debugger)  # [T] tensor
-
-        # Filter to only thresholds below tau_tilde (using detached comparison for filtering)
-        tau_tilde_val = tau_tilde[0].detach() if tau_tilde.requires_grad else tau_tilde[0]
-        tau_grid = tau_grid_full[tau_grid_full < tau_tilde_val]  # [T_filtered] tensor
-
-        if len(tau_grid) == 0:
-            # If no thresholds below tau_tilde, use tau_tilde itself
-            tau_grid = tau_tilde.clone()
-
-        T = len(tau_grid)  # Number of candidate thresholds
+        # Build threshold grid (NO hard cutoff - use full grid)
+        # Create grid from min_risk - margin to max_risk + margin
+        tau_grid = build_tau_grid(risks, margin, debugger)  # [T] tensor
 
         # VECTORIZED: Evaluate ALL thresholds at once (5-40x faster than looping)
         # This optimization computes probabilities and utilities for all T thresholds
@@ -708,7 +705,7 @@ def predict(
         # - Large (100 nodes, 50 thresholds): 16x speedup
         #
         # Correctness: Produces numerically identical results (diff < 1e-7)
-        # Gradients: Fully differentiable, identical backward pass
+        # Gradients: NOW FULLY differentiable - no hard cutoff!
 
         # Soft keep for ALL thresholds at once
         p_keep_all = soft_keep(risks, tau_grid, temp, None)  # [n_nodes, T]
@@ -717,22 +714,41 @@ def predict(
         log_coherent_all = ancestor_coherence(p_keep_all, ancestors, gamma, eps, None)  # [n_nodes, T]
         coherent_probs_all = log_coherent_all.exp()  # [n_nodes, T]
 
-        # Compute ALL utilities at once
-        validity_scores = coherent_probs_all.mean(dim=0)  # [T] - mean over nodes for each threshold
-        utilities = lambda_ * tau_grid + validity_scores  # [T]
+        # Soft argmax with differentiable soft gating:
+        # Hard algorithm: argmax_{τ} τ  s.t. τ ≤ τ_calibrated
+        # New soft version: w_τ = exp(beta*τ) * sigmoid((tau_alpha - τ)/cutoff_temp)
+        #
+        # This combines:
+        # - exp(beta*τ): preference for larger thresholds (as beta → ∞, picks max)
+        # - sigmoid((tau_alpha - τ)/cutoff_temp): soft gate for τ < tau_alpha
+        #   * When τ < tau_alpha: sigmoid(positive) ≈ 1 (keep)
+        #   * When τ > tau_alpha: sigmoid(negative) ≈ 0 (reject)
+        #   * As cutoff_temp → 0: sigmoid becomes hard step function
+        #
+        # Key advantage: FULLY DIFFERENTIABLE - no hard cutoff, fixed number of terms!
 
-        # Transpose to get [T, n_nodes] format for consistency with downstream code
-        all_probs = coherent_probs_all.T  # [T, n_nodes]
+        # Extract tau_tilde value (but keep it in computation graph for gradients)
+        tau_tilde_val = tau_tilde[0] if tau_tilde.ndim > 0 else tau_tilde
 
-        # Soft argmax: use softmax to weight toward high-utility thresholds
-        # As beta → ∞, this approaches hard argmax
-        weights = torch.softmax(beta * utilities, dim=0)  # [T]
+        # Compute unnormalized weights
+        # w_τ = exp(beta*τ) * sigmoid((tau_alpha - τ)/cutoff_temp)
+        tau_preference = torch.exp(beta * tau_grid)  # Prefer larger τ
+        soft_gate = torch.sigmoid((tau_tilde_val - tau_grid) / cutoff_temp)  # Gate τ > tau_alpha
+        unnormalized_weights = tau_preference * soft_gate  # [T]
 
-        # Weighted combination of probabilities
-        final_probs = (weights.unsqueeze(1) * all_probs).sum(dim=0)  # [n_nodes]
+        # Normalize weights to sum to 1
+        weights = unnormalized_weights / (unnormalized_weights.sum() + eps)  # [T]
+
+        # Weighted combination of coherent probabilities
+        # This produces the final soft prediction as a weighted average of
+        # the keep probabilities at each threshold
+        # Number of terms T is now CONSTANT (doesn't change with tau_tilde) → differentiable!
+        final_probs = (weights.unsqueeze(0) * coherent_probs_all).sum(dim=1)  # [n_nodes]
 
         if debugger:
-            debugger.prediction_results(risks, all_probs[-1].unsqueeze(-1), final_probs)
+            # For debugging: use the keep probs and coherent probs from the highest weighted threshold
+            best_threshold_idx = weights.argmax()
+            debugger.prediction_results(risks, p_keep_all[:, best_threshold_idx].unsqueeze(-1), final_probs)
 
         predictions.append(final_probs)
 

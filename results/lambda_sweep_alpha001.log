@@ -1,0 +1,74 @@
+
+================================================================================
+HYPERPARAMETER OPTIMIZATION
+================================================================================
+Loading configuration from: config/optimization/lambda_sweep_alpha001.json
+
+⚡ QUICK MODE ENABLED
+  - Alphas reduced to: [0.01]
+  - Baseline trials reduced to: 20
+  - Epochs reduced to: 50
+
+================================================================================
+HYPERPARAMETER SEARCH CONFIGURATION
+================================================================================
+Dataset: data/MATH_generated_annotations.json
+Alpha levels: [0.01]
+Hyperparameter combinations per alpha: 8
+Total trials: 160
+
+Base Hyperparameters (fixed):
+  C: 6.0
+  beta_mix: 0.5
+
+Search Space:
+  temp: [0.1] (1 values)
+  beta: [1] (1 values)
+  gamma: [1] (1 values)
+  lambda_: [1.5, 2.0, 3.0, 5.0, 8.0, 10.0, 15.0, 20.0] (8 values)
+  violation_mode: ['exponential'] (1 values)
+  squash_temp: [0.8] (1 values)
+  eps_q: [0.0001] (1 values)
+  lr: [0.015] (1 values)
+
+Training Configuration:
+  n_epochs: 50
+  seed: 42
+  train_ratio: 0.7
+  val_ratio: 0.15
+  cal_ratio: 0.5
+
+Cross-Validation:
+  Folds per config: 20 (averaging across seeds)
+  Base seed: 42 (seeds: 42-61)
+  Alpha margin: none (training at nominal α)
+
+Execution:
+  Workers: 6 (parallel)
+  Evaluate baseline: True
+  Baseline trials: 20
+  Save models: False
+  Debug mode: False
+  Exclude perfect coverage: False
+  Output directory: ./results
+================================================================================
+
+================================================================================
+STARTING HYPERPARAMETER SEARCH
+================================================================================
+Pre-loading dataset: data/MATH_generated_annotations.json
+✓ Dataset loaded: 202 examples
+
+================================================================================
+HYPERPARAMETER SEARCH
+================================================================================
+Mode: PARALLEL (6 workers)
+================================================================================
+
+Hyperparameter combinations per alpha: 8
+Total trials: 160
+
+
+[1/1] α=0.01 → target coverage=0.990
+--------------------------------------------------------------------------------
+α=0.01 (20x):   0%|                                                           | 0/8 [00:00<?, ?it/s]α=0.01 (20x):  75%|██████████████████████████████████████▎            | 6/8 [00:00<00:00, 28.90it/s]α=0.01 (20x): 100%|███████████████████████████████████████████████████| 8/8 [00:00<00:00,  8.92it/s]

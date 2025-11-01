@@ -1,0 +1,145 @@
+{
+  "description": "Complete convergence suite with optimal hyperparameters (beta_mix=0.0, margin=1000.0, lambda=0.6)",
+  "output_dir": "results/convergence/full_suite",
+  "experiments": [
+    {
+      "test_type": "calibration",
+      "param_name": "temp",
+      "description": "CALIBRATION: Temperature (sigmoid sharpness) temp → 0",
+      "dataset_path": "data/synthetic_convergence_test.json",
+      "param_values": [10.0, 5.0, 2.0, 1.0, 0.5, 0.2, 0.1, 0.05, 0.02, 0.01],
+      "fixed_params": {
+        "C": 6.0,
+        "beta_mix": 0.0,
+        "margin": 1000.0,
+        "beta": 1000.0,
+        "squash_temp": 0.001,
+        "gamma": 1.0,
+        "lambda_": 0.6,
+        "violation_mode": "exponential",
+        "regularization_strength": 0.0001
+      },
+      "alpha": 0.05,
+      "n_trials": 20,
+      "seed": 42
+    },
+    {
+      "test_type": "calibration",
+      "param_name": "beta",
+      "description": "CALIBRATION: Beta (softmax sharpness) beta → ∞",
+      "dataset_path": "data/synthetic_convergence_test.json",
+      "param_values": [0.1, 0.5, 1.0, 2.0, 5.0, 10.0, 20.0, 50.0, 100.0, 200.0, 500.0, 1000.0, 2000.0],
+      "fixed_params": {
+        "C": 6.0,
+        "beta_mix": 0.0,
+        "margin": 1000.0,
+        "temp": 0.001,
+        "squash_temp": 0.001,
+        "gamma": 1.0,
+        "lambda_": 0.6,
+        "violation_mode": "exponential",
+        "regularization_strength": 0.0001
+      },
+      "alpha": 0.05,
+      "n_trials": 20,
+      "seed": 42
+    },
+    {
+      "test_type": "calibration",
+      "param_name": "squash_temp",
+      "description": "CALIBRATION: Squash temp (violation smoothness) squash_temp → 0",
+      "dataset_path": "data/synthetic_convergence_test.json",
+      "param_values": [10.0, 5.0, 2.0, 1.0, 0.5, 0.2, 0.1, 0.05, 0.02, 0.01],
+      "fixed_params": {
+        "C": 6.0,
+        "beta_mix": 0.0,
+        "margin": 1000.0,
+        "temp": 0.001,
+        "beta": 1000.0,
+        "gamma": 1.0,
+        "lambda_": 0.6,
+        "violation_mode": "exponential",
+        "regularization_strength": 0.0001
+      },
+      "alpha": 0.05,
+      "n_trials": 20,
+      "seed": 42
+    },
+    {
+      "test_type": "calibration",
+      "param_name": "gamma",
+      "description": "CALIBRATION: Gamma (ancestor decay weight) varying",
+      "dataset_path": "data/synthetic_convergence_test.json",
+      "param_values": [0.1, 0.3, 0.5, 0.7, 0.9, 1.0, 1.5, 2.0, 3.0],
+      "fixed_params": {
+        "C": 6.0,
+        "beta_mix": 0.0,
+        "margin": 1000.0,
+        "temp": 0.001,
+        "beta": 1000.0,
+        "squash_temp": 0.001,
+        "lambda_": 0.6,
+        "violation_mode": "exponential",
+        "regularization_strength": 0.0001
+      },
+      "alpha": 0.05,
+      "n_trials": 20,
+      "seed": 42
+    },
+    {
+      "test_type": "calibration",
+      "param_name": "lambda_",
+      "description": "CALIBRATION: Lambda (violation penalty weight) varying",
+      "dataset_path": "data/synthetic_convergence_test.json",
+      "param_values": [0.1, 0.3, 0.5, 0.7, 0.9, 1.0, 1.5, 2.0, 5.0, 10.0],
+      "fixed_params": {
+        "C": 6.0,
+        "beta_mix": 0.0,
+        "margin": 1000.0,
+        "temp": 0.001,
+        "beta": 1000.0,
+        "squash_temp": 0.001,
+        "gamma": 1.0,
+        "violation_mode": "exponential",
+        "regularization_strength": 0.0001
+      },
+      "alpha": 0.05,
+      "n_trials": 20,
+      "seed": 42
+    },
+    {
+      "test_type": "prediction",
+      "param_name": "temp",
+      "description": "PREDICTION: Temperature (sigmoid sharpness) temp → 0",
+      "dataset_path": "data/synthetic_convergence_test.json",
+      "param_values": [10.0, 5.0, 2.0, 1.0, 0.5, 0.2, 0.1, 0.05, 0.02, 0.01],
+      "fixed_params": {
+        "C": 6.0,
+        "beta_mix": 0.0,
+        "margin": 1000.0,
+        "beta": 1000.0,
+        "gamma": 1.0
+      },
+      "alpha": 0.05,
+      "n_trials": 20,
+      "seed": 42
+    },
+    {
+      "test_type": "prediction",
+      "param_name": "beta",
+      "description": "PREDICTION: Beta (softmax sharpness) beta → ∞",
+      "dataset_path": "data/synthetic_convergence_test.json",
+      "param_values": [0.1, 0.5, 1.0, 2.0, 5.0, 10.0, 20.0, 50.0, 100.0, 200.0, 500.0, 1000.0, 2000.0],
+      "fixed_params": {
+        "C": 6.0,
+        "beta_mix": 0.0,
+        "margin": 1000.0,
+        "temp": 0.001,
+        "gamma": 1.0
+      },
+      "alpha": 0.05,
+      "n_trials": 20,
+      "seed": 42
+    }
+  ]
+}

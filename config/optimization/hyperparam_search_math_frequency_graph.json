@@ -27,8 +27,8 @@
 
   "search_space": {
     "temp": [0.1, 0.2, 0.5, 1.0],
-    "beta": [0.1, 1, 5, 20, 60, 100],
-    "gamma": [0.8, 1, 1.2],
+    "beta": [1, 5, 40, 100],
+    "gamma": [1],
     "lambda_": [0.8, 1, 1.2],
     "violation_mode": ["exponential"],
     "squash_temp": [0.8, 1.0],
@@ -37,7 +37,7 @@
 
 
   "training_config": {
-    "n_epochs": 150,
+    "n_epochs": 100,
     "seed": 42,
     "train_ratio": 0.7,
     "val_ratio": 0.15,

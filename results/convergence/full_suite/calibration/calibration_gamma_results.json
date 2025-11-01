@@ -1,0 +1,1090 @@
+{
+  "config": {
+    "test_type": "calibration",
+    "param_name": "gamma",
+    "param_values": [
+      0.1,
+      0.3,
+      0.5,
+      0.7,
+      0.9,
+      1.0,
+      1.5,
+      2.0,
+      3.0
+    ],
+    "fixed_params": {
+      "C": 6.0,
+      "beta_mix": 0.0,
+      "margin": 1000.0,
+      "temp": 0.001,
+      "beta": 1000.0,
+      "squash_temp": 0.001,
+      "lambda_": 0.6,
+      "violation_mode": "exponential",
+      "regularization_strength": 0.0001
+    },
+    "alpha": 0.05,
+    "n_trials": 20,
+    "seed": 42
+  },
+  "trials": [
+    {
+      "trial": 0,
+      "hard_threshold": 1.1734395106844042,
+      "param_sweep": [
+        {
+          "gamma": 0.1,
+          "soft_threshold": -3.0016560554504395,
+          "threshold_distance": 4.175095566134844
+        },
+        {
+          "gamma": 0.3,
+          "soft_threshold": -3.6545932292938232,
+          "threshold_distance": 4.8280327399782275
+        },
+        {
+          "gamma": 0.5,
+          "soft_threshold": -3.062499761581421,
+          "threshold_distance": 4.235939272265825
+        },
+        {
+          "gamma": 0.7,
+          "soft_threshold": -3.0038645267486572,
+          "threshold_distance": 4.1773040374330614
+        },
+        {
+          "gamma": 0.9,
+          "soft_threshold": -2.7829060554504395,
+          "threshold_distance": 3.9563455661348437
+        },
+        {
+          "gamma": 1.0,
+          "soft_threshold": -2.5295934677124023,
+          "threshold_distance": 3.7030329783968066
+        },
+        {
+          "gamma": 1.5,
+          "soft_threshold": -2.3716869354248047,
+          "threshold_distance": 3.545126446109209
+        },
+        {
+          "gamma": 2.0,
+          "soft_threshold": -2.3086349964141846,
+          "threshold_distance": 3.482074507098589
+        },
+        {
+          "gamma": 3.0,
+          "soft_threshold": -2.2466869354248047,
+          "threshold_distance": 3.420126446109209
+        }
+      ]
+    },
+    {
+      "trial": 1,
+      "hard_threshold": 2.184243659206846,
+      "param_sweep": [
+        {
+          "gamma": 0.1,
+          "soft_threshold": -3.0613954067230225,
+          "threshold_distance": 5.245639065929868
+        },
+        {
+          "gamma": 0.3,
+          "soft_threshold": -3.4084579944610596,
+          "threshold_distance": 5.5927016536679055
+        },
+        {
+          "gamma": 0.5,
+          "soft_threshold": -3.308082342147827,
+          "threshold_distance": 5.492326001354673
+        },
+        {
+          "gamma": 0.7,
+          "soft_threshold": -2.880521059036255,
+          "threshold_distance": 5.064764718243101
+        },
+        {
+          "gamma": 0.9,
+          "soft_threshold": -2.6551454067230225,
+          "threshold_distance": 4.839389065929868
+        },
+        {
+          "gamma": 1.0,
+          "soft_threshold": -2.5011038780212402,
+          "threshold_distance": 4.685347537228086
+        },
+        {
+          "gamma": 1.5,
+          "soft_threshold": -2.249999761581421,
+          "threshold_distance": 4.434243420788267
+        },
+        {
+          "gamma": 2.0,
+          "soft_threshold": -2.156249761581421,
+          "threshold_distance": 4.340493420788267
+        },
+        {
+          "gamma": 3.0,
+          "soft_threshold": -1.941917061805725,
+          "threshold_distance": 4.126160721012571
+        }
+      ]
+    },
+    {
+      "trial": 2,
+      "hard_threshold": 0.4847145071177019,
+      "param_sweep": [
+        {
+          "gamma": 0.1,
+          "soft_threshold": -4.254969120025635,
+          "threshold_distance": 4.739683627143337
+        },
+        {
+          "gamma": 0.3,
+          "soft_threshold": -4.044500827789307,
+          "threshold_distance": 4.529215334907009
+        },
+        {
+          "gamma": 0.5,
+          "soft_threshold": -3.9842092990875244,
+          "threshold_distance": 4.468923806205226
+        },
+        {
+          "gamma": 0.7,
+          "soft_threshold": -3.7483432292938232,
+          "threshold_distance": 4.233057736411525
+        },
+        {
+          "gamma": 0.9,
+          "soft_threshold": -3.529040813446045,
+          "threshold_distance": 4.013755320563747
+        },
+        {
+          "gamma": 1.0,
+          "soft_threshold": -3.2862186431884766,
+          "threshold_distance": 3.7709331503061785
+        },
+        {
+          "gamma": 1.5,
+          "soft_threshold": -2.43385648727417,
+          "threshold_distance": 2.918570994391872
+        },
+        {
+          "gamma": 2.0,
+          "soft_threshold": -2.1614410877227783,
+          "threshold_distance": 2.6461555948404802
+        },
+        {
+          "gamma": 3.0,
+          "soft_threshold": -2.0090558528900146,
+          "threshold_distance": 2.4937703600077166
+        }
+      ]
+    },
+    {
+      "trial": 3,
+      "hard_threshold": 1.4984952266569616,
+      "param_sweep": [
+        {
+          "gamma": 0.1,
+          "soft_threshold": -3.0099380016326904,
+          "threshold_distance": 4.508433228289652
+        },
+        {
+          "gamma": 0.3,
+          "soft_threshold": -3.406801700592041,
+          "threshold_distance": 4.905296927249003
+        },
+        {
+          "gamma": 0.5,
+          "soft_threshold": -3.4446775913238525,
+          "threshold_distance": 4.943172817980814
+        },
+        {
+          "gamma": 0.7,
+          "soft_threshold": -2.96930193901062,
+          "threshold_distance": 4.467797165667582
+        },
+        {
+          "gamma": 0.9,
+          "soft_threshold": -2.505521059036255,
+          "threshold_distance": 4.004016285693217
+        },
+        {
+          "gamma": 1.0,
+          "soft_threshold": -2.472062587738037,
+          "threshold_distance": 3.970557814394999
+        },
+        {
+          "gamma": 1.5,
+          "soft_threshold": -2.190812349319458,
+          "threshold_distance": 3.68930757597642
+        },
+        {
+          "gamma": 2.0,
+          "soft_threshold": -2.0674688816070557,
+          "threshold_distance": 3.5659641082640174
+        },
+        {
+          "gamma": 3.0,
+          "soft_threshold": -1.9748233556747437,
+          "threshold_distance": 3.4733185823317054
+        }
+      ]
+    },
+    {
+      "trial": 4,
+      "hard_threshold": 0.9859060220827107,
+      "param_sweep": [
+        {
+          "gamma": 0.1,
+          "soft_threshold": -3.5871241092681885,
+          "threshold_distance": 4.573030131350899
+        },
+        {
+          "gamma": 0.3,
+          "soft_threshold": -3.9419164657592773,
+          "threshold_distance": 4.927822487841988
+        },
+        {
+          "gamma": 0.5,
+          "soft_threshold": -3.5044167041778564,
+          "threshold_distance": 4.490322726260567
+        },
+        {
+          "gamma": 0.7,
+          "soft_threshold": -3.102031707763672,
+          "threshold_distance": 4.087937729846383
+        },
+        {
+          "gamma": 0.9,
+          "soft_threshold": -3.036771059036255,
+          "threshold_distance": 4.022677081118966
+        },
+        {
+          "gamma": 1.0,
+          "soft_threshold": -3.034010410308838,
+          "threshold_distance": 4.019916432391549
+        },
+        {
+          "gamma": 1.5,
+          "soft_threshold": -2.2939488887786865,
+          "threshold_distance": 3.2798549108613972
+        },
+        {
+          "gamma": 2.0,
+          "soft_threshold": -2.15680193901062,
+          "threshold_distance": 3.142707961093331
+        },
+        {
+          "gamma": 3.0,
+          "soft_threshold": -1.968749761581421,
+          "threshold_distance": 2.9546557836641316
+        }
+      ]
+    },
+    {
+      "trial": 5,
+      "hard_threshold": 0.5751420931270861,
+      "param_sweep": [
+        {
+          "gamma": 0.1,
+          "soft_threshold": -3.6573538780212402,
+          "threshold_distance": 4.232495971148326
+        },
+        {
+          "gamma": 0.3,
+          "soft_threshold": -3.756073474884033,
+          "threshold_distance": 4.331215568011119
+        },
+        {
+          "gamma": 0.5,
+          "soft_threshold": -3.6523845195770264,
+          "threshold_distance": 4.2275266127041125
+        },
+        {
+          "gamma": 0.7,
+          "soft_threshold": -3.646311044692993,
+          "threshold_distance": 4.221453137820079
+        },
+        {
+          "gamma": 0.9,
+          "soft_threshold": -3.6441025733947754,
+          "threshold_distance": 4.2192446665218615
+        },
+        {
+          "gamma": 1.0,
+          "soft_threshold": -3.6418938636779785,
+          "threshold_distance": 4.217035956805065
+        },
+        {
+          "gamma": 1.5,
+          "soft_threshold": -2.490835189819336,
+          "threshold_distance": 3.065977282946422
+        },
+        {
+          "gamma": 2.0,
+          "soft_threshold": -2.457376718521118,
+          "threshold_distance": 3.0325188116482042
+        },
+        {
+          "gamma": 3.0,
+          "soft_threshold": -2.4507510662078857,
+          "threshold_distance": 3.025893159334972
+        }
+      ]
+    },
+    {
+      "trial": 6,
+      "hard_threshold": 2.4874129503684648,
+      "param_sweep": [
+        {
+          "gamma": 0.1,
+          "soft_threshold": -3.03180193901062,
+          "threshold_distance": 5.519214889379085
+        },
+        {
+          "gamma": 0.3,
+          "soft_threshold": -3.0641560554504395,
+          "threshold_distance": 5.551569005818904
+        },
+        {
+          "gamma": 0.5,
+          "soft_threshold": -2.7549691200256348,
+          "threshold_distance": 5.2423820703940995
+        },
+        {
+          "gamma": 0.7,
+          "soft_threshold": -2.7226147651672363,
+          "threshold_distance": 5.210027715535701
+        },
+        {
+          "gamma": 0.9,
+          "soft_threshold": -2.7198541164398193,
+          "threshold_distance": 5.207267066808284
+        },
+        {
+          "gamma": 1.0,
+          "soft_threshold": -2.6891560554504395,
+          "threshold_distance": 5.176569005818904
+        },
+        {
+          "gamma": 1.5,
+          "soft_threshold": -2.093749523162842,
+          "threshold_distance": 4.581162473531307
+        },
+        {
+          "gamma": 2.0,
+          "soft_threshold": -1.9988954067230225,
+          "threshold_distance": 4.486308357091487
+        },
+        {
+          "gamma": 3.0,
+          "soft_threshold": -1.7538647651672363,
+          "threshold_distance": 4.241277715535701
+        }
+      ]
+    },
+    {
+      "trial": 7,
+      "hard_threshold": 1.0304234997501103,
+      "param_sweep": [
+        {
+          "gamma": 0.1,
+          "soft_threshold": -3.250551700592041,
+          "threshold_distance": 4.2809752003421515
+        },
+        {
+          "gamma": 0.3,
+          "soft_threshold": -3.6601147651672363,
+          "threshold_distance": 4.690538264917347
+        },
+        {
+          "gamma": 0.5,
+          "soft_threshold": -3.5351145267486572,
+          "threshold_distance": 4.565538026498768
+        },
+        {
+          "gamma": 0.7,
+          "soft_threshold": -3.5329058170318604,
+          "threshold_distance": 4.563329316781971
+        },
+        {
+          "gamma": 0.9,
+          "soft_threshold": -3.521311044692993,
+          "threshold_distance": 4.551734544443104
+        },
+        {
+          "gamma": 1.0,
+          "soft_threshold": -3.5174460411071777,
+          "threshold_distance": 4.547869540857288
+        },
+        {
+          "gamma": 1.5,
+          "soft_threshold": -2.6897082328796387,
+          "threshold_distance": 3.720131732629749
+        },
+        {
+          "gamma": 2.0,
+          "soft_threshold": -2.2511038780212402,
+          "threshold_distance": 3.2815273777713507
+        },
+        {
+          "gamma": 3.0,
+          "soft_threshold": -2.122791290283203,
+          "threshold_distance": 3.1532147900333136
+        }
+      ]
+    },
+    {
+      "trial": 8,
+      "hard_threshold": -0.14183952185935134,
+      "param_sweep": [
+        {
+          "gamma": 0.1,
+          "soft_threshold": -3.585137367248535,
+          "threshold_distance": 3.443297845389184
+        },
+        {
+          "gamma": 0.3,
+          "soft_threshold": -4.549800395965576,
+          "threshold_distance": 4.407960874106225
+        },
+        {
+          "gamma": 0.5,
+          "soft_threshold": -4.53875732421875,
+          "threshold_distance": 4.396917802359399
+        },
+        {
+          "gamma": 0.7,
+          "soft_threshold": -4.535996913909912,
+          "threshold_distance": 4.394157392050561
+        },
+        {
+          "gamma": 0.9,
+          "soft_threshold": -4.53047513961792,
+          "threshold_distance": 4.388635617758569
+        },
+        {
+          "gamma": 1.0,
+          "soft_threshold": -4.53047513961792,
+          "threshold_distance": 4.388635617758569
+        },
+        {
+          "gamma": 1.5,
+          "soft_threshold": -4.008611679077148,
+          "threshold_distance": 3.866772157217797
+        },
+        {
+          "gamma": 2.0,
+          "soft_threshold": -3.28180193901062,
+          "threshold_distance": 3.139962417151269
+        },
+        {
+          "gamma": 3.0,
+          "soft_threshold": -3.0038645267486572,
+          "threshold_distance": 2.862025004889306
+        }
+      ]
+    },
+    {
+      "trial": 9,
+      "hard_threshold": 2.3187748981561267,
+      "param_sweep": [
+        {
+          "gamma": 0.1,
+          "soft_threshold": -3.3426454067230225,
+          "threshold_distance": 5.661420304879149
+        },
+        {
+          "gamma": 0.3,
+          "soft_threshold": -3.3454060554504395,
+          "threshold_distance": 5.664180953606566
+        },
+        {
+          "gamma": 0.5,
+          "soft_threshold": -3.0351145267486572,
+          "threshold_distance": 5.353889424904784
+        },
+        {
+          "gamma": 0.7,
+          "soft_threshold": -2.451855421066284,
+          "threshold_distance": 4.770630319222411
+        },
+        {
+          "gamma": 0.9,
+          "soft_threshold": -2.2682201862335205,
+          "threshold_distance": 4.586995084389647
+        },
+        {
+          "gamma": 1.0,
+          "soft_threshold": -2.2676682472229004,
+          "threshold_distance": 4.586443145379027
+        },
+        {
+          "gamma": 1.5,
+          "soft_threshold": -2.059739112854004,
+          "threshold_distance": 4.378514011010131
+        },
+        {
+          "gamma": 2.0,
+          "soft_threshold": -1.9955828189849854,
+          "threshold_distance": 4.314357717141112
+        },
+        {
+          "gamma": 3.0,
+          "soft_threshold": -1.6919169425964355,
+          "threshold_distance": 4.010691840752562
+        }
+      ]
+    },
+    {
+      "trial": 10,
+      "hard_threshold": 2.462499238490195,
+      "param_sweep": [
+        {
+          "gamma": 0.1,
+          "soft_threshold": -2.8086345195770264,
+          "threshold_distance": 5.271133758067221
+        },
+        {
+          "gamma": 0.3,
+          "soft_threshold": -3.279041051864624,
+          "threshold_distance": 5.741540290354819
+        },
+        {
+          "gamma": 0.5,
+          "soft_threshold": -2.8218860626220703,
+          "threshold_distance": 5.284385301112265
+        },
+        {
+          "gamma": 0.7,
+          "soft_threshold": -2.718749761581421,
+          "threshold_distance": 5.181249000071616
+        },
+        {
+          "gamma": 0.9,
+          "soft_threshold": -2.562499761581421,
+          "threshold_distance": 5.024999000071616
+        },
+        {
+          "gamma": 1.0,
+          "soft_threshold": -2.4391560554504395,
+          "threshold_distance": 4.901655293940634
+        },
+        {
+          "gamma": 1.5,
+          "soft_threshold": -2.401280403137207,
+          "threshold_distance": 4.863779641627402
+        },
+        {
+          "gamma": 2.0,
+          "soft_threshold": -2.3031136989593506,
+          "threshold_distance": 4.7656129374495455
+        },
+        {
+          "gamma": 3.0,
+          "soft_threshold": -1.997239112854004,
+          "threshold_distance": 4.459738351344199
+        }
+      ]
+    },
+    {
+      "trial": 11,
+      "hard_threshold": 0.8547204428512885,
+      "param_sweep": [
+        {
+          "gamma": 0.1,
+          "soft_threshold": -4.064708232879639,
+          "threshold_distance": 4.919428675730927
+        },
+        {
+          "gamma": 0.3,
+          "soft_threshold": -3.6354901790618896,
+          "threshold_distance": 4.490210621913178
+        },
+        {
+          "gamma": 0.5,
+          "soft_threshold": -3.1454286575317383,
+          "threshold_distance": 4.000149100383027
+        },
+        {
+          "gamma": 0.7,
+          "soft_threshold": -2.9994473457336426,
+          "threshold_distance": 3.854167788584931
+        },
+        {
+          "gamma": 0.9,
+          "soft_threshold": -2.622791051864624,
+          "threshold_distance": 3.4775114947159125
+        },
+        {
+          "gamma": 1.0,
+          "soft_threshold": -2.5920932292938232,
+          "threshold_distance": 3.4468136721451117
+        },
+        {
+          "gamma": 1.5,
+          "soft_threshold": -2.1272084712982178,
+          "threshold_distance": 2.9819289141495062
+        },
+        {
+          "gamma": 2.0,
+          "soft_threshold": -2.0613954067230225,
+          "threshold_distance": 2.916115849574311
+        },
+        {
+          "gamma": 3.0,
+          "soft_threshold": -1.9380518198013306,
+          "threshold_distance": 2.792772262652619
+        }
+      ]
+    },
+    {
+      "trial": 12,
+      "hard_threshold": 2.3519409890999956,
+      "param_sweep": [
+        {
+          "gamma": 0.1,
+          "soft_threshold": -3.15680193901062,
+          "threshold_distance": 5.508742928110616
+        },
+        {
+          "gamma": 0.3,
+          "soft_threshold": -3.3163645267486572,
+          "threshold_distance": 5.668305515848653
+        },
+        {
+          "gamma": 0.5,
+          "soft_threshold": -3.06305193901062,
+          "threshold_distance": 5.414992928110616
+        },
+        {
+          "gamma": 0.7,
+          "soft_threshold": -2.6913647651672363,
+          "threshold_distance": 5.043305754267232
+        },
+        {
+          "gamma": 0.9,
+          "soft_threshold": -2.5669167041778564,
+          "threshold_distance": 4.918857693277852
+        },
+        {
+          "gamma": 1.0,
+          "soft_threshold": -2.414531707763672,
+          "threshold_distance": 4.7664726968636675
+        },
+        {
+          "gamma": 1.5,
+          "soft_threshold": -1.9513033628463745,
+          "threshold_distance": 4.30324435194637
+        },
+        {
+          "gamma": 2.0,
+          "soft_threshold": -1.9468860626220703,
+          "threshold_distance": 4.298827051722066
+        },
+        {
+          "gamma": 3.0,
+          "soft_threshold": -1.8520318269729614,
+          "threshold_distance": 4.203972816072957
+        }
+      ]
+    },
+    {
+      "trial": 13,
+      "hard_threshold": 1.4527189179662976,
+      "param_sweep": [
+        {
+          "gamma": 0.1,
+          "soft_threshold": -3.6261041164398193,
+          "threshold_distance": 5.078823034406117
+        },
+        {
+          "gamma": 0.3,
+          "soft_threshold": -3.218749523162842,
+          "threshold_distance": 4.671468441129139
+        },
+        {
+          "gamma": 0.5,
+          "soft_threshold": -2.8827295303344727,
+          "threshold_distance": 4.33544844830077
+        },
+        {
+          "gamma": 0.7,
+          "soft_threshold": -2.7181975841522217,
+          "threshold_distance": 4.170916502118519
+        },
+        {
+          "gamma": 0.9,
+          "soft_threshold": -2.6518325805664062,
+          "threshold_distance": 4.104551498532704
+        },
+        {
+          "gamma": 1.0,
+          "soft_threshold": -2.6496241092681885,
+          "threshold_distance": 4.102343027234486
+        },
+        {
+          "gamma": 1.5,
+          "soft_threshold": -1.8766562938690186,
+          "threshold_distance": 3.329375211835316
+        },
+        {
+          "gamma": 2.0,
+          "soft_threshold": -1.7806978225708008,
+          "threshold_distance": 3.2334167405370984
+        },
+        {
+          "gamma": 3.0,
+          "soft_threshold": -1.717645525932312,
+          "threshold_distance": 3.1703644438986096
+        }
+      ]
+    },
+    {
+      "trial": 14,
+      "hard_threshold": 0.15521787738470216,
+      "param_sweep": [
+        {
+          "gamma": 0.1,
+          "soft_threshold": -3.9988956451416016,
+          "threshold_distance": 4.154113522526304
+        },
+        {
+          "gamma": 0.3,
+          "soft_threshold": -3.753312349319458,
+          "threshold_distance": 3.90853022670416
+        },
+        {
+          "gamma": 0.5,
+          "soft_threshold": -3.3514797687530518,
+          "threshold_distance": 3.506697646137754
+        },
+        {
+          "gamma": 0.7,
+          "soft_threshold": -3.028489112854004,
+          "threshold_distance": 3.183706990238706
+        },
+        {
+          "gamma": 0.9,
+          "soft_threshold": -2.659010410308838,
+          "threshold_distance": 2.81422828769354
+        },
+        {
+          "gamma": 1.0,
+          "soft_threshold": -2.5954060554504395,
+          "threshold_distance": 2.7506239328351416
+        },
+        {
+          "gamma": 1.5,
+          "soft_threshold": -2.4681975841522217,
+          "threshold_distance": 2.623415461536924
+        },
+        {
+          "gamma": 2.0,
+          "soft_threshold": -2.4056973457336426,
+          "threshold_distance": 2.5609152231183447
+        },
+        {
+          "gamma": 3.0,
+          "soft_threshold": -2.3426456451416016,
+          "threshold_distance": 2.4978635225263037
+        }
+      ]
+    },
+    {
+      "trial": 15,
+      "hard_threshold": 0.6156240097967425,
+      "param_sweep": [
+        {
+          "gamma": 0.1,
+          "soft_threshold": -3.4079058170318604,
+          "threshold_distance": 4.023529826828603
+        },
+        {
+          "gamma": 0.3,
+          "soft_threshold": -3.7566256523132324,
+          "threshold_distance": 4.372249662109975
+        },
+        {
+          "gamma": 0.5,
+          "soft_threshold": -3.6556973457336426,
+          "threshold_distance": 4.271321355530385
+        },
+        {
+          "gamma": 0.7,
+          "soft_threshold": -3.600375175476074,
+          "threshold_distance": 4.215999185272817
+        },
+        {
+          "gamma": 0.9,
+          "soft_threshold": -3.313051700592041,
+          "threshold_distance": 3.9286757103887835
+        },
+        {
+          "gamma": 1.0,
+          "soft_threshold": -3.088780403137207,
+          "threshold_distance": 3.7044044129339495
+        },
+        {
+          "gamma": 1.5,
+          "soft_threshold": -2.5702295303344727,
+          "threshold_distance": 3.185853540131215
+        },
+        {
+          "gamma": 2.0,
+          "soft_threshold": -2.4753754138946533,
+          "threshold_distance": 3.090999423691396
+        },
+        {
+          "gamma": 3.0,
+          "soft_threshold": -2.377760410308838,
+          "threshold_distance": 2.9933844201055804
+        }
+      ]
+    },
+    {
+      "trial": 16,
+      "hard_threshold": 1.2026977999552424,
+      "param_sweep": [
+        {
+          "gamma": 0.1,
+          "soft_threshold": -3.9029366970062256,
+          "threshold_distance": 5.105634496961468
+        },
+        {
+          "gamma": 0.3,
+          "soft_threshold": -3.694125175476074,
+          "threshold_distance": 4.896822975431316
+        },
+        {
+          "gamma": 0.5,
+          "soft_threshold": -3.019324541091919,
+          "threshold_distance": 4.222022341047161
+        },
+        {
+          "gamma": 0.7,
+          "soft_threshold": -2.9759275913238525,
+          "threshold_distance": 4.178625391279095
+        },
+        {
+          "gamma": 0.9,
+          "soft_threshold": -2.8481669425964355,
+          "threshold_distance": 4.050864742551678
+        },
+        {
+          "gamma": 1.0,
+          "soft_threshold": -2.8174688816070557,
+          "threshold_distance": 4.020166681562298
+        },
+        {
+          "gamma": 1.5,
+          "soft_threshold": -2.6628754138946533,
+          "threshold_distance": 3.8655732138498955
+        },
+        {
+          "gamma": 2.0,
+          "soft_threshold": -2.477031946182251,
+          "threshold_distance": 3.679729746137493
+        },
+        {
+          "gamma": 3.0,
+          "soft_threshold": -2.3799688816070557,
+          "threshold_distance": 3.582666681562298
+        }
+      ]
+    },
+    {
+      "trial": 17,
+      "hard_threshold": 0.6106635681285608,
+      "param_sweep": [
+        {
+          "gamma": 0.1,
+          "soft_threshold": -3.594853639602661,
+          "threshold_distance": 4.205517207731222
+        },
+        {
+          "gamma": 0.3,
+          "soft_threshold": -4.177560806274414,
+          "threshold_distance": 4.788224374402975
+        },
+        {
+          "gamma": 0.5,
+          "soft_threshold": -4.140789985656738,
+          "threshold_distance": 4.751453553785299
+        },
+        {
+          "gamma": 0.7,
+          "soft_threshold": -3.4314262866973877,
+          "threshold_distance": 4.0420898548259485
+        },
+        {
+          "gamma": 0.9,
+          "soft_threshold": -3.1836345195770264,
+          "threshold_distance": 3.794298087705587
+        },
+        {
+          "gamma": 1.0,
+          "soft_threshold": -3.151280403137207,
+          "threshold_distance": 3.761943971265768
+        },
+        {
+          "gamma": 1.5,
+          "soft_threshold": -3.0509047508239746,
+          "threshold_distance": 3.6615683189525354
+        },
+        {
+          "gamma": 2.0,
+          "soft_threshold": -2.898519515991211,
+          "threshold_distance": 3.5091830841197718
+        },
+        {
+          "gamma": 3.0,
+          "soft_threshold": -2.596510171890259,
+          "threshold_distance": 3.2071737400188196
+        }
+      ]
+    },
+    {
+      "trial": 18,
+      "hard_threshold": 0.7371042448854697,
+      "param_sweep": [
+        {
+          "gamma": 0.1,
+          "soft_threshold": -3.2795932292938232,
+          "threshold_distance": 4.016697474179293
+        },
+        {
+          "gamma": 0.3,
+          "soft_threshold": -4.124999523162842,
+          "threshold_distance": 4.8621037680483115
+        },
+        {
+          "gamma": 0.5,
+          "soft_threshold": -3.818021059036255,
+          "threshold_distance": 4.5551253039217245
+        },
+        {
+          "gamma": 0.7,
+          "soft_threshold": -3.7411653995513916,
+          "threshold_distance": 4.478269644436861
+        },
+        {
+          "gamma": 0.9,
+          "soft_threshold": -3.7010810375213623,
+          "threshold_distance": 4.438185282406832
+        },
+        {
+          "gamma": 1.0,
+          "soft_threshold": -3.668726682662964,
+          "threshold_distance": 4.4058309275484335
+        },
+        {
+          "gamma": 1.5,
+          "soft_threshold": -3.572768449783325,
+          "threshold_distance": 4.309872694668795
+        },
+        {
+          "gamma": 2.0,
+          "soft_threshold": -3.4494247436523438,
+          "threshold_distance": 4.186528988537813
+        },
+        {
+          "gamma": 3.0,
+          "soft_threshold": -3.114509105682373,
+          "threshold_distance": 3.8516133505678427
+        }
+      ]
+    },
+    {
+      "trial": 19,
+      "hard_threshold": 0.05489784671225362,
+      "param_sweep": [
+        {
+          "gamma": 0.1,
+          "soft_threshold": -3.599271059036255,
+          "threshold_distance": 3.6541689057485085
+        },
+        {
+          "gamma": 0.3,
+          "soft_threshold": -4.212124347686768,
+          "threshold_distance": 4.267022194399021
+        },
+        {
+          "gamma": 0.5,
+          "soft_threshold": -4.173696041107178,
+          "threshold_distance": 4.228593887819431
+        },
+        {
+          "gamma": 0.7,
+          "soft_threshold": -3.409010410308838,
+          "threshold_distance": 3.4639082570210915
+        },
+        {
+          "gamma": 0.9,
+          "soft_threshold": -3.0959582328796387,
+          "threshold_distance": 3.1508560795918923
+        },
+        {
+          "gamma": 1.0,
+          "soft_threshold": -3.0920932292938232,
+          "threshold_distance": 3.146991076006077
+        },
+        {
+          "gamma": 1.5,
+          "soft_threshold": -3.08601975440979,
+          "threshold_distance": 3.1409176011220437
+        },
+        {
+          "gamma": 2.0,
+          "soft_threshold": -2.963228225708008,
+          "threshold_distance": 3.0181260724202614
+        },
+        {
+          "gamma": 3.0,
+          "soft_threshold": -2.65680193901062,
+          "threshold_distance": 2.7116997857228737
+        }
+      ]
+    }
+  ],
+  "aggregated": {
+    "gamma": [
+      0.1,
+      0.3,
+      0.5,
+      0.7,
+      0.9,
+      1.0,
+      1.5,
+      2.0,
+      3.0
+    ],
+    "threshold_distance_mean": [
+      4.615853783013838,
+      4.854750594022293,
+      4.599356421353836,
+      4.3501348818564605,
+      4.174654408814925,
+      4.103679343583602,
+      3.6872594977641286,
+      3.5345762695098104,
+      3.3616191889071643
+    ],
+    "threshold_distance_std": [
+      0.6305612307033223,
+      0.5193807049253915,
+      0.5200688537788761,
+      0.5182207533425002,
+      0.5895180886846496,
+      0.5889754090004016,
+      0.6132787997642791,
+      0.6329589003251217,
+      0.5921361194010519
+    ],
+    "spearman_rho": -0.9833333333333333,
+    "spearman_p": 1.9361963037459277e-06
+  }
+}

@@ -1,0 +1,1506 @@
+{
+  "config": {
+    "test_type": "calibration",
+    "param_name": "beta",
+    "param_values": [
+      0.1,
+      0.5,
+      1.0,
+      2.0,
+      5.0,
+      10.0,
+      20.0,
+      50.0,
+      100.0,
+      200.0,
+      500.0,
+      1000.0,
+      2000.0
+    ],
+    "fixed_params": {
+      "C": 6.0,
+      "beta_mix": 0.0,
+      "margin": 1000.0,
+      "temp": 0.001,
+      "squash_temp": 0.001,
+      "gamma": 1.0,
+      "lambda_": 0.6,
+      "violation_mode": "exponential",
+      "regularization_strength": 0.0001
+    },
+    "alpha": 0.05,
+    "n_trials": 20,
+    "seed": 42
+  },
+  "trials": [
+    {
+      "trial": 0,
+      "hard_threshold": 1.1734395106844042,
+      "param_sweep": [
+        {
+          "beta": 0.1,
+          "soft_threshold": 2.59430193901062,
+          "threshold_distance": 1.420862428326216
+        },
+        {
+          "beta": 0.5,
+          "soft_threshold": 11.589330673217773,
+          "threshold_distance": 10.41589116253337
+        },
+        {
+          "beta": 1.0,
+          "soft_threshold": 21.225704193115234,
+          "threshold_distance": 20.05226468243083
+        },
+        {
+          "beta": 2.0,
+          "soft_threshold": 35.15635681152344,
+          "threshold_distance": 33.982917300839034
+        },
+        {
+          "beta": 5.0,
+          "soft_threshold": 47.41474151611328,
+          "threshold_distance": 46.24130200542888
+        },
+        {
+          "beta": 10.0,
+          "soft_threshold": 35.71586990356445,
+          "threshold_distance": 34.54243039288005
+        },
+        {
+          "beta": 20.0,
+          "soft_threshold": 14.388359069824219,
+          "threshold_distance": 13.214919559139815
+        },
+        {
+          "beta": 50.0,
+          "soft_threshold": -0.8990720510482788,
+          "threshold_distance": 2.072511561732683
+        },
+        {
+          "beta": 100.0,
+          "soft_threshold": -2.1952295303344727,
+          "threshold_distance": 3.368669041018877
+        },
+        {
+          "beta": 200.0,
+          "soft_threshold": -2.4101145267486572,
+          "threshold_distance": 3.5835540374330614
+        },
+        {
+          "beta": 500.0,
+          "soft_threshold": -2.500551700592041,
+          "threshold_distance": 3.6739912112764452
+        },
+        {
+          "beta": 1000.0,
+          "soft_threshold": -2.5295934677124023,
+          "threshold_distance": 3.7030329783968066
+        },
+        {
+          "beta": 2000.0,
+          "soft_threshold": -2.570781946182251,
+          "threshold_distance": 3.744221456866655
+        }
+      ]
+    },
+    {
+      "trial": 1,
+      "hard_threshold": 2.184243659206846,
+      "param_sweep": [
+        {
+          "beta": 0.1,
+          "soft_threshold": 3.0647084712982178,
+          "threshold_distance": 0.8804648120913718
+        },
+        {
+          "beta": 0.5,
+          "soft_threshold": 11.96709156036377,
+          "threshold_distance": 9.782847901156924
+        },
+        {
+          "beta": 1.0,
+          "soft_threshold": 21.209360122680664,
+          "threshold_distance": 19.025116463473818
+        },
+        {
+          "beta": 2.0,
+          "soft_threshold": 33.18771743774414,
+          "threshold_distance": 31.003473778537295
+        },
+        {
+          "beta": 5.0,
+          "soft_threshold": 43.03224563598633,
+          "threshold_distance": 40.848001976779486
+        },
+        {
+          "beta": 10.0,
+          "soft_threshold": 32.141231536865234,
+          "threshold_distance": 29.95698787765839
+        },
+        {
+          "beta": 20.0,
+          "soft_threshold": 13.264354705810547,
+          "threshold_distance": 11.080111046603701
+        },
+        {
+          "beta": 50.0,
+          "soft_threshold": 0.028489336371421814,
+          "threshold_distance": 2.155754322835424
+        },
+        {
+          "beta": 100.0,
+          "soft_threshold": -2.284010410308838,
+          "threshold_distance": 4.468254069515684
+        },
+        {
+          "beta": 200.0,
+          "soft_threshold": -2.4670934677124023,
+          "threshold_distance": 4.651337126919248
+        },
+        {
+          "beta": 500.0,
+          "soft_threshold": -2.4983432292938232,
+          "threshold_distance": 4.682586888500669
+        },
+        {
+          "beta": 1000.0,
+          "soft_threshold": -2.5011038780212402,
+          "threshold_distance": 4.685347537228086
+        },
+        {
+          "beta": 2000.0,
+          "soft_threshold": -2.5636038780212402,
+          "threshold_distance": 4.747847537228086
+        }
+      ]
+    },
+    {
+      "trial": 2,
+      "hard_threshold": 0.4847145071177019,
+      "param_sweep": [
+        {
+          "beta": 0.1,
+          "soft_threshold": 2.088228464126587,
+          "threshold_distance": 1.603513957008885
+        },
+        {
+          "beta": 0.5,
+          "soft_threshold": 10.659562110900879,
+          "threshold_distance": 10.174847603783178
+        },
+        {
+          "beta": 1.0,
+          "soft_threshold": 19.97702980041504,
+          "threshold_distance": 19.492315293297338
+        },
+        {
+          "beta": 2.0,
+          "soft_threshold": 33.70991134643555,
+          "threshold_distance": 33.225196839317846
+        },
+        {
+          "beta": 5.0,
+          "soft_threshold": 45.910221099853516,
+          "threshold_distance": 45.425506592735815
+        },
+        {
+          "beta": 10.0,
+          "soft_threshold": 33.901607513427734,
+          "threshold_distance": 33.41689300631003
+        },
+        {
+          "beta": 20.0,
+          "soft_threshold": 12.961020469665527,
+          "threshold_distance": 12.476305962547826
+        },
+        {
+          "beta": 50.0,
+          "soft_threshold": -0.9134276509284973,
+          "threshold_distance": 1.3981421580461992
+        },
+        {
+          "beta": 100.0,
+          "soft_threshold": -2.467867612838745,
+          "threshold_distance": 2.952582119956447
+        },
+        {
+          "beta": 200.0,
+          "soft_threshold": -2.561065196990967,
+          "threshold_distance": 3.0457797041086687
+        },
+        {
+          "beta": 500.0,
+          "soft_threshold": -2.860865831375122,
+          "threshold_distance": 3.345580338492824
+        },
+        {
+          "beta": 1000.0,
+          "soft_threshold": -3.2862186431884766,
+          "threshold_distance": 3.7709331503061785
+        },
+        {
+          "beta": 2000.0,
+          "soft_threshold": -3.6781132221221924,
+          "threshold_distance": 4.162827729239894
+        }
+      ]
+    },
+    {
+      "trial": 3,
+      "hard_threshold": 1.4984952266569616,
+      "param_sweep": [
+        {
+          "beta": 0.1,
+          "soft_threshold": 3.3288424015045166,
+          "threshold_distance": 1.830347174847555
+        },
+        {
+          "beta": 0.5,
+          "soft_threshold": 12.281249046325684,
+          "threshold_distance": 10.782753819668722
+        },
+        {
+          "beta": 1.0,
+          "soft_threshold": 22.232881546020508,
+          "threshold_distance": 20.734386319363548
+        },
+        {
+          "beta": 2.0,
+          "soft_threshold": 35.714881896972656,
+          "threshold_distance": 34.21638667031569
+        },
+        {
+          "beta": 5.0,
+          "soft_threshold": 46.48442459106445,
+          "threshold_distance": 44.98592936440749
+        },
+        {
+          "beta": 10.0,
+          "soft_threshold": 34.37102508544922,
+          "threshold_distance": 32.872529858792255
+        },
+        {
+          "beta": 20.0,
+          "soft_threshold": 13.895428657531738,
+          "threshold_distance": 12.396933430874777
+        },
+        {
+          "beta": 50.0,
+          "soft_threshold": -0.25828200578689575,
+          "threshold_distance": 1.7567772324438573
+        },
+        {
+          "beta": 100.0,
+          "soft_threshold": -2.1628754138946533,
+          "threshold_distance": 3.661370640551615
+        },
+        {
+          "beta": 200.0,
+          "soft_threshold": -2.2264797687530518,
+          "threshold_distance": 3.7249749954100135
+        },
+        {
+          "beta": 500.0,
+          "soft_threshold": -2.4369475841522217,
+          "threshold_distance": 3.9354428108091835
+        },
+        {
+          "beta": 1000.0,
+          "soft_threshold": -2.472062587738037,
+          "threshold_distance": 3.970557814394999
+        },
+        {
+          "beta": 2000.0,
+          "soft_threshold": -2.5049688816070557,
+          "threshold_distance": 4.003464108264017
+        }
+      ]
+    },
+    {
+      "trial": 4,
+      "hard_threshold": 0.9859060220827107,
+      "param_sweep": [
+        {
+          "beta": 0.1,
+          "soft_threshold": 2.372791290283203,
+          "threshold_distance": 1.3868852682004924
+        },
+        {
+          "beta": 0.5,
+          "soft_threshold": 11.352583885192871,
+          "threshold_distance": 10.36667786311016
+        },
+        {
+          "beta": 1.0,
+          "soft_threshold": 20.578508377075195,
+          "threshold_distance": 19.592602354992486
+        },
+        {
+          "beta": 2.0,
+          "soft_threshold": 33.968196868896484,
+          "threshold_distance": 32.982290846813775
+        },
+        {
+          "beta": 5.0,
+          "soft_threshold": 44.19522476196289,
+          "threshold_distance": 43.20931873988018
+        },
+        {
+          "beta": 10.0,
+          "soft_threshold": 33.26854705810547,
+          "threshold_distance": 32.28264103602276
+        },
+        {
+          "beta": 20.0,
+          "soft_threshold": 13.751655578613281,
+          "threshold_distance": 12.76574955653057
+        },
+        {
+          "beta": 50.0,
+          "soft_threshold": -1.0602911710739136,
+          "threshold_distance": 2.0461971931566243
+        },
+        {
+          "beta": 100.0,
+          "soft_threshold": -2.5362191200256348,
+          "threshold_distance": 3.5221251421083455
+        },
+        {
+          "beta": 200.0,
+          "soft_threshold": -2.7862188816070557,
+          "threshold_distance": 3.7721249036897664
+        },
+        {
+          "beta": 500.0,
+          "soft_threshold": -3.093749761581421,
+          "threshold_distance": 4.079655783664132
+        },
+        {
+          "beta": 1000.0,
+          "soft_threshold": -3.034010410308838,
+          "threshold_distance": 4.019916432391549
+        },
+        {
+          "beta": 2000.0,
+          "soft_threshold": -2.880521059036255,
+          "threshold_distance": 3.8664270811189656
+        }
+      ]
+    },
+    {
+      "trial": 5,
+      "hard_threshold": 0.5751420931270861,
+      "param_sweep": [
+        {
+          "beta": 0.1,
+          "soft_threshold": 2.6523847579956055,
+          "threshold_distance": 2.0772426648685194
+        },
+        {
+          "beta": 0.5,
+          "soft_threshold": 11.758833885192871,
+          "threshold_distance": 11.183691792065785
+        },
+        {
+          "beta": 1.0,
+          "soft_threshold": 21.467090606689453,
+          "threshold_distance": 20.89194851356237
+        },
+        {
+          "beta": 2.0,
+          "soft_threshold": 34.89796447753906,
+          "threshold_distance": 34.32282238441198
+        },
+        {
+          "beta": 5.0,
+          "soft_threshold": 46.08104705810547,
+          "threshold_distance": 45.505904964978384
+        },
+        {
+          "beta": 10.0,
+          "soft_threshold": 34.06525802612305,
+          "threshold_distance": 33.49011593299596
+        },
+        {
+          "beta": 20.0,
+          "soft_threshold": 14.028488159179688,
+          "threshold_distance": 13.453346066052601
+        },
+        {
+          "beta": 50.0,
+          "soft_threshold": -0.8124998211860657,
+          "threshold_distance": 1.3876419143131518
+        },
+        {
+          "beta": 100.0,
+          "soft_threshold": -2.544501304626465,
+          "threshold_distance": 3.119643397753551
+        },
+        {
+          "beta": 200.0,
+          "soft_threshold": -2.610865831375122,
+          "threshold_distance": 3.186007924502208
+        },
+        {
+          "beta": 500.0,
+          "soft_threshold": -3.458811044692993,
+          "threshold_distance": 4.033953137820079
+        },
+        {
+          "beta": 1000.0,
+          "soft_threshold": -3.6418938636779785,
+          "threshold_distance": 4.217035956805065
+        },
+        {
+          "beta": 2000.0,
+          "soft_threshold": -3.640789747238159,
+          "threshold_distance": 4.215931840365245
+        }
+      ]
+    },
+    {
+      "trial": 6,
+      "hard_threshold": 2.4874129503684648,
+      "param_sweep": [
+        {
+          "beta": 0.1,
+          "soft_threshold": 2.8141560554504395,
+          "threshold_distance": 0.3267431050819747
+        },
+        {
+          "beta": 0.5,
+          "soft_threshold": 11.341540336608887,
+          "threshold_distance": 8.854127386240421
+        },
+        {
+          "beta": 1.0,
+          "soft_threshold": 20.334915161132812,
+          "threshold_distance": 17.847502210764347
+        },
+        {
+          "beta": 2.0,
+          "soft_threshold": 32.770206451416016,
+          "threshold_distance": 30.28279350104755
+        },
+        {
+          "beta": 5.0,
+          "soft_threshold": 42.706600189208984,
+          "threshold_distance": 40.21918723884052
+        },
+        {
+          "beta": 10.0,
+          "soft_threshold": 31.796485900878906,
+          "threshold_distance": 29.30907295051044
+        },
+        {
+          "beta": 20.0,
+          "soft_threshold": 12.946112632751465,
+          "threshold_distance": 10.458699682383
+        },
+        {
+          "beta": 50.0,
+          "soft_threshold": -0.2181978076696396,
+          "threshold_distance": 2.7056107580381044
+        },
+        {
+          "beta": 100.0,
+          "soft_threshold": -1.8810734748840332,
+          "threshold_distance": 4.368486425252498
+        },
+        {
+          "beta": 200.0,
+          "soft_threshold": -2.281801700592041,
+          "threshold_distance": 4.769214650960506
+        },
+        {
+          "beta": 500.0,
+          "soft_threshold": -2.6836345195770264,
+          "threshold_distance": 5.171047469945491
+        },
+        {
+          "beta": 1000.0,
+          "soft_threshold": -2.6891560554504395,
+          "threshold_distance": 5.176569005818904
+        },
+        {
+          "beta": 2000.0,
+          "soft_threshold": -2.6891560554504395,
+          "threshold_distance": 5.176569005818904
+        }
+      ]
+    },
+    {
+      "trial": 7,
+      "hard_threshold": 1.0304234997501103,
+      "param_sweep": [
+        {
+          "beta": 0.1,
+          "soft_threshold": 2.5558741092681885,
+          "threshold_distance": 1.5254506095180782
+        },
+        {
+          "beta": 0.5,
+          "soft_threshold": 11.048365592956543,
+          "threshold_distance": 10.017942093206432
+        },
+        {
+          "beta": 1.0,
+          "soft_threshold": 20.209585189819336,
+          "threshold_distance": 19.179161690069225
+        },
+        {
+          "beta": 2.0,
+          "soft_threshold": 33.55145263671875,
+          "threshold_distance": 32.52102913696864
+        },
+        {
+          "beta": 5.0,
+          "soft_threshold": 43.62057876586914,
+          "threshold_distance": 42.590155266119034
+        },
+        {
+          "beta": 10.0,
+          "soft_threshold": 32.27517318725586,
+          "threshold_distance": 31.24474968750575
+        },
+        {
+          "beta": 20.0,
+          "soft_threshold": 12.625551223754883,
+          "threshold_distance": 11.595127724004772
+        },
+        {
+          "beta": 50.0,
+          "soft_threshold": -0.4463341534137726,
+          "threshold_distance": 1.4767576531638829
+        },
+        {
+          "beta": 100.0,
+          "soft_threshold": -2.683082342147827,
+          "threshold_distance": 3.7135058418979376
+        },
+        {
+          "beta": 200.0,
+          "soft_threshold": -2.818572998046875,
+          "threshold_distance": 3.8489964977969855
+        },
+        {
+          "beta": 500.0,
+          "soft_threshold": -3.1841866970062256,
+          "threshold_distance": 4.214610196756336
+        },
+        {
+          "beta": 1000.0,
+          "soft_threshold": -3.5174460411071777,
+          "threshold_distance": 4.547869540857288
+        },
+        {
+          "beta": 2000.0,
+          "soft_threshold": -3.5229673385620117,
+          "threshold_distance": 4.553390838312122
+        }
+      ]
+    },
+    {
+      "trial": 8,
+      "hard_threshold": -0.14183952185935134,
+      "param_sweep": [
+        {
+          "beta": 0.1,
+          "soft_threshold": 2.9190571308135986,
+          "threshold_distance": 3.06089665267295
+        },
+        {
+          "beta": 0.5,
+          "soft_threshold": 11.55620288848877,
+          "threshold_distance": 11.69804241034812
+        },
+        {
+          "beta": 1.0,
+          "soft_threshold": 20.391340255737305,
+          "threshold_distance": 20.533179777596658
+        },
+        {
+          "beta": 2.0,
+          "soft_threshold": 32.819671630859375,
+          "threshold_distance": 32.96151115271873
+        },
+        {
+          "beta": 5.0,
+          "soft_threshold": 42.77760314941406,
+          "threshold_distance": 42.919442671273416
+        },
+        {
+          "beta": 10.0,
+          "soft_threshold": 31.861968994140625,
+          "threshold_distance": 32.00380851599998
+        },
+        {
+          "beta": 20.0,
+          "soft_threshold": 12.987852096557617,
+          "threshold_distance": 13.129691618416969
+        },
+        {
+          "beta": 50.0,
+          "soft_threshold": -0.5671389102935791,
+          "threshold_distance": 0.42529938843422777
+        },
+        {
+          "beta": 100.0,
+          "soft_threshold": -4.085797309875488,
+          "threshold_distance": 3.943957788016137
+        },
+        {
+          "beta": 200.0,
+          "soft_threshold": -4.401058673858643,
+          "threshold_distance": 4.259219151999291
+        },
+        {
+          "beta": 500.0,
+          "soft_threshold": -4.531027317047119,
+          "threshold_distance": 4.389187795187768
+        },
+        {
+          "beta": 1000.0,
+          "soft_threshold": -4.53047513961792,
+          "threshold_distance": 4.388635617758569
+        },
+        {
+          "beta": 2000.0,
+          "soft_threshold": -4.527714729309082,
+          "threshold_distance": 4.385875207449731
+        }
+      ]
+    },
+    {
+      "trial": 9,
+      "hard_threshold": 2.3187748981561267,
+      "param_sweep": [
+        {
+          "beta": 0.1,
+          "soft_threshold": 2.690812587738037,
+          "threshold_distance": 0.3720376895819104
+        },
+        {
+          "beta": 0.5,
+          "soft_threshold": 11.811394691467285,
+          "threshold_distance": 9.492619793311158
+        },
+        {
+          "beta": 1.0,
+          "soft_threshold": 21.281248092651367,
+          "threshold_distance": 18.96247319449524
+        },
+        {
+          "beta": 2.0,
+          "soft_threshold": 34.44136047363281,
+          "threshold_distance": 32.122585575476684
+        },
+        {
+          "beta": 5.0,
+          "soft_threshold": 44.725921630859375,
+          "threshold_distance": 42.40714673270325
+        },
+        {
+          "beta": 10.0,
+          "soft_threshold": 33.708255767822266,
+          "threshold_distance": 31.389480869666137
+        },
+        {
+          "beta": 20.0,
+          "soft_threshold": 14.19555950164795,
+          "threshold_distance": 11.876784603491823
+        },
+        {
+          "beta": 50.0,
+          "soft_threshold": -0.284010648727417,
+          "threshold_distance": 2.6027855468835437
+        },
+        {
+          "beta": 100.0,
+          "soft_threshold": -1.9062498807907104,
+          "threshold_distance": 4.225024778946837
+        },
+        {
+          "beta": 200.0,
+          "soft_threshold": -2.030697822570801,
+          "threshold_distance": 4.3494727207269275
+        },
+        {
+          "beta": 500.0,
+          "soft_threshold": -2.324094772338867,
+          "threshold_distance": 4.642869670494994
+        },
+        {
+          "beta": 1000.0,
+          "soft_threshold": -2.2676682472229004,
+          "threshold_distance": 4.586443145379027
+        },
+        {
+          "beta": 2000.0,
+          "soft_threshold": -2.1766788959503174,
+          "threshold_distance": 4.495453794106444
+        }
+      ]
+    },
+    {
+      "trial": 10,
+      "hard_threshold": 2.462499238490195,
+      "param_sweep": [
+        {
+          "beta": 0.1,
+          "soft_threshold": 3.249447822570801,
+          "threshold_distance": 0.7869485840806059
+        },
+        {
+          "beta": 0.5,
+          "soft_threshold": 12.314155578613281,
+          "threshold_distance": 9.851656340123085
+        },
+        {
+          "beta": 1.0,
+          "soft_threshold": 21.41066551208496,
+          "threshold_distance": 18.948166273594765
+        },
+        {
+          "beta": 2.0,
+          "soft_threshold": 34.254417419433594,
+          "threshold_distance": 31.791918180943398
+        },
+        {
+          "beta": 5.0,
+          "soft_threshold": 45.012474060058594,
+          "threshold_distance": 42.5499748215684
+        },
+        {
+          "beta": 10.0,
+          "soft_threshold": 33.37223815917969,
+          "threshold_distance": 30.90973892068949
+        },
+        {
+          "beta": 20.0,
+          "soft_threshold": 13.443572998046875,
+          "threshold_distance": 10.98107375955668
+        },
+        {
+          "beta": 50.0,
+          "soft_threshold": -0.09319783747196198,
+          "threshold_distance": 2.555697075962157
+        },
+        {
+          "beta": 100.0,
+          "soft_threshold": -2.0071775913238525,
+          "threshold_distance": 4.4696768298140475
+        },
+        {
+          "beta": 200.0,
+          "soft_threshold": -2.2834582328796387,
+          "threshold_distance": 4.745957471369834
+        },
+        {
+          "beta": 500.0,
+          "soft_threshold": -2.4358432292938232,
+          "threshold_distance": 4.898342467784018
+        },
+        {
+          "beta": 1000.0,
+          "soft_threshold": -2.4391560554504395,
+          "threshold_distance": 4.901655293940634
+        },
+        {
+          "beta": 2000.0,
+          "soft_threshold": -2.622791290283203,
+          "threshold_distance": 5.085290528773398
+        }
+      ]
+    },
+    {
+      "trial": 11,
+      "hard_threshold": 0.8547204428512885,
+      "param_sweep": [
+        {
+          "beta": 0.1,
+          "soft_threshold": 1.7320014238357544,
+          "threshold_distance": 0.8772809809844659
+        },
+        {
+          "beta": 0.5,
+          "soft_threshold": 10.547813415527344,
+          "threshold_distance": 9.693092972676055
+        },
+        {
+          "beta": 1.0,
+          "soft_threshold": 19.93915367126465,
+          "threshold_distance": 19.08443322841336
+        },
+        {
+          "beta": 2.0,
+          "soft_threshold": 33.063377380371094,
+          "threshold_distance": 32.208656937519805
+        },
+        {
+          "beta": 5.0,
+          "soft_threshold": 42.163421630859375,
+          "threshold_distance": 41.30870118800809
+        },
+        {
+          "beta": 10.0,
+          "soft_threshold": 31.206600189208984,
+          "threshold_distance": 30.351879746357696
+        },
+        {
+          "beta": 20.0,
+          "soft_threshold": 11.585137367248535,
+          "threshold_distance": 10.730416924397247
+        },
+        {
+          "beta": 50.0,
+          "soft_threshold": -1.0323539972305298,
+          "threshold_distance": 1.8870744400818182
+        },
+        {
+          "beta": 100.0,
+          "soft_threshold": -2.1272084712982178,
+          "threshold_distance": 2.9819289141495062
+        },
+        {
+          "beta": 200.0,
+          "soft_threshold": -2.523519992828369,
+          "threshold_distance": 3.3782404356796576
+        },
+        {
+          "beta": 500.0,
+          "soft_threshold": -2.5926451683044434,
+          "threshold_distance": 3.447365611155732
+        },
+        {
+          "beta": 1000.0,
+          "soft_threshold": -2.5920932292938232,
+          "threshold_distance": 3.4468136721451117
+        },
+        {
+          "beta": 2000.0,
+          "soft_threshold": -2.4988954067230225,
+          "threshold_distance": 3.353615849574311
+        }
+      ]
+    },
+    {
+      "trial": 12,
+      "hard_threshold": 2.3519409890999956,
+      "param_sweep": [
+        {
+          "beta": 0.1,
+          "soft_threshold": 2.9106667041778564,
+          "threshold_distance": 0.5587257150778608
+        },
+        {
+          "beta": 0.5,
+          "soft_threshold": 11.880520820617676,
+          "threshold_distance": 9.52857983151768
+        },
+        {
+          "beta": 1.0,
+          "soft_threshold": 21.498342514038086,
+          "threshold_distance": 19.146401524938092
+        },
+        {
+          "beta": 2.0,
+          "soft_threshold": 35.37334442138672,
+          "threshold_distance": 33.021403432286725
+        },
+        {
+          "beta": 5.0,
+          "soft_threshold": 47.1595573425293,
+          "threshold_distance": 44.8076163534293
+        },
+        {
+          "beta": 10.0,
+          "soft_threshold": 36.734867095947266,
+          "threshold_distance": 34.38292610684727
+        },
+        {
+          "beta": 20.0,
+          "soft_threshold": 15.282683372497559,
+          "threshold_distance": 12.930742383397563
+        },
+        {
+          "beta": 50.0,
+          "soft_threshold": -0.3420935273170471,
+          "threshold_distance": 2.6940345164170427
+        },
+        {
+          "beta": 100.0,
+          "soft_threshold": -2.1261041164398193,
+          "threshold_distance": 4.478045105539815
+        },
+        {
+          "beta": 200.0,
+          "soft_threshold": -2.2259275913238525,
+          "threshold_distance": 4.577868580423848
+        },
+        {
+          "beta": 500.0,
+          "soft_threshold": -2.230344772338867,
+          "threshold_distance": 4.582285761438863
+        },
+        {
+          "beta": 1000.0,
+          "soft_threshold": -2.414531707763672,
+          "threshold_distance": 4.7664726968636675
+        },
+        {
+          "beta": 2000.0,
+          "soft_threshold": -2.656249761581421,
+          "threshold_distance": 5.0081907506814165
+        }
+      ]
+    },
+    {
+      "trial": 13,
+      "hard_threshold": 1.4527189179662976,
+      "param_sweep": [
+        {
+          "beta": 0.1,
+          "soft_threshold": 2.1661884784698486,
+          "threshold_distance": 0.713469560503551
+        },
+        {
+          "beta": 0.5,
+          "soft_threshold": 11.188050270080566,
+          "threshold_distance": 9.735331352114269
+        },
+        {
+          "beta": 1.0,
+          "soft_threshold": 20.79317283630371,
+          "threshold_distance": 19.340453918337413
+        },
+        {
+          "beta": 2.0,
+          "soft_threshold": 34.5797233581543,
+          "threshold_distance": 33.127004440188
+        },
+        {
+          "beta": 5.0,
+          "soft_threshold": 45.804874420166016,
+          "threshold_distance": 44.35215550219972
+        },
+        {
+          "beta": 10.0,
+          "soft_threshold": 34.13615036010742,
+          "threshold_distance": 32.68343144214113
+        },
+        {
+          "beta": 20.0,
+          "soft_threshold": 13.933963775634766,
+          "threshold_distance": 12.481244857668468
+        },
+        {
+          "beta": 50.0,
+          "soft_threshold": -0.7784891724586487,
+          "threshold_distance": 2.2312080904249463
+        },
+        {
+          "beta": 100.0,
+          "soft_threshold": -2.031802177429199,
+          "threshold_distance": 3.484521095395497
+        },
+        {
+          "beta": 200.0,
+          "soft_threshold": -2.2829062938690186,
+          "threshold_distance": 3.735625211835316
+        },
+        {
+          "beta": 500.0,
+          "soft_threshold": -2.6501762866973877,
+          "threshold_distance": 4.102895204663685
+        },
+        {
+          "beta": 1000.0,
+          "soft_threshold": -2.6496241092681885,
+          "threshold_distance": 4.102343027234486
+        },
+        {
+          "beta": 2000.0,
+          "soft_threshold": -2.4966869354248047,
+          "threshold_distance": 3.9494058533911023
+        }
+      ]
+    },
+    {
+      "trial": 14,
+      "hard_threshold": 0.15521787738470216,
+      "param_sweep": [
+        {
+          "beta": 0.1,
+          "soft_threshold": 2.55476975440979,
+          "threshold_distance": 2.399551877025088
+        },
+        {
+          "beta": 0.5,
+          "soft_threshold": 12.21377944946289,
+          "threshold_distance": 12.058561572078188
+        },
+        {
+          "beta": 1.0,
+          "soft_threshold": 22.11616325378418,
+          "threshold_distance": 21.96094537639948
+        },
+        {
+          "beta": 2.0,
+          "soft_threshold": 34.79505157470703,
+          "threshold_distance": 34.63983369732233
+        },
+        {
+          "beta": 5.0,
+          "soft_threshold": 45.142333984375,
+          "threshold_distance": 44.9871161069903
+        },
+        {
+          "beta": 10.0,
+          "soft_threshold": 33.61053466796875,
+          "threshold_distance": 33.45531679058405
+        },
+        {
+          "beta": 20.0,
+          "soft_threshold": 14.698872566223145,
+          "threshold_distance": 14.543654688838442
+        },
+        {
+          "beta": 50.0,
+          "soft_threshold": -1.2187498807907104,
+          "threshold_distance": 1.3739677581754126
+        },
+        {
+          "beta": 100.0,
+          "soft_threshold": -2.6556975841522217,
+          "threshold_distance": 2.810915461536924
+        },
+        {
+          "beta": 200.0,
+          "soft_threshold": -2.6886038780212402,
+          "threshold_distance": 2.8438217554059424
+        },
+        {
+          "beta": 500.0,
+          "soft_threshold": -2.6288647651672363,
+          "threshold_distance": 2.7840826425519385
+        },
+        {
+          "beta": 1000.0,
+          "soft_threshold": -2.5954060554504395,
+          "threshold_distance": 2.7506239328351416
+        },
+        {
+          "beta": 2000.0,
+          "soft_threshold": -2.4988954067230225,
+          "threshold_distance": 2.6541132841077246
+        }
+      ]
+    },
+    {
+      "trial": 15,
+      "hard_threshold": 0.6156240097967425,
+      "param_sweep": [
+        {
+          "beta": 0.1,
+          "soft_threshold": 2.5168941020965576,
+          "threshold_distance": 1.9012700922998151
+        },
+        {
+          "beta": 0.5,
+          "soft_threshold": 11.519876480102539,
+          "threshold_distance": 10.904252470305796
+        },
+        {
+          "beta": 1.0,
+          "soft_threshold": 21.599267959594727,
+          "threshold_distance": 20.983643949797983
+        },
+        {
+          "beta": 2.0,
+          "soft_threshold": 36.519981384277344,
+          "threshold_distance": 35.904357374480604
+        },
+        {
+          "beta": 5.0,
+          "soft_threshold": 47.435611724853516,
+          "threshold_distance": 46.819987715056776
+        },
+        {
+          "beta": 10.0,
+          "soft_threshold": 35.32221603393555,
+          "threshold_distance": 34.70659202413881
+        },
+        {
+          "beta": 20.0,
+          "soft_threshold": 14.868703842163086,
+          "threshold_distance": 14.253079832366343
+        },
+        {
+          "beta": 50.0,
+          "soft_threshold": -0.7560734152793884,
+          "threshold_distance": 1.371697425076131
+        },
+        {
+          "beta": 100.0,
+          "soft_threshold": -2.5384275913238525,
+          "threshold_distance": 3.154051601120595
+        },
+        {
+          "beta": 200.0,
+          "soft_threshold": -2.695781707763672,
+          "threshold_distance": 3.3114057175604144
+        },
+        {
+          "beta": 500.0,
+          "soft_threshold": -2.9084579944610596,
+          "threshold_distance": 3.524082004257802
+        },
+        {
+          "beta": 1000.0,
+          "soft_threshold": -3.088780403137207,
+          "threshold_distance": 3.7044044129339495
+        },
+        {
+          "beta": 2000.0,
+          "soft_threshold": -3.2148845195770264,
+          "threshold_distance": 3.830508529373769
+        }
+      ]
+    },
+    {
+      "trial": 16,
+      "hard_threshold": 1.2026977999552424,
+      "param_sweep": [
+        {
+          "beta": 0.1,
+          "soft_threshold": 2.6808738708496094,
+          "threshold_distance": 1.478176070894367
+        },
+        {
+          "beta": 0.5,
+          "soft_threshold": 11.866716384887695,
+          "threshold_distance": 10.664018584932453
+        },
+        {
+          "beta": 1.0,
+          "soft_threshold": 20.864728927612305,
+          "threshold_distance": 19.662031127657063
+        },
+        {
+          "beta": 2.0,
+          "soft_threshold": 34.36196517944336,
+          "threshold_distance": 33.159267379488114
+        },
+        {
+          "beta": 5.0,
+          "soft_threshold": 46.56724548339844,
+          "threshold_distance": 45.36454768344319
+        },
+        {
+          "beta": 10.0,
+          "soft_threshold": 34.79427719116211,
+          "threshold_distance": 33.591579391206864
+        },
+        {
+          "beta": 20.0,
+          "soft_threshold": 13.52871036529541,
+          "threshold_distance": 12.326012565340168
+        },
+        {
+          "beta": 50.0,
+          "soft_threshold": -0.6919170022010803,
+          "threshold_distance": 1.8946148021563227
+        },
+        {
+          "beta": 100.0,
+          "soft_threshold": -2.604792356491089,
+          "threshold_distance": 3.807490156446331
+        },
+        {
+          "beta": 200.0,
+          "soft_threshold": -2.6695010662078857,
+          "threshold_distance": 3.872198866163128
+        },
+        {
+          "beta": 500.0,
+          "soft_threshold": -2.849823236465454,
+          "threshold_distance": 4.052521036420696
+        },
+        {
+          "beta": 1000.0,
+          "soft_threshold": -2.8174688816070557,
+          "threshold_distance": 4.020166681562298
+        },
+        {
+          "beta": 2000.0,
+          "soft_threshold": -2.7834582328796387,
+          "threshold_distance": 3.986156032834881
+        }
+      ]
+    },
+    {
+      "trial": 17,
+      "hard_threshold": 0.6106635681285608,
+      "param_sweep": [
+        {
+          "beta": 0.1,
+          "soft_threshold": 2.7455828189849854,
+          "threshold_distance": 2.1349192508564245
+        },
+        {
+          "beta": 0.5,
+          "soft_threshold": 12.02683162689209,
+          "threshold_distance": 11.416168058763528
+        },
+        {
+          "beta": 1.0,
+          "soft_threshold": 21.43694496154785,
+          "threshold_distance": 20.82628139341929
+        },
+        {
+          "beta": 2.0,
+          "soft_threshold": 34.59429931640625,
+          "threshold_distance": 33.98363574827769
+        },
+        {
+          "beta": 5.0,
+          "soft_threshold": 44.93440246582031,
+          "threshold_distance": 44.323738897691754
+        },
+        {
+          "beta": 10.0,
+          "soft_threshold": 32.92744827270508,
+          "threshold_distance": 32.31678470457652
+        },
+        {
+          "beta": 20.0,
+          "soft_threshold": 14.042621612548828,
+          "threshold_distance": 13.431958044420266
+        },
+        {
+          "beta": 50.0,
+          "soft_threshold": -0.9341870546340942,
+          "threshold_distance": 1.544850622762655
+        },
+        {
+          "beta": 100.0,
+          "soft_threshold": -2.872791051864624,
+          "threshold_distance": 3.483454619993185
+        },
+        {
+          "beta": 200.0,
+          "soft_threshold": -3.1189260482788086,
+          "threshold_distance": 3.7295896164073694
+        },
+        {
+          "beta": 500.0,
+          "soft_threshold": -3.21157169342041,
+          "threshold_distance": 3.822235261548971
+        },
+        {
+          "beta": 1000.0,
+          "soft_threshold": -3.151280403137207,
+          "threshold_distance": 3.761943971265768
+        },
+        {
+          "beta": 2000.0,
+          "soft_threshold": -2.971510410308838,
+          "threshold_distance": 3.5821739784373987
+        }
+      ]
+    },
+    {
+      "trial": 18,
+      "hard_threshold": 0.7371042448854697,
+      "param_sweep": [
+        {
+          "beta": 0.1,
+          "soft_threshold": 3.0580828189849854,
+          "threshold_distance": 2.3209785740995157
+        },
+        {
+          "beta": 0.5,
+          "soft_threshold": 13.056978225708008,
+          "threshold_distance": 12.319873980822539
+        },
+        {
+          "beta": 1.0,
+          "soft_threshold": 22.34429931640625,
+          "threshold_distance": 21.60719507152078
+        },
+        {
+          "beta": 2.0,
+          "soft_threshold": 34.617488861083984,
+          "threshold_distance": 33.88038461619851
+        },
+        {
+          "beta": 5.0,
+          "soft_threshold": 44.54560089111328,
+          "threshold_distance": 43.80849664622781
+        },
+        {
+          "beta": 10.0,
+          "soft_threshold": 33.61892318725586,
+          "threshold_distance": 32.88181894237039
+        },
+        {
+          "beta": 20.0,
+          "soft_threshold": 14.434185981750488,
+          "threshold_distance": 13.69708173686502
+        },
+        {
+          "beta": 50.0,
+          "soft_threshold": -0.5340105891227722,
+          "threshold_distance": 1.2711148340082419
+        },
+        {
+          "beta": 100.0,
+          "soft_threshold": -3.513028860092163,
+          "threshold_distance": 4.250133104977633
+        },
+        {
+          "beta": 200.0,
+          "soft_threshold": -3.6385812759399414,
+          "threshold_distance": 4.375685520825411
+        },
+        {
+          "beta": 500.0,
+          "soft_threshold": -3.7301225662231445,
+          "threshold_distance": 4.467226811108614
+        },
+        {
+          "beta": 1000.0,
+          "soft_threshold": -3.668726682662964,
+          "threshold_distance": 4.4058309275484335
+        },
+        {
+          "beta": 2000.0,
+          "soft_threshold": -3.457706928253174,
+          "threshold_distance": 4.1948111731386435
+        }
+      ]
+    },
+    {
+      "trial": 19,
+      "hard_threshold": 0.05489784671225362,
+      "param_sweep": [
+        {
+          "beta": 0.1,
+          "soft_threshold": 2.957706928253174,
+          "threshold_distance": 2.90280908154092
+        },
+        {
+          "beta": 0.5,
+          "soft_threshold": 12.208258628845215,
+          "threshold_distance": 12.15336078213296
+        },
+        {
+          "beta": 1.0,
+          "soft_threshold": 21.038978576660156,
+          "threshold_distance": 20.9840807299479
+        },
+        {
+          "beta": 2.0,
+          "soft_threshold": 34.133277893066406,
+          "threshold_distance": 34.078380046354155
+        },
+        {
+          "beta": 5.0,
+          "soft_threshold": 45.9674186706543,
+          "threshold_distance": 45.912520823942046
+        },
+        {
+          "beta": 10.0,
+          "soft_threshold": 33.894325256347656,
+          "threshold_distance": 33.839427409635405
+        },
+        {
+          "beta": 20.0,
+          "soft_threshold": 13.643771171569824,
+          "threshold_distance": 13.58887332485757
+        },
+        {
+          "beta": 50.0,
+          "soft_threshold": -1.034562587738037,
+          "threshold_distance": 1.0894604344502907
+        },
+        {
+          "beta": 100.0,
+          "soft_threshold": -2.787323236465454,
+          "threshold_distance": 2.8422210831777077
+        },
+        {
+          "beta": 200.0,
+          "soft_threshold": -2.9731667041778564,
+          "threshold_distance": 3.02806455089011
+        },
+        {
+          "beta": 500.0,
+          "soft_threshold": -3.0926454067230225,
+          "threshold_distance": 3.147543253435276
+        },
+        {
+          "beta": 1000.0,
+          "soft_threshold": -3.0920932292938232,
+          "threshold_distance": 3.146991076006077
+        },
+        {
+          "beta": 2000.0,
+          "soft_threshold": -3.091541051864624,
+          "threshold_distance": 3.1464388985768776
+        }
+      ]
+    }
+  ],
+  "aggregated": {
+    "beta": [
+      0.1,
+      0.5,
+      1.0,
+      2.0,
+      5.0,
+      10.0,
+      20.0,
+      50.0,
+      100.0,
+      200.0,
+      500.0,
+      1000.0,
+      2000.0
+    ],
+    "threshold_distance_mean": [
+      1.5279287074780281,
+      10.554716888544542,
+      19.9427291547036,
+      33.17079245197533,
+      43.9293375645852,
+      32.48141028034447,
+      12.57059036838768,
+      1.797059886428136,
+      3.655302860858458,
+      3.8394569720053853,
+      4.049875267865676,
+      4.103679343583602,
+      4.10713567388298
+    ],
+    "threshold_distance_std": [
+      0.7855809775303998,
+      0.9650893709462397,
+      1.0388328163049807,
+      1.268676332347567,
+      1.8090406791590563,
+      1.5090517959466063,
+      1.130941037995287,
+      0.5848515939554813,
+      0.5619635971524252,
+      0.5882056260722249,
+      0.5954371419480458,
+      0.5889754090004016,
+      0.6311562343543722
+    ],
+    "spearman_rho": -0.2582417582417582,
+    "spearman_p": 0.39428401739736163
+  }
+}

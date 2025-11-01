@@ -1,0 +1,24 @@
+{
+  "description": "Exploratory parameters (not convergence-related): lambda sensitivity analysis",
+  "output_dir": "results/convergence/exploratory",
+  "experiments": [
+    {
+      "param_name": "lambda_",
+      "description": "EXPLORATORY: Lambda (violation penalty weight) sensitivity",
+      "dataset_path": "data/synthetic_convergence_test.json",
+      "param_values": [0.1, 0.3, 0.5, 0.7, 0.9, 1.0, 1.5, 2.0, 5.0, 10.0],
+      "fixed_params": {
+        "C": 6.0,
+        "beta_mix": 0.5,
+        "temp": 0.1,
+        "beta": 5.0,
+        "squash_temp": 0.01,
+        "gamma": 1.0,
+        "violation_mode": "exponential"
+      },
+      "alpha": 0.05,
+      "n_trials": 20,
+      "seed": 42
+    }
+  ]
+}

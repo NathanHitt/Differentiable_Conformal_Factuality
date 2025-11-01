@@ -1,0 +1,10 @@
+{
+  "stage": "calibration",
+  "gradient_norm": 0.005429506301879883,
+  "gradient_mean": 9.049177606357262e-06,
+  "gradient_std": 0.0002216586726717651,
+  "non_zero_ratio": 0.0016666667070239782,
+  "is_differentiable": true,
+  "tau_soft": 0.89111328125,
+  "loss": 7.369884770014323e-06
+}

@@ -1,0 +1,12 @@
+
+Running diagnosis...
+================================================================================
+DIAGNOSING COVERAGE COLLAPSE
+================================================================================
+
+Traceback (most recent call last):
+  File "/Users/nathanhittesdorf/Desktop/diff_conf_factuality/experiments/diagnose_coverage_collapse.py", line 155, in <module>
+    analyze_alpha_behavior(dataset_path)
+  File "/Users/nathanhittesdorf/Desktop/diff_conf_factuality/experiments/diagnose_coverage_collapse.py", line 45, in analyze_alpha_behavior
+    n_features = len(data[0]['features'])
+KeyError: 'features'

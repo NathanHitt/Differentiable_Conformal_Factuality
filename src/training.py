@@ -181,7 +181,7 @@ class Trainer:
                        temp=self.hp['temp'],
                        beta=self.hp['beta'],
                        gamma=self.hp['gamma'],
-                       lambda_=self.hp['lambda_'])
+                       cutoff_temp=self.hp.get('cutoff_temp', 0.01))
         return probs, tau_quantile
 
     def train_epoch(self, dataset, indices, noise_dict, alpha, cal_ratio, device):

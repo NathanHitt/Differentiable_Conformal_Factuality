@@ -1,5 +1,5 @@
 {
-  "timestamp": "2025-10-25T10:32:29.893173",
+  "timestamp": "2025-10-30T15:59:21.954881",
   "dataset": "data/MATH_generated_annotations_with_nx_features.json",
   "source": "hyperparameter_optimization",
   "n_folds": 20,

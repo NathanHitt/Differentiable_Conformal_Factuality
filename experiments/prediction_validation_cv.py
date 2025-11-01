@@ -43,8 +43,7 @@ from calibration_validation_clean import hard_quantile, QuantileEstimator as Sof
 def soft_predict_with_tau(dataset: Reasoning_Graph_Dataset, indices: List[int],
                           tau: float, temp: float, beta_mix: float,
                           C: float, gamma: float, noise: float,
-                          margin: float = 20.0, beta: float = 20.0,
-                          lambda_: float = 1.0) -> Tuple[List[np.ndarray], List[np.ndarray]]:
+                          margin: float = 20.0, beta: float = 20.0) -> Tuple[List[np.ndarray], List[np.ndarray]]:
     """
     Soft prediction using given tau with argmax-based prediction.
 
@@ -70,7 +69,6 @@ def soft_predict_with_tau(dataset: Reasoning_Graph_Dataset, indices: List[int],
         temp=temp,
         beta=beta,
         gamma=gamma,
-        lambda_=lambda_,
         debugger=None
     )
 
@@ -393,8 +391,7 @@ def main():
             hyperparams['temp'], hyperparams['beta_mix'],
             hyperparams['C'], hyperparams['gamma'], hyperparams['noise'],
             margin=hyperparams.get('margin', 20.0),
-            beta=hyperparams['beta'],
-            lambda_=hyperparams['lambda_']
+            beta=hyperparams['beta']
         )
 
         preds_soft_hard, _ = soft_predict_with_tau(
@@ -402,8 +399,7 @@ def main():
             hyperparams['temp'], hyperparams['beta_mix'],
             hyperparams['C'], hyperparams['gamma'], hyperparams['noise'],
             margin=hyperparams.get('margin', 20.0),
-            beta=hyperparams['beta'],
-            lambda_=hyperparams['lambda_']
+            beta=hyperparams['beta']
         )
 
         preds_hard = []

@@ -1,0 +1,45 @@
+{
+  "best_config": "all_graph",
+  "retention_boost": 0.6488297668476526,
+  "hyperparams": {
+    "temp": 0.1,
+    "beta": 1,
+    "gamma": 1,
+    "lambda_": 0.8,
+    "violation_mode": "exponential",
+    "squash_temp": 0.8,
+    "lr": 0.015,
+    "hard_coverage_mean": 1.0,
+    "hard_coverage_std": 0.0,
+    "hard_avg_claims_retained_mean": 0.0,
+    "hard_avg_claims_retained_std": 0.0,
+    "hard_precision_mean": 0.0,
+    "hard_precision_std": 0.0
+  },
+  "ranking": [
+    {
+      "config": "all_graph",
+      "boost": 0.6488297668476526
+    },
+    {
+      "config": "informative_graph",
+      "boost": 0.48737815394442663
+    },
+    {
+      "config": "frequency_graph",
+      "boost": 0.24286202491216863
+    },
+    {
+      "config": "all",
+      "boost": -0.08326700734589576
+    },
+    {
+      "config": "frequency_only",
+      "boost": -0.1045573299265409
+    },
+    {
+      "config": "informative",
+      "boost": -0.15149281379750876
+    }
+  ]
+}

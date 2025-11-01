@@ -1,0 +1,298 @@
+{
+  "description": "Full convergence ablation suite - all soft→hard convergence tests",
+  "dataset_path": "data/MATH_generated_annotations_with_nx_features.json",
+
+  "feature_cols": [
+    "frequency-score",
+    "claim_index",
+    "coherent_to_ancestors",
+    "inference_gap_size",
+    "has_missing_dependencies",
+    "has_unnecessary_dependencies",
+    "problem_relevance",
+    "uses_problem_data",
+    "linear_equations",
+    "quadratic_equations",
+    "polynomial_algebra",
+    "rational_expressions",
+    "exponents_logarithms",
+    "inequalities",
+    "sequences_series",
+    "functions",
+    "word_problems",
+    "coordinate_geometry",
+    "abstract_algebra",
+    "complex_numbers",
+    "nx_in_degree",
+    "nx_out_degree",
+    "nx_pagerank",
+    "nx_betweenness",
+    "nx_closeness",
+    "nx_clustering",
+    "nx_is_source",
+    "nx_is_sink",
+    "nx_reachability",
+    "nx_depth_from_sources"
+  ],
+
+  "evaluation": {
+    "alphas": [0.02, 0.05, 0.1, 0.2],
+    "n_trials_per_config": 1,
+    "base_seed": 42,
+    "dataset_split": {
+      "train_ratio": 0.7,
+      "cal_ratio": 0.5,
+      "test_ratio": 0.15
+    }
+  },
+
+  "experiments": {
+    "1_calibration_temp_convergence": {
+      "enabled": true,
+      "description": "Calibration: soft keep → hard threshold (temp → 0)",
+      "parameter": "temp",
+      "values": [1.0, 0.5, 0.2, 0.1, 0.05, 0.02, 0.01, 0.005],
+      "fixed_params": {
+        "C": 6.0,
+        "beta": 100,
+        "squash_temp": 0.01,
+        "gamma": 1.0,
+        "lambda_": 1.0,
+        "beta_mix": 0.0,
+        "violation_mode": "exponential"
+      },
+      "metrics": [
+        "threshold_distance",
+        "prediction_hamming_distance",
+        "prediction_jaccard_similarity",
+        "L1_prediction_distance",
+        "coverage_difference",
+        "retention_difference"
+      ]
+    },
+
+    "2_calibration_beta_convergence": {
+      "enabled": true,
+      "description": "Calibration: soft argmax → hard max (beta → ∞)",
+      "parameter": "beta",
+      "values": [1.0, 2.0, 5.0, 10.0, 20.0, 50.0, 100.0, 200.0],
+      "fixed_params": {
+        "C": 6.0,
+        "temp": 0.01,
+        "squash_temp": 0.01,
+        "gamma": 1.0,
+        "lambda_": 1.0,
+        "beta_mix": 0.0,
+        "violation_mode": "exponential"
+      },
+      "metrics": [
+        "threshold_distance",
+        "softmax_concentration",
+        "effective_support_size",
+        "max_weight_fraction",
+        "coverage_difference",
+        "retention_difference"
+      ]
+    },
+
+    "3_calibration_squash_temp_convergence": {
+      "enabled": true,
+      "description": "Calibration: soft violation → step function (squash_temp → 0)",
+      "parameter": "squash_temp",
+      "values": [1.0, 0.5, 0.2, 0.1, 0.05, 0.02, 0.01, 0.005],
+      "fixed_params": {
+        "C": 6.0,
+        "temp": 0.01,
+        "beta": 100,
+        "gamma": 1.0,
+        "lambda_": 1.0,
+        "beta_mix": 0.0,
+        "violation_mode": "exponential"
+      },
+      "metrics": [
+        "threshold_distance",
+        "violation_entropy",
+        "violation_binary_fraction",
+        "violation_step_sharpness",
+        "coverage_difference",
+        "retention_difference"
+      ]
+    },
+
+    "4_prediction_temp_convergence": {
+      "enabled": true,
+      "description": "Prediction: soft keep → hard threshold (temp → 0)",
+      "parameter": "temp",
+      "values": [1.0, 0.5, 0.2, 0.1, 0.05, 0.02, 0.01, 0.005],
+      "fixed_params": {
+        "C": 6.0,
+        "beta": 100,
+        "squash_temp": 0.01,
+        "gamma": 1.0,
+        "lambda_": 1.0,
+        "beta_mix": 0.0,
+        "violation_mode": "exponential"
+      },
+      "metrics": [
+        "prediction_hamming_distance",
+        "prediction_jaccard_similarity",
+        "L1_prediction_distance",
+        "L2_prediction_distance",
+        "coverage_difference",
+        "retention_difference"
+      ]
+    },
+
+    "5_prediction_beta_convergence": {
+      "enabled": true,
+      "description": "Prediction: soft argmax → hard max (beta → ∞)",
+      "parameter": "beta",
+      "values": [1.0, 2.0, 5.0, 10.0, 20.0, 50.0, 100.0, 200.0],
+      "fixed_params": {
+        "C": 6.0,
+        "temp": 0.01,
+        "squash_temp": 0.01,
+        "gamma": 1.0,
+        "lambda_": 1.0,
+        "beta_mix": 0.0,
+        "violation_mode": "exponential"
+      },
+      "metrics": [
+        "prediction_hamming_distance",
+        "prediction_jaccard_similarity",
+        "L1_prediction_distance",
+        "softmax_concentration",
+        "effective_support_size",
+        "coverage_difference",
+        "retention_difference"
+      ]
+    },
+
+    "6_joint_calibration_convergence": {
+      "enabled": true,
+      "description": "Joint calibration: (temp, beta, squash_temp) → (0, ∞, 0)",
+      "parameter": "temp",
+      "values": [1.0, 0.5, 0.2, 0.1, 0.05, 0.02, 0.01],
+      "fixed_params": {
+        "C": 6.0,
+        "gamma": 1.0,
+        "lambda_": 1.0,
+        "beta_mix": 0.0,
+        "violation_mode": "exponential"
+      },
+      "coupled_params": {
+        "beta": {
+          "1.0": 1.0,
+          "0.5": 2.0,
+          "0.2": 5.0,
+          "0.1": 10.0,
+          "0.05": 20.0,
+          "0.02": 50.0,
+          "0.01": 100.0
+        },
+        "squash_temp": {
+          "1.0": 1.0,
+          "0.5": 0.5,
+          "0.2": 0.2,
+          "0.1": 0.1,
+          "0.05": 0.05,
+          "0.02": 0.02,
+          "0.01": 0.01
+        }
+      },
+      "metrics": [
+        "threshold_distance",
+        "coverage_difference",
+        "retention_difference",
+        "violation_entropy",
+        "softmax_concentration"
+      ]
+    },
+
+    "7_joint_prediction_convergence": {
+      "enabled": true,
+      "description": "Joint prediction: (temp, beta) → (0, ∞)",
+      "parameter": "temp",
+      "values": [1.0, 0.5, 0.2, 0.1, 0.05, 0.02, 0.01],
+      "fixed_params": {
+        "C": 6.0,
+        "squash_temp": 0.01,
+        "gamma": 1.0,
+        "lambda_": 1.0,
+        "beta_mix": 0.0,
+        "violation_mode": "exponential"
+      },
+      "coupled_params": {
+        "beta": {
+          "1.0": 1.0,
+          "0.5": 2.0,
+          "0.2": 5.0,
+          "0.1": 10.0,
+          "0.05": 20.0,
+          "0.02": 50.0,
+          "0.01": 100.0
+        }
+      },
+      "metrics": [
+        "prediction_hamming_distance",
+        "prediction_jaccard_similarity",
+        "L1_prediction_distance",
+        "coverage_difference",
+        "retention_difference",
+        "softmax_concentration"
+      ]
+    },
+
+    "8_end_to_end_convergence": {
+      "enabled": true,
+      "description": "End-to-end: all parameters → hard limit",
+      "parameter": "temp",
+      "values": [1.0, 0.5, 0.2, 0.1, 0.05, 0.02, 0.01, 0.005],
+      "fixed_params": {
+        "C": 6.0,
+        "gamma": 1.0,
+        "lambda_": 1.0,
+        "beta_mix": 0.0,
+        "violation_mode": "exponential"
+      },
+      "coupled_params": {
+        "beta": {
+          "1.0": 1.0,
+          "0.5": 2.0,
+          "0.2": 5.0,
+          "0.1": 10.0,
+          "0.05": 20.0,
+          "0.02": 50.0,
+          "0.01": 100.0,
+          "0.005": 200.0
+        },
+        "squash_temp": {
+          "1.0": 1.0,
+          "0.5": 0.5,
+          "0.2": 0.2,
+          "0.1": 0.1,
+          "0.05": 0.05,
+          "0.02": 0.02,
+          "0.01": 0.01,
+          "0.005": 0.005
+        }
+      },
+      "metrics": [
+        "threshold_distance",
+        "prediction_hamming_distance",
+        "prediction_jaccard_similarity",
+        "L1_prediction_distance",
+        "coverage_difference",
+        "retention_difference",
+        "violation_entropy",
+        "softmax_concentration"
+      ]
+    }
+  },
+
+  "output": {
+    "save_dir": "./results/convergence/full_suite",
+    "save_trials": true,
+    "plot_formats": ["pdf", "png"]
+  }
+}

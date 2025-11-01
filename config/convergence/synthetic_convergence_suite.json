@@ -1,0 +1,60 @@
+{
+  "description": "Comprehensive convergence testing on synthetic data with diverse scores and mixed labels",
+  "output_dir": "results/convergence/synthetic_suite",
+  "experiments": [
+    {
+      "param_name": "temp",
+      "description": "Temperature convergence with beta=1.0 (soft argmax)",
+      "dataset_path": "data/synthetic_convergence_test.json",
+      "param_values": [10.0, 5.0, 2.0, 1.0, 0.5, 0.2, 0.1, 0.05, 0.01],
+      "fixed_params": {
+        "C": 6.0,
+        "beta_mix": 0.5,
+        "beta": 1.0,
+        "squash_temp": 0.01,
+        "gamma": 1.0,
+        "lambda_": 1.0,
+        "violation_mode": "exponential"
+      },
+      "alpha": 0.05,
+      "n_trials": 20,
+      "seed": 42
+    },
+    {
+      "param_name": "temp",
+      "description": "Temperature convergence with beta=5.0 (medium argmax)",
+      "dataset_path": "data/synthetic_convergence_test.json",
+      "param_values": [10.0, 5.0, 2.0, 1.0, 0.5, 0.2, 0.1, 0.05, 0.01],
+      "fixed_params": {
+        "C": 6.0,
+        "beta_mix": 0.5,
+        "beta": 5.0,
+        "squash_temp": 0.01,
+        "gamma": 1.0,
+        "lambda_": 1.0,
+        "violation_mode": "exponential"
+      },
+      "alpha": 0.05,
+      "n_trials": 20,
+      "seed": 42
+    },
+    {
+      "param_name": "temp",
+      "description": "Temperature convergence with beta=20.0 (sharp argmax)",
+      "dataset_path": "data/synthetic_convergence_test.json",
+      "param_values": [10.0, 5.0, 2.0, 1.0, 0.5, 0.2, 0.1, 0.05, 0.01],
+      "fixed_params": {
+        "C": 6.0,
+        "beta_mix": 0.5,
+        "beta": 20.0,
+        "squash_temp": 0.01,
+        "gamma": 1.0,
+        "lambda_": 1.0,
+        "violation_mode": "exponential"
+      },
+      "alpha": 0.05,
+      "n_trials": 20,
+      "seed": 42
+    }
+  ]
+}

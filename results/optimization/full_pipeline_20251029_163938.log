@@ -1,0 +1,88 @@
+Full Hyperparameter Optimization Pipeline
+Started: 2025-10-29 16:39:38.824056
+================================================================================
+
+Configuration files:
+  - config/optimization/hyperparam_search_math_all.json
+  - config/optimization/hyperparam_search_math_all_graph.json
+  - config/optimization/hyperparam_search_math_frequency_depth_only.json
+  - config/optimization/hyperparam_search_math_frequency_graph.json
+  - config/optimization/hyperparam_search_math_frequency_only.json
+  - config/optimization/hyperparam_search_math_informative.json
+  - config/optimization/hyperparam_search_math_informative_graph.json
+
+
+================================================================================
+Config: config/optimization/hyperparam_search_math_all.json
+Started: 2025-10-29 16:39:38.886817
+================================================================================
+
+/Library/Frameworks/Python.framework/Versions/3.10/bin/python3.10: can't open file '/Users/nathanhittesdorf/Desktop/diff_conf_factuality/src/optimization/optimize_hyperparameters.py': [Errno 2] No such file or directory
+
+Finished: 2025-10-29 16:39:38.911852
+Exit code: 2
+
+================================================================================
+Config: config/optimization/hyperparam_search_math_all_graph.json
+Started: 2025-10-29 16:39:38.912280
+================================================================================
+
+/Library/Frameworks/Python.framework/Versions/3.10/bin/python3.10: can't open file '/Users/nathanhittesdorf/Desktop/diff_conf_factuality/src/optimization/optimize_hyperparameters.py': [Errno 2] No such file or directory
+
+Finished: 2025-10-29 16:39:38.937239
+Exit code: 2
+
+================================================================================
+Config: config/optimization/hyperparam_search_math_frequency_depth_only.json
+Started: 2025-10-29 16:39:38.937558
+================================================================================
+
+/Library/Frameworks/Python.framework/Versions/3.10/bin/python3.10: can't open file '/Users/nathanhittesdorf/Desktop/diff_conf_factuality/src/optimization/optimize_hyperparameters.py': [Errno 2] No such file or directory
+
+Finished: 2025-10-29 16:39:38.961120
+Exit code: 2
+
+================================================================================
+Config: config/optimization/hyperparam_search_math_frequency_graph.json
+Started: 2025-10-29 16:39:38.961453
+================================================================================
+
+/Library/Frameworks/Python.framework/Versions/3.10/bin/python3.10: can't open file '/Users/nathanhittesdorf/Desktop/diff_conf_factuality/src/optimization/optimize_hyperparameters.py': [Errno 2] No such file or directory
+
+Finished: 2025-10-29 16:39:38.984381
+Exit code: 2
+
+================================================================================
+Config: config/optimization/hyperparam_search_math_frequency_only.json
+Started: 2025-10-29 16:39:38.984671
+================================================================================
+
+/Library/Frameworks/Python.framework/Versions/3.10/bin/python3.10: can't open file '/Users/nathanhittesdorf/Desktop/diff_conf_factuality/src/optimization/optimize_hyperparameters.py': [Errno 2] No such file or directory
+
+Finished: 2025-10-29 16:39:39.006737
+Exit code: 2
+
+================================================================================
+Config: config/optimization/hyperparam_search_math_informative.json
+Started: 2025-10-29 16:39:39.007494
+================================================================================
+
+/Library/Frameworks/Python.framework/Versions/3.10/bin/python3.10: can't open file '/Users/nathanhittesdorf/Desktop/diff_conf_factuality/src/optimization/optimize_hyperparameters.py': [Errno 2] No such file or directory
+
+Finished: 2025-10-29 16:39:39.030381
+Exit code: 2
+
+================================================================================
+Config: config/optimization/hyperparam_search_math_informative_graph.json
+Started: 2025-10-29 16:39:39.030793
+================================================================================
+
+/Library/Frameworks/Python.framework/Versions/3.10/bin/python3.10: can't open file '/Users/nathanhittesdorf/Desktop/diff_conf_factuality/src/optimization/optimize_hyperparameters.py': [Errno 2] No such file or directory
+
+Finished: 2025-10-29 16:39:39.054037
+Exit code: 2
+
+================================================================================
+BEST CONFIGURATION SELECTION
+================================================================================
+

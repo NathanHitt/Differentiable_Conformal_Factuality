@@ -1,0 +1,899 @@
+Full Hyperparameter Optimization Pipeline
+Started: 2025-10-29 17:44:19.371777
+================================================================================
+
+Configuration files:
+  - config/optimization/hyperparam_search_math_all.json
+  - config/optimization/hyperparam_search_math_all_graph.json
+  - config/optimization/hyperparam_search_math_frequency_depth_only.json
+  - config/optimization/hyperparam_search_math_frequency_graph.json
+  - config/optimization/hyperparam_search_math_frequency_only.json
+  - config/optimization/hyperparam_search_math_informative.json
+  - config/optimization/hyperparam_search_math_informative_graph.json
+
+
+================================================================================
+Config: config/optimization/hyperparam_search_math_all.json
+Started: 2025-10-29 17:44:19.386173
+================================================================================
+
+
+================================================================================
+HYPERPARAMETER OPTIMIZATION
+================================================================================
+Loading configuration from: config/optimization/hyperparam_search_math_all.json
+
+⚡ QUICK MODE ENABLED
+  - Alphas reduced to: [0.01, 0.02]
+  - Baseline trials reduced to: 20
+  - Epochs reduced to: 50
+
+================================================================================
+HYPERPARAMETER SEARCH CONFIGURATION
+================================================================================
+Dataset: data/MATH_generated_annotations.json
+Alpha levels: [0.01, 0.02]
+Hyperparameter combinations per alpha: 96
+Total trials: 3840
+
+Base Hyperparameters (fixed):
+  C: 6.0
+  beta_mix: 0.0
+
+Search Space:
+  temp: [0.1, 0.2, 0.5, 1.0] (4 values)
+  beta: [1, 5, 40, 100] (4 values)
+  gamma: [1] (1 values)
+  lambda_: [0.8, 1, 1.2] (3 values)
+  violation_mode: ['exponential'] (1 values)
+  squash_temp: [0.8, 1.0] (2 values)
+  lr: [0.015] (1 values)
+
+Training Configuration:
+  n_epochs: 50
+  seed: 42
+  train_ratio: 0.7
+  val_ratio: 0.15
+  cal_ratio: 0.5
+
+Cross-Validation:
+  Folds per config: 20 (averaging across seeds)
+  Base seed: 42 (seeds: 42-61)
+  Alpha margin: none (training at nominal α)
+
+Execution:
+  Workers: 6 (parallel)
+  Evaluate baseline: True
+  Baseline trials: 20
+  Save models: False
+  Debug mode: True
+  Exclude perfect coverage: False
+  Output directory: ./results
+================================================================================
+
+================================================================================
+STARTING HYPERPARAMETER SEARCH
+================================================================================
+Pre-loading dataset: data/MATH_generated_annotations.json
+✓ Dataset loaded: 202 examples
+
+================================================================================
+HYPERPARAMETER SEARCH
+================================================================================
+Mode: PARALLEL (6 workers)
+================================================================================
+
+Hyperparameter combinations per alpha: 96
+Total trials: 3840
+
+
+[1/2] α=0.01 → target coverage=0.990
+--------------------------------------------------------------------------------
+
+α=0.01 (20x):   0%|                                                          | 0/96 [00:00<?, ?it/s]
+α=0.01 (20x):  12%|██████▏                                          | 12/96 [00:17<02:00,  1.44s/it]
+α=0.01 (20x):  19%|█████████▏                                       | 18/96 [00:37<02:56,  2.26s/it]
+α=0.01 (20x):  25%|████████████▎                                    | 24/96 [00:55<03:03,  2.55s/it]
+α=0.01 (20x):  31%|███████████████▎                                 | 30/96 [01:15<03:04,  2.80s/it]
+α=0.01 (20x):  38%|██████████████████▍                              | 36/96 [01:32<02:48,  2.80s/it]
+α=0.01 (20x):  44%|█████████████████████▍                           | 42/96 [01:53<02:43,  3.02s/it]
+α=0.01 (20x):  50%|████████████████████████▌                        | 48/96 [02:11<02:26,  3.04s/it]
+α=0.01 (20x):  56%|███████████████████████████▌                     | 54/96 [02:29<02:06,  3.01s/it]
+α=0.01 (20x):  62%|██████████████████████████████▋                  | 60/96 [02:47<01:48,  3.01s/it]
+α=0.01 (20x):  69%|█████████████████████████████████▋               | 66/96 [03:17<01:48,  3.61s/it]
+α=0.01 (20x):  75%|████████████████████████████████████▊            | 72/96 [03:42<01:31,  3.81s/it]
+α=0.01 (20x):  81%|███████████████████████████████████████▊         | 78/96 [04:09<01:12,  4.02s/it]
+α=0.01 (20x):  88%|██████████████████████████████████████████▉      | 84/96 [04:36<00:49,  4.15s/it]
+α=0.01 (20x):  94%|█████████████████████████████████████████████▉   | 90/96 [05:07<00:26,  4.44s/it]
+α=0.01 (20x): 100%|█████████████████████████████████████████████████| 96/96 [05:30<00:00,  4.24s/it]
+α=0.01 (20x): 100%|█████████████████████████████████████████████████| 96/96 [05:30<00:00,  3.44s/it]
+  Completed 96/96 trials successfully
+  ✅ Best model (HARD metrics):
+      Coverage: 1.000 (nominal target: 0.990)
+      Adjusted threshold: 0.9873 (margin: ±0.0027, 20 folds)
+      Claims: 0.000
+
+================================================================================
+DEBUG MODE: Detailed Analysis of Top 3 Models
+================================================================================
+
+────────────────────────────────────────────────────────────────────────────────
+RANK #1 MODEL
+────────────────────────────────────────────────────────────────────────────────
+
+[1] HYPERPARAMETERS:
+  temp                 = 0.1
+  beta                 = 1
+  gamma                = 1
+  lambda_              = 0.8
+  lr                   = 0.015
+  squash_temp          = 0.8
+  violation_mode       = exponential
+
+[2] HARD EVALUATION METRICS:
+  Coverage                  = 1.0000 (target: 0.990, adjusted: 0.9873)
+  Avg Claims Retained       = 0.0000
+  Precision                 = 0.0000
+
+[3] SOFT EVALUATION METRICS:
+  Soft Coverage             = 0.0000
+  Soft Marginal Coverage    = 0.0000
+  Soft Avg Claims           = 0.0000
+  Loss                      = 0.0000
+
+[4] OVERFITTING ANALYSIS:
+  Coverage gap (hard-soft)       = +1.0000
+  Claims gap (hard-soft)         = +0.0000
+
+[5] STATISTICAL ASSESSMENT:
+  Meets nominal target           = ✅ YES
+  Meets adjusted threshold       = ✅ YES
+  Statistical margin             = ±0.0027 (20 folds)
+  95% CI for coverage            = [1.0000, 1.0000]
+
+────────────────────────────────────────────────────────────────────────────────
+RANK #2 MODEL
+────────────────────────────────────────────────────────────────────────────────
+
+[1] HYPERPARAMETERS:
+  temp                 = 0.1
+  beta                 = 1
+  gamma                = 1
+  lambda_              = 0.8
+  lr                   = 0.015
+  squash_temp          = 1.0
+  violation_mode       = exponential
+
+[2] HARD EVALUATION METRICS:
+  Coverage                  = 1.0000 (target: 0.990, adjusted: 0.9873)
+  Avg Claims Retained       = 0.0000
+  Precision                 = 0.0000
+
+[3] SOFT EVALUATION METRICS:
+  Soft Coverage             = 0.0000
+  Soft Marginal Coverage    = 0.0000
+  Soft Avg Claims           = 0.0000
+  Loss                      = 0.0000
+
+[4] OVERFITTING ANALYSIS:
+  Coverage gap (hard-soft)       = +1.0000
+  Claims gap (hard-soft)         = +0.0000
+
+[5] STATISTICAL ASSESSMENT:
+  Meets nominal target           = ✅ YES
+  Meets adjusted threshold       = ✅ YES
+  Statistical margin             = ±0.0027 (20 folds)
+  95% CI for coverage            = [1.0000, 1.0000]
+
+────────────────────────────────────────────────────────────────────────────────
+RANK #3 MODEL
+────────────────────────────────────────────────────────────────────────────────
+
+[1] HYPERPARAMETERS:
+  temp                 = 0.1
+  beta                 = 1
+  gamma                = 1
+  lambda_              = 1.0
+  lr                   = 0.015
+  squash_temp          = 0.8
+  violation_mode       = exponential
+
+[2] HARD EVALUATION METRICS:
+  Coverage                  = 1.0000 (target: 0.990, adjusted: 0.9873)
+  Avg Claims Retained       = 0.0000
+  Precision                 = 0.0000
+
+[3] SOFT EVALUATION METRICS:
+  Soft Coverage             = 0.0000
+  Soft Marginal Coverage    = 0.0000
+  Soft Avg Claims           = 0.0000
+  Loss                      = 0.0000
+
+[4] OVERFITTING ANALYSIS:
+  Coverage gap (hard-soft)       = +1.0000
+  Claims gap (hard-soft)         = +0.0000
+
+[5] STATISTICAL ASSESSMENT:
+  Meets nominal target           = ✅ YES
+  Meets adjusted threshold       = ✅ YES
+  Statistical margin             = ±0.0027 (20 folds)
+  95% CI for coverage            = [1.0000, 1.0000]
+
+================================================================================
+
+  Evaluating baseline (20 trials, beta=0.5)... coverage=0.988, claims=0.156
+
+[2/2] α=0.02 → target coverage=0.980
+--------------------------------------------------------------------------------
+
+α=0.02 (20x):   0%|                                                          | 0/96 [00:00<?, ?it/s]
+α=0.02 (20x):  12%|██████▏                                          | 12/96 [00:19<02:13,  1.59s/it]
+α=0.02 (20x):  19%|█████████▏                                       | 18/96 [00:40<03:07,  2.40s/it]
+α=0.02 (20x):  25%|████████████▎                                    | 24/96 [01:01<03:21,  2.80s/it]
+α=0.02 (20x):  31%|███████████████▎                                 | 30/96 [01:22<03:22,  3.07s/it]
+α=0.02 (20x):  38%|██████████████████▍                              | 36/96 [01:40<03:03,  3.07s/it]
+α=0.02 (20x):  44%|█████████████████████▍                           | 42/96 [02:05<03:01,  3.37s/it]
+α=0.02 (20x):  50%|████████████████████████▌                        | 48/96 [02:25<02:41,  3.37s/it]
+α=0.02 (20x):  56%|███████████████████████████▌                     | 54/96 [02:44<02:20,  3.35s/it]
+α=0.02 (20x):  62%|██████████████████████████████▋                  | 60/96 [03:03<01:57,  3.26s/it]
+α=0.02 (20x):  69%|█████████████████████████████████▋               | 66/96 [03:29<01:48,  3.61s/it]
+α=0.02 (20x):  75%|████████████████████████████████████▊            | 72/96 [03:55<01:31,  3.80s/it]
+α=0.02 (20x):  81%|███████████████████████████████████████▊         | 78/96 [04:20<01:10,  3.93s/it]
+α=0.02 (20x):  88%|██████████████████████████████████████████▉      | 84/96 [04:47<00:49,  4.12s/it]
+α=0.02 (20x):  94%|█████████████████████████████████████████████▉   | 90/96 [05:22<00:27,  4.61s/it]
+α=0.02 (20x): 100%|█████████████████████████████████████████████████| 96/96 [05:48<00:00,  4.54s/it]
+α=0.02 (20x): 100%|█████████████████████████████████████████████████| 96/96 [05:48<00:00,  3.63s/it]
+  Completed 96/96 trials successfully
+  ✅ Best model (HARD metrics):
+      Coverage: 1.000 (nominal target: 0.980)
+      Adjusted threshold: 0.9763 (margin: ±0.0037, 20 folds)
+      Claims: 0.000
+
+================================================================================
+DEBUG MODE: Detailed Analysis of Top 3 Models
+================================================================================
+
+────────────────────────────────────────────────────────────────────────────────
+RANK #1 MODEL
+────────────────────────────────────────────────────────────────────────────────
+
+[1] HYPERPARAMETERS:
+  temp                 = 0.1
+  beta                 = 1
+  gamma                = 1
+  lambda_              = 0.8
+  lr                   = 0.015
+  squash_temp          = 0.8
+  violation_mode       = exponential
+
+[2] HARD EVALUATION METRICS:
+  Coverage                  = 1.0000 (target: 0.980, adjusted: 0.9763)
+  Avg Claims Retained       = 0.0000
+  Precision                 = 0.0000
+
+[3] SOFT EVALUATION METRICS:
+  Soft Coverage             = 0.0000
+  Soft Marginal Coverage    = 0.0000
+  Soft Avg Claims           = 0.0000
+  Loss                      = 0.0000
+
+[4] OVERFITTING ANALYSIS:
+  Coverage gap (hard-soft)       = +1.0000
+  Claims gap (hard-soft)         = +0.0000
+
+[5] STATISTICAL ASSESSMENT:
+  Meets nominal target           = ✅ YES
+  Meets adjusted threshold       = ✅ YES
+  Statistical margin             = ±0.0037 (20 folds)
+  95% CI for coverage            = [1.0000, 1.0000]
+
+────────────────────────────────────────────────────────────────────────────────
+RANK #2 MODEL
+────────────────────────────────────────────────────────────────────────────────
+
+[1] HYPERPARAMETERS:
+  temp                 = 0.1
+  beta                 = 1
+  gamma                = 1
+  lambda_              = 0.8
+  lr                   = 0.015
+  squash_temp          = 1.0
+  violation_mode       = exponential
+
+[2] HARD EVALUATION METRICS:
+  Coverage                  = 1.0000 (target: 0.980, adjusted: 0.9763)
+  Avg Claims Retained       = 0.0000
+  Precision                 = 0.0000
+
+[3] SOFT EVALUATION METRICS:
+  Soft Coverage             = 0.0000
+  Soft Marginal Coverage    = 0.0000
+  Soft Avg Claims           = 0.0000
+  Loss                      = 0.0000
+
+[4] OVERFITTING ANALYSIS:
+  Coverage gap (hard-soft)       = +1.0000
+  Claims gap (hard-soft)         = +0.0000
+
+[5] STATISTICAL ASSESSMENT:
+  Meets nominal target           = ✅ YES
+  Meets adjusted threshold       = ✅ YES
+  Statistical margin             = ±0.0037 (20 folds)
+  95% CI for coverage            = [1.0000, 1.0000]
+
+────────────────────────────────────────────────────────────────────────────────
+RANK #3 MODEL
+────────────────────────────────────────────────────────────────────────────────
+
+[1] HYPERPARAMETERS:
+  temp                 = 0.1
+  beta                 = 1
+  gamma                = 1
+  lambda_              = 1.0
+  lr                   = 0.015
+  squash_temp          = 0.8
+  violation_mode       = exponential
+
+[2] HARD EVALUATION METRICS:
+  Coverage                  = 1.0000 (target: 0.980, adjusted: 0.9763)
+  Avg Claims Retained       = 0.0000
+  Precision                 = 0.0000
+
+[3] SOFT EVALUATION METRICS:
+  Soft Coverage             = 0.0000
+  Soft Marginal Coverage    = 0.0000
+  Soft Avg Claims           = 0.0000
+  Loss                      = 0.0000
+
+[4] OVERFITTING ANALYSIS:
+  Coverage gap (hard-soft)       = +1.0000
+  Claims gap (hard-soft)         = +0.0000
+
+[5] STATISTICAL ASSESSMENT:
+  Meets nominal target           = ✅ YES
+  Meets adjusted threshold       = ✅ YES
+  Statistical margin             = ±0.0037 (20 folds)
+  95% CI for coverage            = [1.0000, 1.0000]
+
+================================================================================
+
+  Evaluating baseline (20 trials, beta=0.5)... coverage=0.979, claims=0.486
+
+================================================================================
+ALPHA SWEEP SUMMARY (HARD METRICS)
+================================================================================
+ alpha  target_coverage  hard_coverage  hard_claims  baseline_coverage  baseline_claims  improvement
+  0.01             0.99            1.0          0.0           0.988119         0.155941    -0.155941
+  0.02             0.98            1.0          0.0           0.978713         0.485644    -0.485644
+================================================================================
+
+
+================================================================================
+SAVING RESULTS FOR MATH
+================================================================================
+
+  ✓ Summary: results/math/alpha_sweep_summary.csv
+  ✓ All results: results/math/alpha_sweep_all_results.csv
+  ✓ Baseline: results/math/hard_baseline_results.json
+  ✓ Config: results/math/search_config.json
+
+  Converting to standard results format...
+✅ Results saved to results/math/
+   - optimization_results_all.json
+   - hyperparams.json
+   - metadata.json
+
+================================================================================
+All results saved to: results/math
+================================================================================
+
+
+================================================================================
+SEARCH COMPLETE!
+================================================================================
+
+Results saved to: results/math
+
+Top Results (by alpha):
+ alpha  target_coverage  hard_coverage  hard_claims  baseline_coverage  baseline_claims  improvement
+  0.01             0.99            1.0          0.0           0.988119         0.155941    -0.155941
+  0.02             0.98            1.0          0.0           0.978713         0.485644    -0.485644
+
+Mean improvement over baseline: -0.321 claims
+
+✅ Done!
+
+
+Finished: 2025-10-29 17:56:54.315983
+Exit code: 0
+
+================================================================================
+Config: config/optimization/hyperparam_search_math_all_graph.json
+Started: 2025-10-29 17:56:54.317961
+================================================================================
+
+
+================================================================================
+HYPERPARAMETER OPTIMIZATION
+================================================================================
+Loading configuration from: config/optimization/hyperparam_search_math_all_graph.json
+
+⚡ QUICK MODE ENABLED
+  - Alphas reduced to: [0.01, 0.02]
+  - Baseline trials reduced to: 20
+  - Epochs reduced to: 50
+
+================================================================================
+HYPERPARAMETER SEARCH CONFIGURATION
+================================================================================
+Dataset: data/MATH_generated_annotations_with_nx_features.json
+Alpha levels: [0.01, 0.02]
+Hyperparameter combinations per alpha: 96
+Total trials: 3840
+
+Base Hyperparameters (fixed):
+  C: 6.0
+  beta_mix: 0.0
+
+Search Space:
+  temp: [0.1, 0.2, 0.5, 1.0] (4 values)
+  beta: [1, 5, 40, 100] (4 values)
+  gamma: [1] (1 values)
+  lambda_: [0.8, 1, 1.2] (3 values)
+  violation_mode: ['exponential'] (1 values)
+  squash_temp: [0.8, 1.0] (2 values)
+  lr: [0.015] (1 values)
+
+Training Configuration:
+  n_epochs: 50
+  seed: 42
+  train_ratio: 0.7
+  val_ratio: 0.15
+  cal_ratio: 0.5
+
+Cross-Validation:
+  Folds per config: 20 (averaging across seeds)
+  Base seed: 42 (seeds: 42-61)
+  Alpha margin: none (training at nominal α)
+
+Execution:
+  Workers: 6 (parallel)
+  Evaluate baseline: True
+  Baseline trials: 20
+  Save models: False
+  Debug mode: True
+  Exclude perfect coverage: False
+  Output directory: ./results
+================================================================================
+
+================================================================================
+STARTING HYPERPARAMETER SEARCH
+================================================================================
+Pre-loading dataset: data/MATH_generated_annotations_with_nx_features.json
+✓ Dataset loaded: 202 examples
+
+================================================================================
+HYPERPARAMETER SEARCH
+================================================================================
+Mode: PARALLEL (6 workers)
+================================================================================
+
+Hyperparameter combinations per alpha: 96
+Total trials: 3840
+
+
+[1/2] α=0.01 → target coverage=0.990
+--------------------------------------------------------------------------------
+
+α=0.01 (20x):   0%|                                                          | 0/96 [00:00<?, ?it/s]
+α=0.01 (20x):  12%|██████▏                                          | 12/96 [00:23<02:47,  1.99s/it]
+α=0.01 (20x):  19%|█████████▏                                       | 18/96 [01:05<05:18,  4.08s/it]
+α=0.01 (20x):  25%|████████████▎                                    | 24/96 [01:43<05:51,  4.89s/it]
+α=0.01 (20x):  31%|███████████████▎                                 | 30/96 [02:22<05:59,  5.44s/it]
+α=0.01 (20x):  38%|██████████████████▍                              | 36/96 [02:59<05:41,  5.69s/it]
+α=0.01 (20x):  44%|█████████████████████▍                           | 42/96 [03:43<05:36,  6.22s/it]
+α=0.01 (20x):  50%|████████████████████████▌                        | 48/96 [04:18<04:51,  6.08s/it]
+α=0.01 (20x):  56%|███████████████████████████▌                     | 54/96 [04:59<04:26,  6.35s/it]
+α=0.01 (20x):  62%|██████████████████████████████▋                  | 60/96 [05:32<03:39,  6.09s/it]
+α=0.01 (20x):  69%|█████████████████████████████████▋               | 66/96 [06:23<03:24,  6.83s/it]
+α=0.01 (20x):  75%|████████████████████████████████████▊            | 72/96 [07:07<02:47,  6.98s/it]
+α=0.01 (20x):  81%|███████████████████████████████████████▊         | 78/96 [07:46<02:03,  6.84s/it]
+α=0.01 (20x):  88%|██████████████████████████████████████████▉      | 84/96 [08:22<01:18,  6.58s/it]
+α=0.01 (20x):  94%|█████████████████████████████████████████████▉   | 90/96 [09:06<00:40,  6.78s/it]
+α=0.01 (20x): 100%|█████████████████████████████████████████████████| 96/96 [10:01<00:00,  7.50s/it]
+α=0.01 (20x): 100%|█████████████████████████████████████████████████| 96/96 [10:01<00:00,  6.26s/it]
+  Completed 96/96 trials successfully
+  ✅ Best model (HARD metrics):
+      Coverage: 1.000 (nominal target: 0.990)
+      Adjusted threshold: 0.9873 (margin: ±0.0027, 20 folds)
+      Claims: 0.000
+
+================================================================================
+DEBUG MODE: Detailed Analysis of Top 3 Models
+================================================================================
+
+────────────────────────────────────────────────────────────────────────────────
+RANK #1 MODEL
+────────────────────────────────────────────────────────────────────────────────
+
+[1] HYPERPARAMETERS:
+  temp                 = 0.1
+  beta                 = 1
+  gamma                = 1
+  lambda_              = 0.8
+  lr                   = 0.015
+  squash_temp          = 0.8
+  violation_mode       = exponential
+
+[2] HARD EVALUATION METRICS:
+  Coverage                  = 1.0000 (target: 0.990, adjusted: 0.9873)
+  Avg Claims Retained       = 0.0000
+  Precision                 = 0.0000
+
+[3] SOFT EVALUATION METRICS:
+  Soft Coverage             = 0.0000
+  Soft Marginal Coverage    = 0.0000
+  Soft Avg Claims           = 0.0000
+  Loss                      = 0.0000
+
+[4] OVERFITTING ANALYSIS:
+  Coverage gap (hard-soft)       = +1.0000
+  Claims gap (hard-soft)         = +0.0000
+
+[5] STATISTICAL ASSESSMENT:
+  Meets nominal target           = ✅ YES
+  Meets adjusted threshold       = ✅ YES
+  Statistical margin             = ±0.0027 (20 folds)
+  95% CI for coverage            = [1.0000, 1.0000]
+
+────────────────────────────────────────────────────────────────────────────────
+RANK #2 MODEL
+────────────────────────────────────────────────────────────────────────────────
+
+[1] HYPERPARAMETERS:
+  temp                 = 0.1
+  beta                 = 1
+  gamma                = 1
+  lambda_              = 0.8
+  lr                   = 0.015
+  squash_temp          = 1.0
+  violation_mode       = exponential
+
+[2] HARD EVALUATION METRICS:
+  Coverage                  = 1.0000 (target: 0.990, adjusted: 0.9873)
+  Avg Claims Retained       = 0.0000
+  Precision                 = 0.0000
+
+[3] SOFT EVALUATION METRICS:
+  Soft Coverage             = 0.0000
+  Soft Marginal Coverage    = 0.0000
+  Soft Avg Claims           = 0.0000
+  Loss                      = 0.0000
+
+[4] OVERFITTING ANALYSIS:
+  Coverage gap (hard-soft)       = +1.0000
+  Claims gap (hard-soft)         = +0.0000
+
+[5] STATISTICAL ASSESSMENT:
+  Meets nominal target           = ✅ YES
+  Meets adjusted threshold       = ✅ YES
+  Statistical margin             = ±0.0027 (20 folds)
+  95% CI for coverage            = [1.0000, 1.0000]
+
+────────────────────────────────────────────────────────────────────────────────
+RANK #3 MODEL
+────────────────────────────────────────────────────────────────────────────────
+
+[1] HYPERPARAMETERS:
+  temp                 = 0.1
+  beta                 = 1
+  gamma                = 1
+  lambda_              = 1.0
+  lr                   = 0.015
+  squash_temp          = 0.8
+  violation_mode       = exponential
+
+[2] HARD EVALUATION METRICS:
+  Coverage                  = 1.0000 (target: 0.990, adjusted: 0.9873)
+  Avg Claims Retained       = 0.0000
+  Precision                 = 0.0000
+
+[3] SOFT EVALUATION METRICS:
+  Soft Coverage             = 0.0000
+  Soft Marginal Coverage    = 0.0000
+  Soft Avg Claims           = 0.0000
+  Loss                      = 0.0000
+
+[4] OVERFITTING ANALYSIS:
+  Coverage gap (hard-soft)       = +1.0000
+  Claims gap (hard-soft)         = +0.0000
+
+[5] STATISTICAL ASSESSMENT:
+  Meets nominal target           = ✅ YES
+  Meets adjusted threshold       = ✅ YES
+  Statistical margin             = ±0.0027 (20 folds)
+  95% CI for coverage            = [1.0000, 1.0000]
+
+================================================================================
+
+  Evaluating baseline (20 trials, beta=0.5)... coverage=0.988, claims=0.156
+
+[2/2] α=0.02 → target coverage=0.980
+--------------------------------------------------------------------------------
+
+α=0.02 (20x):   0%|                                                          | 0/96 [00:00<?, ?it/s]
+α=0.02 (20x):  12%|██████▏                                          | 12/96 [00:24<02:51,  2.04s/it]
+α=0.02 (20x):  19%|█████████▏                                       | 18/96 [01:08<05:31,  4.24s/it]
+α=0.02 (20x):  25%|████████████▎                                    | 24/96 [01:46<06:00,  5.01s/it]
+α=0.02 (20x):  31%|███████████████▎                                 | 30/96 [02:25<06:05,  5.54s/it]
+α=0.02 (20x):  38%|██████████████████▍                              | 36/96 [02:58<05:32,  5.55s/it]
+α=0.02 (20x):  44%|█████████████████████▍                           | 42/96 [03:42<05:29,  6.11s/it]
+α=0.02 (20x):  50%|████████████████████████▌                        | 48/96 [04:16<04:46,  5.97s/it]
+α=0.02 (20x):  56%|███████████████████████████▌                     | 54/96 [04:57<04:22,  6.25s/it]
+α=0.02 (20x):  62%|██████████████████████████████▋                  | 60/96 [05:26<03:28,  5.78s/it]
+α=0.02 (20x):  69%|█████████████████████████████████▋               | 66/96 [06:09<03:06,  6.21s/it]
+α=0.02 (20x):  75%|████████████████████████████████████▊            | 72/96 [06:47<02:30,  6.26s/it]
+α=0.02 (20x):  81%|███████████████████████████████████████▊         | 78/96 [07:24<01:52,  6.25s/it]
+α=0.02 (20x):  88%|██████████████████████████████████████████▉      | 84/96 [07:58<01:12,  6.05s/it]
+α=0.02 (20x):  94%|█████████████████████████████████████████████▉   | 90/96 [08:43<00:39,  6.52s/it]
+α=0.02 (20x): 100%|█████████████████████████████████████████████████| 96/96 [09:38<00:00,  7.27s/it]
+α=0.02 (20x): 100%|█████████████████████████████████████████████████| 96/96 [09:38<00:00,  6.02s/it]
+  Completed 96/96 trials successfully
+  ✅ Best model (HARD metrics):
+      Coverage: 1.000 (nominal target: 0.980)
+      Adjusted threshold: 0.9763 (margin: ±0.0037, 20 folds)
+      Claims: 0.000
+
+================================================================================
+DEBUG MODE: Detailed Analysis of Top 3 Models
+================================================================================
+
+────────────────────────────────────────────────────────────────────────────────
+RANK #1 MODEL
+────────────────────────────────────────────────────────────────────────────────
+
+[1] HYPERPARAMETERS:
+  temp                 = 0.1
+  beta                 = 1
+  gamma                = 1
+  lambda_              = 0.8
+  lr                   = 0.015
+  squash_temp          = 0.8
+  violation_mode       = exponential
+
+[2] HARD EVALUATION METRICS:
+  Coverage                  = 1.0000 (target: 0.980, adjusted: 0.9763)
+  Avg Claims Retained       = 0.0000
+  Precision                 = 0.0000
+
+[3] SOFT EVALUATION METRICS:
+  Soft Coverage             = 0.0000
+  Soft Marginal Coverage    = 0.0000
+  Soft Avg Claims           = 0.0000
+  Loss                      = 0.0000
+
+[4] OVERFITTING ANALYSIS:
+  Coverage gap (hard-soft)       = +1.0000
+  Claims gap (hard-soft)         = +0.0000
+
+[5] STATISTICAL ASSESSMENT:
+  Meets nominal target           = ✅ YES
+  Meets adjusted threshold       = ✅ YES
+  Statistical margin             = ±0.0037 (20 folds)
+  95% CI for coverage            = [1.0000, 1.0000]
+
+────────────────────────────────────────────────────────────────────────────────
+RANK #2 MODEL
+────────────────────────────────────────────────────────────────────────────────
+
+[1] HYPERPARAMETERS:
+  temp                 = 0.1
+  beta                 = 1
+  gamma                = 1
+  lambda_              = 0.8
+  lr                   = 0.015
+  squash_temp          = 1.0
+  violation_mode       = exponential
+
+[2] HARD EVALUATION METRICS:
+  Coverage                  = 1.0000 (target: 0.980, adjusted: 0.9763)
+  Avg Claims Retained       = 0.0000
+  Precision                 = 0.0000
+
+[3] SOFT EVALUATION METRICS:
+  Soft Coverage             = 0.0000
+  Soft Marginal Coverage    = 0.0000
+  Soft Avg Claims           = 0.0000
+  Loss                      = 0.0000
+
+[4] OVERFITTING ANALYSIS:
+  Coverage gap (hard-soft)       = +1.0000
+  Claims gap (hard-soft)         = +0.0000
+
+[5] STATISTICAL ASSESSMENT:
+  Meets nominal target           = ✅ YES
+  Meets adjusted threshold       = ✅ YES
+  Statistical margin             = ±0.0037 (20 folds)
+  95% CI for coverage            = [1.0000, 1.0000]
+
+────────────────────────────────────────────────────────────────────────────────
+RANK #3 MODEL
+────────────────────────────────────────────────────────────────────────────────
+
+[1] HYPERPARAMETERS:
+  temp                 = 0.1
+  beta                 = 1
+  gamma                = 1
+  lambda_              = 1.0
+  lr                   = 0.015
+  squash_temp          = 0.8
+  violation_mode       = exponential
+
+[2] HARD EVALUATION METRICS:
+  Coverage                  = 1.0000 (target: 0.980, adjusted: 0.9763)
+  Avg Claims Retained       = 0.0000
+  Precision                 = 0.0000
+
+[3] SOFT EVALUATION METRICS:
+  Soft Coverage             = 0.0000
+  Soft Marginal Coverage    = 0.0000
+  Soft Avg Claims           = 0.0000
+  Loss                      = 0.0000
+
+[4] OVERFITTING ANALYSIS:
+  Coverage gap (hard-soft)       = +1.0000
+  Claims gap (hard-soft)         = +0.0000
+
+[5] STATISTICAL ASSESSMENT:
+  Meets nominal target           = ✅ YES
+  Meets adjusted threshold       = ✅ YES
+  Statistical margin             = ±0.0037 (20 folds)
+  95% CI for coverage            = [1.0000, 1.0000]
+
+================================================================================
+
+  Evaluating baseline (20 trials, beta=0.5)... coverage=0.979, claims=0.486
+
+================================================================================
+ALPHA SWEEP SUMMARY (HARD METRICS)
+================================================================================
+ alpha  target_coverage  hard_coverage  hard_claims  baseline_coverage  baseline_claims  improvement
+  0.01             0.99            1.0          0.0           0.988119         0.155941    -0.155941
+  0.02             0.98            1.0          0.0           0.978713         0.485644    -0.485644
+================================================================================
+
+
+================================================================================
+SAVING RESULTS FOR MATH
+================================================================================
+
+  ✓ Summary: results/math/alpha_sweep_summary.csv
+  ✓ All results: results/math/alpha_sweep_all_results.csv
+  ✓ Baseline: results/math/hard_baseline_results.json
+  ✓ Config: results/math/search_config.json
+
+  Converting to standard results format...
+✅ Results saved to results/math/
+   - optimization_results_all_graph.json
+   - hyperparams.json
+   - metadata.json
+
+================================================================================
+All results saved to: results/math
+================================================================================
+
+
+================================================================================
+SEARCH COMPLETE!
+================================================================================
+
+Results saved to: results/math
+
+Top Results (by alpha):
+ alpha  target_coverage  hard_coverage  hard_claims  baseline_coverage  baseline_claims  improvement
+  0.01             0.99            1.0          0.0           0.988119         0.155941    -0.155941
+  0.02             0.98            1.0          0.0           0.978713         0.485644    -0.485644
+
+Mean improvement over baseline: -0.321 claims
+
+✅ Done!
+
+
+Finished: 2025-10-29 18:18:41.806680
+Exit code: 0
+
+================================================================================
+Config: config/optimization/hyperparam_search_math_frequency_depth_only.json
+Started: 2025-10-29 18:18:41.807916
+================================================================================
+
+
+================================================================================
+HYPERPARAMETER OPTIMIZATION
+================================================================================
+Loading configuration from: config/optimization/hyperparam_search_math_frequency_depth_only.json
+
+⚡ QUICK MODE ENABLED
+  - Alphas reduced to: [0.01, 0.02]
+  - Baseline trials reduced to: 20
+  - Epochs reduced to: 50
+
+================================================================================
+HYPERPARAMETER SEARCH CONFIGURATION
+================================================================================
+Dataset: data/MATH_generated_annotations_with_nx_features.json
+Alpha levels: [0.01, 0.02]
+Hyperparameter combinations per alpha: 96
+Total trials: 3840
+
+Base Hyperparameters (fixed):
+  C: 6.0
+  beta_mix: 0.0
+
+Search Space:
+  temp: [0.1, 0.2, 0.5, 1.0] (4 values)
+  beta: [1, 5, 40, 100] (4 values)
+  gamma: [1] (1 values)
+  lambda_: [0.8, 1, 1.2] (3 values)
+  violation_mode: ['exponential'] (1 values)
+  squash_temp: [0.8, 1.0] (2 values)
+  lr: [0.015] (1 values)
+
+Training Configuration:
+  n_epochs: 50
+  seed: 42
+  train_ratio: 0.7
+  val_ratio: 0.15
+  cal_ratio: 0.5
+
+Cross-Validation:
+  Folds per config: 20 (averaging across seeds)
+  Base seed: 42 (seeds: 42-61)
+  Alpha margin: none (training at nominal α)
+
+Execution:
+  Workers: 6 (parallel)
+  Evaluate baseline: True
+  Baseline trials: 20
+  Save models: False
+  Debug mode: True
+  Exclude perfect coverage: False
+  Output directory: ./results
+================================================================================
+
+================================================================================
+STARTING HYPERPARAMETER SEARCH
+================================================================================
+Pre-loading dataset: data/MATH_generated_annotations_with_nx_features.json
+✓ Dataset loaded: 202 examples
+
+================================================================================
+HYPERPARAMETER SEARCH
+================================================================================
+Mode: PARALLEL (6 workers)
+================================================================================
+
+Hyperparameter combinations per alpha: 96
+Total trials: 3840
+
+
+[1/2] α=0.01 → target coverage=0.990
+--------------------------------------------------------------------------------
+
+α=0.01 (20x):   0%|                                                          | 0/96 [00:00<?, ?it/s]
+α=0.01 (20x):  12%|██████▏                                          | 12/96 [00:20<02:20,  1.67s/it]
+α=0.01 (20x):  19%|█████████▏                                       | 18/96 [00:42<03:17,  2.53s/it]
+α=0.01 (20x):  25%|████████████▎                                    | 24/96 [01:00<03:16,  2.73s/it]
+α=0.01 (20x):  31%|███████████████▎                                 | 30/96 [01:19<03:08,  2.86s/it]
+α=0.01 (20x):  38%|██████████████████▍                              | 36/96 [01:39<03:02,  3.05s/it]
+α=0.01 (20x):  44%|█████████████████████▍                           | 42/96 [02:00<02:52,  3.19s/it]
+α=0.01 (20x):  50%|████████████████████████▌                        | 48/96 [02:19<02:32,  3.18s/it]
+α=0.01 (20x):  56%|███████████████████████████▌                     | 54/96 [02:38<02:13,  3.17s/it]
+α=0.01 (20x):  62%|██████████████████████████████▋                  | 60/96 [03:00<01:58,  3.30s/it]
+α=0.01 (20x):  69%|█████████████████████████████████▋               | 66/96 [03:25<01:47,  3.58s/it]
+α=0.01 (20x):  75%|████████████████████████████████████▊            | 72/96 [03:45<01:24,  3.51s/it]
+α=0.01 (20x):  81%|███████████████████████████████████████▊         | 78/96 [04:04<01:01,  3.42s/it]
+α=0.01 (20x):  88%|██████████████████████████████████████████▉      | 84/96 [04:27<00:42,  3.51s/it]
+α=0.01 (20x):  94%|█████████████████████████████████████████████▉   | 90/96 [04:56<00:23,  3.94s/it]
+α=0.01 (20x): 100%|█████████████████████████████████████████████████| 96/96 [05:23<00:00,  4.10s/it]
+α=0.01 (20x): 100%|█████████████████████████████████████████████████| 96/96 [05:23<00:00,  3.37s/it]

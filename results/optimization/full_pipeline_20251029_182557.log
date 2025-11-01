@@ -1,0 +1,95 @@
+Full Hyperparameter Optimization Pipeline
+Started: 2025-10-29 18:25:57.426242
+================================================================================
+
+Configuration files:
+  - config/optimization/hyperparam_search_math_all.json
+  - config/optimization/hyperparam_search_math_all_graph.json
+  - config/optimization/hyperparam_search_math_frequency_depth_only.json
+  - config/optimization/hyperparam_search_math_frequency_graph.json
+  - config/optimization/hyperparam_search_math_frequency_only.json
+  - config/optimization/hyperparam_search_math_informative.json
+  - config/optimization/hyperparam_search_math_informative_graph.json
+
+
+================================================================================
+Config: config/optimization/hyperparam_search_math_all.json
+Started: 2025-10-29 18:25:57.441663
+================================================================================
+
+
+================================================================================
+HYPERPARAMETER OPTIMIZATION
+================================================================================
+Loading configuration from: config/optimization/hyperparam_search_math_all.json
+
+⚡ QUICK MODE ENABLED
+  - Alphas reduced to: [0.01, 0.02]
+  - Baseline trials reduced to: 20
+  - Epochs reduced to: 50
+
+================================================================================
+HYPERPARAMETER SEARCH CONFIGURATION
+================================================================================
+Dataset: data/MATH_generated_annotations.json
+Alpha levels: [0.01, 0.02]
+Hyperparameter combinations per alpha: 96
+Total trials: 3840
+
+Base Hyperparameters (fixed):
+  C: 6.0
+  beta_mix: 0.0
+
+Search Space:
+  temp: [0.1, 0.2, 0.5, 1.0] (4 values)
+  beta: [1, 5, 40, 100] (4 values)
+  gamma: [1] (1 values)
+  lambda_: [0.8, 1, 1.2] (3 values)
+  violation_mode: ['exponential'] (1 values)
+  squash_temp: [0.8, 1.0] (2 values)
+  lr: [0.015] (1 values)
+
+Training Configuration:
+  n_epochs: 50
+  seed: 42
+  train_ratio: 0.7
+  val_ratio: 0.15
+  cal_ratio: 0.5
+
+Cross-Validation:
+  Folds per config: 20 (averaging across seeds)
+  Base seed: 42 (seeds: 42-61)
+  Alpha margin: none (training at nominal α)
+
+Execution:
+  Workers: 6 (parallel)
+  Evaluate baseline: True
+  Baseline trials: 20
+  Save models: False
+  Debug mode: True
+  Exclude perfect coverage: False
+  Output directory: ./results
+================================================================================
+
+================================================================================
+STARTING HYPERPARAMETER SEARCH
+================================================================================
+Pre-loading dataset: data/MATH_generated_annotations.json
+✓ Dataset loaded: 202 examples
+
+================================================================================
+HYPERPARAMETER SEARCH
+================================================================================
+Mode: PARALLEL (6 workers)
+================================================================================
+
+Hyperparameter combinations per alpha: 96
+Total trials: 3840
+
+
+[1/2] α=0.01 → target coverage=0.990
+--------------------------------------------------------------------------------
+
+α=0.01 (20x):   0%|                                                          | 0/96 [00:00<?, ?it/s]
+α=0.01 (20x):  12%|██████▏                                          | 12/96 [00:16<01:58,  1.41s/it]
+α=0.01 (20x):  19%|█████████▏                                       | 18/96 [00:35<02:45,  2.13s/it]
