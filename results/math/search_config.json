@@ -53,9 +53,9 @@
       1
     ],
     "lambda_": [
-      0.8,
-      1,
-      1.2
+      0.1,
+      0.3,
+      1
     ],
     "violation_mode": [
       "exponential"
@@ -63,6 +63,9 @@
     "squash_temp": [
       0.8,
       1.0
+    ],
+    "cutoff_temp": [
+      0.01
     ],
     "lr": [
       0.015
