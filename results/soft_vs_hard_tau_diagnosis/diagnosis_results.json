@@ -1,0 +1,110 @@
+{
+  "0.01": {
+    "alpha": 0.01,
+    "n_cal": 41,
+    "q": 1.024390243902439,
+    "hard_scores": {
+      "mean": 781.304683710361,
+      "std": 412.3760336092523,
+      "min": 2.8061172450757317,
+      "max": 1000.0
+    },
+    "soft_scores": {
+      "mean": 6.994117097156804,
+      "std": 1.1125019878237372,
+      "min": 5.284674644470215,
+      "max": 9.991281509399414
+    },
+    "score_difference": {
+      "mean": -774.3105666132043,
+      "std": 412.54021430158195
+    },
+    "tau_values": {
+      "hard_quantile_hard_scores": -1000,
+      "hard_quantile_soft_scores": 9.991281509399414,
+      "soft_quantile_soft_scores_calibrate": 5.28125,
+      "soft_quantile_soft_scores_direct": 5.284674655532437
+    }
+  },
+  "0.03": {
+    "alpha": 0.03,
+    "n_cal": 41,
+    "q": 1.0,
+    "hard_scores": {
+      "mean": 781.304683710361,
+      "std": 412.3760336092523,
+      "min": 2.8061172450757317,
+      "max": 1000.0
+    },
+    "soft_scores": {
+      "mean": 6.994117097156804,
+      "std": 1.1125019878237372,
+      "min": 5.284674644470215,
+      "max": 9.991281509399414
+    },
+    "score_difference": {
+      "mean": -774.3105666132043,
+      "std": 412.54021430158195
+    },
+    "tau_values": {
+      "hard_quantile_hard_scores": 2.8061172450757317,
+      "hard_quantile_soft_scores": 9.991281509399414,
+      "soft_quantile_soft_scores_calibrate": 5.281250953674316,
+      "soft_quantile_soft_scores_direct": 5.28467549119376
+    }
+  },
+  "0.05": {
+    "alpha": 0.05,
+    "n_cal": 41,
+    "q": 0.975609756097561,
+    "hard_scores": {
+      "mean": 781.3046822667657,
+      "std": 412.3760363313098,
+      "min": 2.8061172450757317,
+      "max": 1000.0
+    },
+    "soft_scores": {
+      "mean": 6.307817930128516,
+      "std": 1.4110772431207055,
+      "min": 3.6923680305480957,
+      "max": 9.204314231872559
+    },
+    "score_difference": {
+      "mean": -774.9968643366371,
+      "std": 411.2431579711933
+    },
+    "tau_values": {
+      "hard_quantile_hard_scores": 3.1892924717748983,
+      "hard_quantile_soft_scores": 8.915653298540812,
+      "soft_quantile_soft_scores_calibrate": 3.71930193901062,
+      "soft_quantile_soft_scores_direct": 3.715402019981865
+    }
+  },
+  "0.1": {
+    "alpha": 0.1,
+    "n_cal": 41,
+    "q": 0.926829268292683,
+    "hard_scores": {
+      "mean": 781.2012475645204,
+      "std": 412.5710738229503,
+      "min": 2.3497528518414788,
+      "max": 1000.0
+    },
+    "soft_scores": {
+      "mean": 6.484049924990026,
+      "std": 1.1662867298654027,
+      "min": 4.563545227050781,
+      "max": 9.646623611450195
+    },
+    "score_difference": {
+      "mean": -774.7171976395304,
+      "std": 412.76633024516815
+    },
+    "tau_values": {
+      "hard_quantile_hard_scores": 2.973094686427112,
+      "hard_quantile_soft_scores": 8.509820286820576,
+      "soft_quantile_soft_scores_calibrate": 5.123342990875244,
+      "soft_quantile_soft_scores_direct": 5.108738364414472
+    }
+  }
+}

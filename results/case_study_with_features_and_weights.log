@@ -1,0 +1,124 @@
+================================================================================
+CASE STUDY: Graph-Level Analysis at α = 0.05
+================================================================================
+
+Loading dataset...
+✓ Loaded 202 examples
+
+Hyperparameters: C=6.0, beta_mix=0.5, alpha=0.05
+
+================================================================================
+20-FOLD CV WITH PREDICTION SET COMPUTATION
+================================================================================
+
+Fold 1/20...
+Fold 2/20...
+Fold 3/20...
+Fold 4/20...
+Fold 5/20...
+Fold 6/20...
+Fold 7/20...
+Fold 8/20...
+Fold 9/20...
+Fold 10/20...
+Fold 11/20...
+Fold 12/20...
+Fold 13/20...
+Fold 14/20...
+Fold 15/20...
+Fold 16/20...
+Fold 17/20...
+Fold 18/20...
+Fold 19/20...
+Fold 20/20...
+
+✓ Completed 20-fold CV
+  Evaluated 195 unique examples
+
+✓ Averaged model weights across 20 folds
+
+================================================================================
+COMPUTING GRAPH-LEVEL IMPROVEMENTS
+================================================================================
+
+================================================================================
+TOP EXAMPLES
+================================================================================
+
+TYPE 1: Learned retains MORE TRUE claims (Top 5)
+--------------------------------------------------------------------------------
+
+1. Example 186
+   Learned: 12/12 TRUE retained
+   Hard: 0/12 TRUE retained
+   Improvement: +12 TRUE claims
+   Learned selected: 12, Hard selected: 0
+
+2. Example 171
+   Learned: 11/11 TRUE retained
+   Hard: 0/11 TRUE retained
+   Improvement: +11 TRUE claims
+   Learned selected: 11, Hard selected: 0
+
+3. Example 82
+   Learned: 11/11 TRUE retained
+   Hard: 0/11 TRUE retained
+   Improvement: +11 TRUE claims
+   Learned selected: 11, Hard selected: 0
+
+4. Example 18
+   Learned: 10/10 TRUE retained
+   Hard: 0/10 TRUE retained
+   Improvement: +10 TRUE claims
+   Learned selected: 10, Hard selected: 0
+
+5. Example 101
+   Learned: 9/9 TRUE retained
+   Hard: 0/9 TRUE retained
+   Improvement: +9 TRUE claims
+   Learned selected: 9, Hard selected: 0
+
+
+TYPE 2: Learned rejects MORE FALSE claims (Top 5)
+--------------------------------------------------------------------------------
+
+1. Example 190
+   Learned: 6/7 FALSE rejected
+   Hard: 0/7 FALSE rejected
+   Improvement: +6 FALSE claims rejected
+   Learned selected: 1, Hard selected: 7
+
+2. Example 147
+   Learned: 5/5 FALSE rejected
+   Hard: 0/5 FALSE rejected
+   Improvement: +5 FALSE claims rejected
+   Learned selected: 0, Hard selected: 5
+
+3. Example 79
+   Learned: 3/8 FALSE rejected
+   Hard: 0/8 FALSE rejected
+   Improvement: +3 FALSE claims rejected
+   Learned selected: 7, Hard selected: 10
+
+4. Example 57
+   Learned: 3/3 FALSE rejected
+   Hard: 1/3 FALSE rejected
+   Improvement: +2 FALSE claims rejected
+   Learned selected: 0, Hard selected: 2
+
+5. Example 28
+   Learned: 2/2 FALSE rejected
+   Hard: 0/2 FALSE rejected
+   Improvement: +2 FALSE claims rejected
+   Learned selected: 0, Hard selected: 6
+
+================================================================================
+SAVING RESULTS
+================================================================================
+
+✓ Saved: results/case_study_alpha_005/case_study_graph_level.json
+
+================================================================================
+CASE STUDY COMPLETE
+================================================================================
+Results saved to: results/case_study_alpha_005

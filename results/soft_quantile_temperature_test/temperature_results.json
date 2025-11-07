@@ -1,0 +1,254 @@
+{
+  "results": [
+    {
+      "alpha": 0.01,
+      "reg_strength": 0.01,
+      "tau_soft": 20.294921875,
+      "tau_hard": 10.245244979858398,
+      "margin": 20.0,
+      "exceeds_margin": true,
+      "hard_exceeds_margin": false,
+      "can_train": true
+    },
+    {
+      "alpha": 0.01,
+      "reg_strength": 0.001,
+      "tau_soft": 20.294921875,
+      "tau_hard": 10.245244979858398,
+      "margin": 20.0,
+      "exceeds_margin": true,
+      "hard_exceeds_margin": false,
+      "can_train": true
+    },
+    {
+      "alpha": 0.01,
+      "reg_strength": 0.0001,
+      "tau_soft": 20.28125,
+      "tau_hard": 10.245244979858398,
+      "margin": 20.0,
+      "exceeds_margin": true,
+      "hard_exceeds_margin": false,
+      "can_train": true
+    },
+    {
+      "alpha": 0.01,
+      "reg_strength": 1e-05,
+      "tau_soft": 20.25,
+      "tau_hard": 10.245244979858398,
+      "margin": 20.0,
+      "exceeds_margin": true,
+      "hard_exceeds_margin": false,
+      "can_train": true
+    },
+    {
+      "alpha": 0.01,
+      "reg_strength": 1e-06,
+      "tau_soft": 20.0,
+      "tau_hard": 10.245244979858398,
+      "margin": 20.0,
+      "exceeds_margin": false,
+      "hard_exceeds_margin": false,
+      "can_train": true
+    },
+    {
+      "alpha": 0.02,
+      "reg_strength": 0.01,
+      "tau_soft": 20.294921875,
+      "tau_hard": 10.245243072509766,
+      "margin": 20.0,
+      "exceeds_margin": true,
+      "hard_exceeds_margin": false,
+      "can_train": true
+    },
+    {
+      "alpha": 0.02,
+      "reg_strength": 0.001,
+      "tau_soft": 20.294921875,
+      "tau_hard": 10.245243072509766,
+      "margin": 20.0,
+      "exceeds_margin": true,
+      "hard_exceeds_margin": false,
+      "can_train": true
+    },
+    {
+      "alpha": 0.02,
+      "reg_strength": 0.0001,
+      "tau_soft": 20.28125,
+      "tau_hard": 10.245243072509766,
+      "margin": 20.0,
+      "exceeds_margin": true,
+      "hard_exceeds_margin": false,
+      "can_train": true
+    },
+    {
+      "alpha": 0.02,
+      "reg_strength": 1e-05,
+      "tau_soft": 20.25,
+      "tau_hard": 10.245243072509766,
+      "margin": 20.0,
+      "exceeds_margin": true,
+      "hard_exceeds_margin": false,
+      "can_train": true
+    },
+    {
+      "alpha": 0.02,
+      "reg_strength": 1e-06,
+      "tau_soft": 20.0,
+      "tau_hard": 10.245243072509766,
+      "margin": 20.0,
+      "exceeds_margin": false,
+      "hard_exceeds_margin": false,
+      "can_train": true
+    },
+    {
+      "alpha": 0.03,
+      "reg_strength": 0.01,
+      "tau_soft": 20.29541015625,
+      "tau_hard": 10.242486953735352,
+      "margin": 20.0,
+      "exceeds_margin": true,
+      "hard_exceeds_margin": false,
+      "can_train": true
+    },
+    {
+      "alpha": 0.03,
+      "reg_strength": 0.001,
+      "tau_soft": 20.294921875,
+      "tau_hard": 10.242486953735352,
+      "margin": 20.0,
+      "exceeds_margin": true,
+      "hard_exceeds_margin": false,
+      "can_train": true
+    },
+    {
+      "alpha": 0.03,
+      "reg_strength": 0.0001,
+      "tau_soft": 20.28125,
+      "tau_hard": 10.242486953735352,
+      "margin": 20.0,
+      "exceeds_margin": true,
+      "hard_exceeds_margin": false,
+      "can_train": true
+    },
+    {
+      "alpha": 0.03,
+      "reg_strength": 1e-05,
+      "tau_soft": 20.25,
+      "tau_hard": 10.242486953735352,
+      "margin": 20.0,
+      "exceeds_margin": true,
+      "hard_exceeds_margin": false,
+      "can_train": true
+    },
+    {
+      "alpha": 0.03,
+      "reg_strength": 1e-06,
+      "tau_soft": 20.0,
+      "tau_hard": 10.242486953735352,
+      "margin": 20.0,
+      "exceeds_margin": false,
+      "hard_exceeds_margin": false,
+      "can_train": true
+    },
+    {
+      "alpha": 0.05,
+      "reg_strength": 0.01,
+      "tau_soft": 1.8544938564300537,
+      "tau_hard": 9.597816467285156,
+      "margin": 20.0,
+      "exceeds_margin": false,
+      "hard_exceeds_margin": false,
+      "can_train": true
+    },
+    {
+      "alpha": 0.05,
+      "reg_strength": 0.001,
+      "tau_soft": 1.8554704189300537,
+      "tau_hard": 9.597816467285156,
+      "margin": 20.0,
+      "exceeds_margin": false,
+      "hard_exceeds_margin": false,
+      "can_train": true
+    },
+    {
+      "alpha": 0.05,
+      "reg_strength": 0.0001,
+      "tau_soft": 1.8437519073486328,
+      "tau_hard": 9.597816467285156,
+      "margin": 20.0,
+      "exceeds_margin": false,
+      "hard_exceeds_margin": false,
+      "can_train": true
+    },
+    {
+      "alpha": 0.05,
+      "reg_strength": 1e-05,
+      "tau_soft": 1.7500016689300537,
+      "tau_hard": 9.597816467285156,
+      "margin": 20.0,
+      "exceeds_margin": false,
+      "hard_exceeds_margin": false,
+      "can_train": true
+    },
+    {
+      "alpha": 0.05,
+      "reg_strength": 1e-06,
+      "tau_soft": 2.000000238418579,
+      "tau_hard": 9.597816467285156,
+      "margin": 20.0,
+      "exceeds_margin": false,
+      "hard_exceeds_margin": false,
+      "can_train": true
+    },
+    {
+      "alpha": 0.1,
+      "reg_strength": 0.01,
+      "tau_soft": 20.704221725463867,
+      "tau_hard": 9.703642845153809,
+      "margin": 20.0,
+      "exceeds_margin": true,
+      "hard_exceeds_margin": false,
+      "can_train": true
+    },
+    {
+      "alpha": 0.1,
+      "reg_strength": 0.001,
+      "tau_soft": 20.70444107055664,
+      "tau_hard": 9.703642845153809,
+      "margin": 20.0,
+      "exceeds_margin": true,
+      "hard_exceeds_margin": false,
+      "can_train": true
+    },
+    {
+      "alpha": 0.1,
+      "reg_strength": 0.0001,
+      "tau_soft": 20.715435028076172,
+      "tau_hard": 9.703642845153809,
+      "margin": 20.0,
+      "exceeds_margin": true,
+      "hard_exceeds_margin": false,
+      "can_train": true
+    },
+    {
+      "alpha": 0.1,
+      "reg_strength": 1e-05,
+      "tau_soft": 20.745580673217773,
+      "tau_hard": 9.703642845153809,
+      "margin": 20.0,
+      "exceeds_margin": true,
+      "hard_exceeds_margin": false,
+      "can_train": true
+    },
+    {
+      "alpha": 0.1,
+      "reg_strength": 1e-06,
+      "tau_soft": 19.999998092651367,
+      "tau_hard": 9.703642845153809,
+      "margin": 20.0,
+      "exceeds_margin": false,
+      "hard_exceeds_margin": false,
+      "can_train": true
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "alphas": [
+    0.01,
+    0.02,
+    0.03,
+    0.04,
+    0.05,
+    0.06,
+    0.07,
+    0.08,
+    0.09,
+    0.1
+  ],
+  "summary": {
+    "0.01": {
+      "tau_tilde": 24.532421112060547,
+      "is_collapsed": false,
+      "cal_score_mean": 0.9818157262868122,
+      "cal_score_std": 0.02495607698998327,
+      "pred_prob_mean": 1.0
+    },
+    "0.02": {
+      "tau_tilde": 24.532421112060547,
+      "is_collapsed": false,
+      "cal_score_mean": 0.9818157262868122,
+      "cal_score_std": 0.02495607698998327,
+      "pred_prob_mean": 1.0
+    },
+    "0.03": {
+      "tau_tilde": 24.517148971557617,
+      "is_collapsed": false,
+      "cal_score_mean": 0.9818157262868122,
+      "cal_score_std": 0.02495607698998327,
+      "pred_prob_mean": 1.0
+    },
+    "0.04": {
+      "tau_tilde": 23.665790557861328,
+      "is_collapsed": false,
+      "cal_score_mean": 0.9818157262868122,
+      "cal_score_std": 0.02495607698998327,
+      "pred_prob_mean": 0.8434330388194039
+    },
+    "0.05": {
+      "tau_tilde": 22.729225158691406,
+      "is_collapsed": false,
+      "cal_score_mean": 0.9817899345939135,
+      "cal_score_std": 0.024984972713565694,
+      "pred_prob_mean": 0.6101104210293482
+    },
+    "0.06": {
+      "tau_tilde": 22.729915618896484,
+      "is_collapsed": false,
+      "cal_score_mean": 0.9818157262868122,
+      "cal_score_std": 0.02495607698998327,
+      "pred_prob_mean": 0.5471330755759799
+    },
+    "0.07": {
+      "tau_tilde": 22.729915618896484,
+      "is_collapsed": false,
+      "cal_score_mean": 0.9818157262868122,
+      "cal_score_std": 0.02495607698998327,
+      "pred_prob_mean": 0.5471330755759799
+    },
+    "0.08": {
+      "tau_tilde": 22.580476760864258,
+      "is_collapsed": false,
+      "cal_score_mean": 0.9818157262868122,
+      "cal_score_std": 0.02495607698998327,
+      "pred_prob_mean": 0.5318468255656106
+    },
+    "0.09": {
+      "tau_tilde": 22.580476760864258,
+      "is_collapsed": false,
+      "cal_score_mean": 0.9818157262868122,
+      "cal_score_std": 0.02495607698998327,
+      "pred_prob_mean": 0.5318468255656106
+    },
+    "0.1": {
+      "tau_tilde": 22.720977783203125,
+      "is_collapsed": false,
+      "cal_score_mean": 0.9817608675329743,
+      "cal_score_std": 0.025017778378789258,
+      "pred_prob_mean": 0.606301819284757
+    }
+  }
+}

@@ -1,0 +1,451 @@
+/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/site-packages/scipy/stats/_stats_py.py:4916: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  warnings.warn(stats.ConstantInputWarning(warn_msg))
+================================================================================
+CREATING CONVERGENCE PLOTS
+================================================================================
+Results directory: results/convergence/full_suite/calibration
+
+Found 5 result file(s)
+
+  ✓ beta: Stable
+  ✓ gamma: ✓ Converging
+  ✓ lambda_: Stable
+  ✓ squash_temp: ✓ Converging
+  ✓ temp: ✓ Converging
+
+Creating combined grid...
+
+  ✓ Combined grid: results/convergence/full_suite/calibration/combined_convergence_grid.pdf
+
+================================================================================
+PLOTTING COMPLETE
+================================================================================
+✓ Individual plots: 5
+✓ Combined grid: 1
+✓ All saved to: results/convergence/full_suite/calibration
+================================================================================
+/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/site-packages/scipy/stats/_stats_py.py:4916: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  warnings.warn(stats.ConstantInputWarning(warn_msg))
+/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/site-packages/scipy/stats/_stats_py.py:4916: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  warnings.warn(stats.ConstantInputWarning(warn_msg))
+================================================================================
+CREATING CONVERGENCE PLOTS
+================================================================================
+Results directory: results/convergence/full_suite/prediction
+
+Found 2 result file(s)
+
+  ✓ beta: Stable
+  ✓ temp: Stable
+
+Creating combined grid...
+
+  ✓ Combined grid: results/convergence/full_suite/prediction/combined_convergence_grid.pdf
+
+================================================================================
+PLOTTING COMPLETE
+================================================================================
+✓ Individual plots: 2
+✓ Combined grid: 1
+✓ All saved to: results/convergence/full_suite/prediction
+================================================================================
+================================================================================
+CONVERGENCE TESTS - CALIBRATION & PREDICTION SEPARATE
+================================================================================
+Config: config/convergence/full_convergence_suite.json
+Description: Complete convergence suite with optimal hyperparameters (beta_mix=0.0, margin=1000.0, lambda=0.6)
+================================================================================
+
+================================================================================
+CALIBRATION CONVERGENCE TESTS
+================================================================================
+Running 5 calibration test(s)
+
+
+================================================================================
+CALIBRATION CONVERGENCE TEST: temp
+================================================================================
+Testing values: [10.0, 5.0, 2.0, 1.0, 0.5, 0.2, 0.1, 0.05, 0.02, 0.01]
+Metric: Threshold distance |τ_soft - τ_hard|
+
+Loaded dataset with 100 examples
+
+Trial 1/20 complete
+Trial 2/20 complete
+Trial 3/20 complete
+Trial 4/20 complete
+Trial 5/20 complete
+Trial 6/20 complete
+Trial 7/20 complete
+Trial 8/20 complete
+Trial 9/20 complete
+Trial 10/20 complete
+Trial 11/20 complete
+Trial 12/20 complete
+Trial 13/20 complete
+Trial 14/20 complete
+Trial 15/20 complete
+Trial 16/20 complete
+Trial 17/20 complete
+Trial 18/20 complete
+Trial 19/20 complete
+Trial 20/20 complete
+
+================================================================================
+RESULTS
+================================================================================
+
+temp       | threshold_dist (mean ± std)
+--------------------------------------------------
+10.00      | 1001.9229 ± 0.4064
+5.00       | 1001.9229 ± 0.4064
+2.00       | 1001.9229 ± 0.4064
+1.00       | 1001.9229 ± 0.4064
+0.50       |   4.9054 ± 0.5678
+0.20       |   4.6709 ± 0.5112
+0.10       |   4.2917 ± 0.5078
+0.05       |   4.1273 ± 0.5758
+0.02       |   4.1037 ± 0.5890
+0.01       |   4.1037 ± 0.5890
+
+Spearman correlation: ρ = +0.966, p = 0.0000
+
+✓ Results saved to: results/convergence/full_suite/calibration/calibration_temp_results.json
+================================================================================
+
+
+================================================================================
+CALIBRATION CONVERGENCE TEST: beta
+================================================================================
+Testing values: [0.1, 0.5, 1.0, 2.0, 5.0, 10.0, 20.0, 50.0, 100.0, 200.0, 500.0, 1000.0, 2000.0]
+Metric: Threshold distance |τ_soft - τ_hard|
+
+Loaded dataset with 100 examples
+
+Trial 1/20 complete
+Trial 2/20 complete
+Trial 3/20 complete
+Trial 4/20 complete
+Trial 5/20 complete
+Trial 6/20 complete
+Trial 7/20 complete
+Trial 8/20 complete
+Trial 9/20 complete
+Trial 10/20 complete
+Trial 11/20 complete
+Trial 12/20 complete
+Trial 13/20 complete
+Trial 14/20 complete
+Trial 15/20 complete
+Trial 16/20 complete
+Trial 17/20 complete
+Trial 18/20 complete
+Trial 19/20 complete
+Trial 20/20 complete
+
+================================================================================
+RESULTS
+================================================================================
+
+beta       | threshold_dist (mean ± std)
+--------------------------------------------------
+0.10       |   1.5279 ± 0.7856
+0.50       |  10.5547 ± 0.9651
+1.00       |  19.9427 ± 1.0388
+2.00       |  33.1708 ± 1.2687
+5.00       |  43.9293 ± 1.8090
+10.00      |  32.4814 ± 1.5091
+20.00      |  12.5706 ± 1.1309
+50.00      |   1.7971 ± 0.5849
+100.00     |   3.6553 ± 0.5620
+200.00     |   3.8395 ± 0.5882
+500.00     |   4.0499 ± 0.5954
+1000.00    |   4.1037 ± 0.5890
+2000.00    |   4.1071 ± 0.6312
+
+Spearman correlation: ρ = -0.258, p = 0.3943
+
+✓ Results saved to: results/convergence/full_suite/calibration/calibration_beta_results.json
+================================================================================
+
+
+================================================================================
+CALIBRATION CONVERGENCE TEST: squash_temp
+================================================================================
+Testing values: [10.0, 5.0, 2.0, 1.0, 0.5, 0.2, 0.1, 0.05, 0.02, 0.01]
+Metric: Threshold distance |τ_soft - τ_hard|
+
+Loaded dataset with 100 examples
+
+Trial 1/20 complete
+Trial 2/20 complete
+Trial 3/20 complete
+Trial 4/20 complete
+Trial 5/20 complete
+Trial 6/20 complete
+Trial 7/20 complete
+Trial 8/20 complete
+Trial 9/20 complete
+Trial 10/20 complete
+Trial 11/20 complete
+Trial 12/20 complete
+Trial 13/20 complete
+Trial 14/20 complete
+Trial 15/20 complete
+Trial 16/20 complete
+Trial 17/20 complete
+Trial 18/20 complete
+Trial 19/20 complete
+Trial 20/20 complete
+
+================================================================================
+RESULTS
+================================================================================
+
+squash_temp | threshold_dist (mean ± std)
+--------------------------------------------------
+10.00      |   0.8497 ± 0.4656
+5.00       |   0.9931 ± 0.4694
+2.00       |   1.3090 ± 0.4898
+1.00       |   1.5414 ± 0.5163
+0.50       |   1.8350 ± 0.6089
+0.20       |   2.1517 ± 0.6329
+0.10       |   2.3763 ± 0.6229
+0.05       |   2.6530 ± 0.5916
+0.02       |   2.9640 ± 0.5855
+0.01       |   3.1973 ± 0.5696
+
+Spearman correlation: ρ = -1.000, p = 0.0000
+
+✓ Results saved to: results/convergence/full_suite/calibration/calibration_squash_temp_results.json
+================================================================================
+
+
+================================================================================
+CALIBRATION CONVERGENCE TEST: gamma
+================================================================================
+Testing values: [0.1, 0.3, 0.5, 0.7, 0.9, 1.0, 1.5, 2.0, 3.0]
+Metric: Threshold distance |τ_soft - τ_hard|
+
+Loaded dataset with 100 examples
+
+Trial 1/20 complete
+Trial 2/20 complete
+Trial 3/20 complete
+Trial 4/20 complete
+Trial 5/20 complete
+Trial 6/20 complete
+Trial 7/20 complete
+Trial 8/20 complete
+Trial 9/20 complete
+Trial 10/20 complete
+Trial 11/20 complete
+Trial 12/20 complete
+Trial 13/20 complete
+Trial 14/20 complete
+Trial 15/20 complete
+Trial 16/20 complete
+Trial 17/20 complete
+Trial 18/20 complete
+Trial 19/20 complete
+Trial 20/20 complete
+
+================================================================================
+RESULTS
+================================================================================
+
+gamma      | threshold_dist (mean ± std)
+--------------------------------------------------
+0.10       |   4.6159 ± 0.6306
+0.30       |   4.8548 ± 0.5194
+0.50       |   4.5994 ± 0.5201
+0.70       |   4.3501 ± 0.5182
+0.90       |   4.1747 ± 0.5895
+1.00       |   4.1037 ± 0.5890
+1.50       |   3.6873 ± 0.6133
+2.00       |   3.5346 ± 0.6330
+3.00       |   3.3616 ± 0.5921
+
+Spearman correlation: ρ = -0.983, p = 0.0000
+
+✓ Results saved to: results/convergence/full_suite/calibration/calibration_gamma_results.json
+================================================================================
+
+
+================================================================================
+CALIBRATION CONVERGENCE TEST: lambda_
+================================================================================
+Testing values: [0.1, 0.3, 0.5, 0.7, 0.9, 1.0, 1.5, 2.0, 5.0, 10.0]
+Metric: Threshold distance |τ_soft - τ_hard|
+
+Loaded dataset with 100 examples
+
+Trial 1/20 complete
+Trial 2/20 complete
+Trial 3/20 complete
+Trial 4/20 complete
+Trial 5/20 complete
+Trial 6/20 complete
+Trial 7/20 complete
+Trial 8/20 complete
+Trial 9/20 complete
+Trial 10/20 complete
+Trial 11/20 complete
+Trial 12/20 complete
+Trial 13/20 complete
+Trial 14/20 complete
+Trial 15/20 complete
+Trial 16/20 complete
+Trial 17/20 complete
+Trial 18/20 complete
+Trial 19/20 complete
+Trial 20/20 complete
+
+================================================================================
+RESULTS
+================================================================================
+
+lambda_    | threshold_dist (mean ± std)
+--------------------------------------------------
+0.10       | 1001.9229 ± 0.4064
+0.30       | 1001.9229 ± 0.4064
+0.50       | 235.0750 ± 10.3924
+0.70       |   4.1383 ± 0.5810
+0.90       |   4.2025 ± 0.5837
+1.00       |   4.2245 ± 0.5819
+1.50       |   4.2979 ± 0.5501
+2.00       |   4.3490 ± 0.5099
+5.00       |   4.5290 ± 0.4203
+10.00      |   4.6953 ± 0.4713
+
+Spearman correlation: ρ = -0.316, p = 0.3736
+
+✓ Results saved to: results/convergence/full_suite/calibration/calibration_lambda__results.json
+================================================================================
+
+
+================================================================================
+PREDICTION CONVERGENCE TESTS
+================================================================================
+Running 2 prediction test(s)
+
+
+================================================================================
+PREDICTION CONVERGENCE TEST: Sigmoid temperature T_p (soft keep sharpness)
+================================================================================
+Testing values: [10.0, 5.0, 2.0, 1.0, 0.5, 0.2, 0.1, 0.05, 0.02, 0.01]
+Metrics: Accuracy, Precision, Recall, F1
+
+Loaded dataset with 100 examples
+
+Trial 1/20 complete
+Trial 2/20 complete
+Trial 3/20 complete
+Trial 4/20 complete
+Trial 5/20 complete
+Trial 6/20 complete
+Trial 7/20 complete
+Trial 8/20 complete
+Trial 9/20 complete
+Trial 10/20 complete
+Trial 11/20 complete
+Trial 12/20 complete
+Trial 13/20 complete
+Trial 14/20 complete
+Trial 15/20 complete
+Trial 16/20 complete
+Trial 17/20 complete
+Trial 18/20 complete
+Trial 19/20 complete
+Trial 20/20 complete
+
+================================================================================
+RESULTS
+================================================================================
+
+Sigmoid temperature T_p | Accuracy | Precision | Recall | F1
+----------------------------------------------------------------------
+10.0000              |  0.9570 |   1.0000 | 0.9570 | 0.9570
+5.0000               |  0.9570 |   1.0000 | 0.9570 | 0.9570
+2.0000               |  0.9570 |   1.0000 | 0.9570 | 0.9570
+1.0000               |  0.9570 |   1.0000 | 0.9570 | 0.9570
+0.5000               |  0.9570 |   1.0000 | 0.9570 | 0.9570
+0.2000               |  0.9570 |   1.0000 | 0.9570 | 0.9570
+0.1000               |  0.9570 |   1.0000 | 0.9570 | 0.9570
+0.0500               |  0.9570 |   1.0000 | 0.9570 | 0.9570
+0.0200               |  0.9570 |   1.0000 | 0.9570 | 0.9570
+0.0100               |  0.9570 |   1.0000 | 0.9570 | 0.9570
+
+Spearman correlation (Accuracy vs Sigmoid temperature T_p): ρ = +nan, p = nan
+
+✓ Results saved to: results/convergence/full_suite/prediction/prediction_temp_results.json
+================================================================================
+
+
+================================================================================
+PREDICTION CONVERGENCE TEST: Softmax sharpness β (soft argmax concentration)
+================================================================================
+Testing values: [0.1, 0.5, 1.0, 2.0, 5.0, 10.0, 20.0, 50.0, 100.0, 200.0, 500.0, 1000.0, 2000.0]
+Metrics: Accuracy, Precision, Recall, F1
+
+Loaded dataset with 100 examples
+
+Trial 1/20 complete
+Trial 2/20 complete
+Trial 3/20 complete
+Trial 4/20 complete
+Trial 5/20 complete
+Trial 6/20 complete
+Trial 7/20 complete
+Trial 8/20 complete
+Trial 9/20 complete
+Trial 10/20 complete
+Trial 11/20 complete
+Trial 12/20 complete
+Trial 13/20 complete
+Trial 14/20 complete
+Trial 15/20 complete
+Trial 16/20 complete
+Trial 17/20 complete
+Trial 18/20 complete
+Trial 19/20 complete
+Trial 20/20 complete
+
+================================================================================
+RESULTS
+================================================================================
+
+Softmax sharpness β  | Accuracy | Precision | Recall | F1
+----------------------------------------------------------------------
+0.1000               |  0.9570 |   1.0000 | 0.9570 | 0.9570
+0.5000               |  0.9570 |   1.0000 | 0.9570 | 0.9570
+1.0000               |  0.9570 |   1.0000 | 0.9570 | 0.9570
+2.0000               |  0.9570 |   1.0000 | 0.9570 | 0.9570
+5.0000               |  0.9570 |   1.0000 | 0.9570 | 0.9570
+10.0000              |  0.9570 |   1.0000 | 0.9570 | 0.9570
+20.0000              |  0.9570 |   1.0000 | 0.9570 | 0.9570
+50.0000              |  0.9570 |   1.0000 | 0.9570 | 0.9570
+100.0000             |  0.9570 |   1.0000 | 0.9570 | 0.9570
+200.0000             |  0.9570 |   1.0000 | 0.9570 | 0.9570
+500.0000             |  0.9570 |   1.0000 | 0.9570 | 0.9570
+1000.0000            |  0.9570 |   1.0000 | 0.9570 | 0.9570
+2000.0000            |  0.9570 |   1.0000 | 0.9570 | 0.9570
+
+Spearman correlation (Accuracy vs Softmax sharpness β): ρ = +nan, p = nan
+
+✓ Results saved to: results/convergence/full_suite/prediction/prediction_beta_results.json
+================================================================================
+
+
+================================================================================
+ALL TESTS COMPLETE
+================================================================================
+✓ Completed 7 experiment(s)
+  - Calibration: 5 test(s) → results/convergence/full_suite/calibration
+  - Prediction:  2 test(s) → results/convergence/full_suite/prediction
+✓ Combined results: results/convergence/full_suite/all_results.json
+
+Generating calibration plots...
+
+Generating prediction plots...
+================================================================================

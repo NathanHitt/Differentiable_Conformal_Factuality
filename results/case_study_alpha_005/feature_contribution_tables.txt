@@ -1,0 +1,91 @@
+================================================================================
+FEATURE CONTRIBUTION ANALYSIS
+================================================================================
+
+Model weights averaged across 20 folds
+Examples: 186 (Type 1) and 190 (Type 2)
+
+
+================================================================================
+EXAMPLE 186 - Claim 8 (TRUE, low freq, learned RETAINS)
+================================================================================
+
+Claim: Rearranging gives 0 = -4bc + 4c^2 + 4c....
+Ground Truth: TRUE
+Frequency Score: 0.0000
+Learned Score: 5.2245
+
+────────────────────────────────────────────────────────────────────────────────
+Feature                      Value     Weight Contribution
+────────────────────────────────────────────────────────────────────────────────
+claim index                   8.00     0.0743      +0.5943
+reachability                  3.00     0.1306      +0.3917
+in_degree                     2.00     0.0916      +0.1832
+out_degree                    1.00     0.1182      +0.1182
+quadratic equations           1.00     0.1040      +0.1040
+coherent to ancestors         1.00     0.0705      +0.0705
+problem relevance             1.00     0.0668      +0.0668
+uses problem data             0.50     0.0816      +0.0408
+closeness                     0.31     0.0746      +0.0228
+betweenness                   0.22     0.1009      +0.0220
+────────────────────────────────────────────────────────────────────────────────
+Total (approx.)                                    +1.6258
+────────────────────────────────────────────────────────────────────────────────
+
+
+================================================================================
+EXAMPLE 190 - Claim 2 (FALSE, high freq, learned REJECTS)
+================================================================================
+
+Claim: The integer represented by the input is greater than 0....
+Ground Truth: FALSE
+Frequency Score: 5.0000
+Learned Score: 1.2817
+
+────────────────────────────────────────────────────────────────────────────────
+Feature                      Value     Weight Contribution
+────────────────────────────────────────────────────────────────────────────────
+frequency-score               5.00     0.0519      +0.2595
+claim index                   2.00     0.0743      +0.1486
+is_source                     1.00    -0.0924      -0.0924
+in_degree                     1.00     0.0916      +0.0916
+word problems                 1.00     0.0720      +0.0720
+coherent to ancestors         1.00     0.0705      +0.0705
+closeness                     0.22     0.0746      +0.0166
+pagerank                      0.13     0.0756      +0.0099
+inference gap size            0.00     0.0254      +0.0000
+has missing dependenci        0.00     0.0154      +0.0000
+────────────────────────────────────────────────────────────────────────────────
+Total (approx.)                                    +0.5763
+────────────────────────────────────────────────────────────────────────────────
+
+
+================================================================================
+KEY INSIGHTS
+================================================================================
+
+1. Example 186 (TRUE claim, freq=0.00):
+   - Hard baseline: REJECTS (low frequency)
+   - Learned model: RETAINS (score=5.22)
+   - Top positive features:
+     • claim index: +0.594
+     • reachability: +0.392
+     • in degree: +0.183
+
+2. Example 190 (FALSE claim, freq=5.00):
+   - Hard baseline: INCLUDES (high frequency)
+   - Learned model: REJECTS (score=1.28)
+   - Top negative features (lowering score):
+     • is source: -0.092
+     • inference gap size: 0.000
+     • has missing dependencies: 0.000
+
+3. Conclusion:
+   The learned model integrates frequency with graph structure features
+   (PageRank, degree centrality, depth) to make more nuanced predictions.
+   This allows it to retain rare but important claims and reject common
+   but superfluous claims that frequency alone would misclassify.
+
+================================================================================
+ANALYSIS COMPLETE
+================================================================================
