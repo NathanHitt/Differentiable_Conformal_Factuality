@@ -1,0 +1,2 @@
+alpha,target_coverage,hard_coverage,hard_claims,baseline_coverage,baseline_claims,improvement
+0.05,0.95,1.0,0.0,0.9473,1.0082,-1.0082

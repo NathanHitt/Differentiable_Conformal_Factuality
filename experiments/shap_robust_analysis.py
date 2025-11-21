@@ -395,6 +395,26 @@ def aggregate_shap_across_splits_and_alphas(
 
     print(f"✓ Saved summary to {output_path / 'summary.json'}")
 
+    # Save all plotting data as JSON for replotting without retraining
+    plot_data = {
+        'metadata': {
+            'alphas': alphas,
+            'n_splits': n_splits,
+            'n_models': len(all_shap_values),
+            'n_claims': len(features),
+        },
+        'feature_names': feature_names,
+        'mean_importance': mean_shap.tolist(),
+        'std_importance': std_shap.tolist(),
+        'sampled_shap_values': sampled_shap_padded.tolist(),
+        'sampled_feature_values': sampled_features_padded.tolist()
+    }
+
+    with open(output_path / 'plot_data.json', 'w') as f:
+        json.dump(plot_data, f)
+
+    print(f"✓ Saved plot data to {output_path / 'plot_data.json'}")
+
     # Print rankings
     print("\n" + "="*80)
     print("FEATURE IMPORTANCE RANKING")
@@ -410,23 +430,45 @@ def plot_feature_importance_with_error(
     feature_names: List[str],
     output_path: Path
 ):
-    """Plot feature importance with error bars."""
+    """
+    Plot feature importance with error bars.
+    Optimized for 2-column ICML format (~3.25" column width).
+    Feature names placed at end of bars to avoid compression.
+    """
     # Sort by importance
     sorted_indices = np.argsort(mean_importance)[::-1]
     sorted_names = [feature_names[i] for i in sorted_indices]
     sorted_means = mean_importance[sorted_indices]
     sorted_stds = std_importance[sorted_indices]
 
-    # Plot
-    fig, ax = plt.subplots(figsize=(10, 6))
+    # Plot - optimized for 2-column format
+    # More compact height since labels are on bars
+    n_features = len(sorted_names)
+    fig_height = max(5, n_features * 0.22)  # Slightly less per feature
+    fig, ax = plt.subplots(figsize=(5, fig_height))
 
     y_pos = np.arange(len(sorted_names))
-    ax.barh(y_pos, sorted_means, xerr=sorted_stds, color='steelblue', alpha=0.7, capsize=3)
+    bars = ax.barh(y_pos, sorted_means, xerr=sorted_stds, color='steelblue', alpha=0.7,
+            capsize=2, height=0.7, ecolor='darkblue', error_kw={'linewidth': 1.2})
+
+    # Remove y-axis tick labels (we'll put names on bars)
     ax.set_yticks(y_pos)
-    ax.set_yticklabels(sorted_names)
+    ax.set_yticklabels(['' for _ in sorted_names])
     ax.invert_yaxis()
-    ax.set_xlabel('Mean |SHAP Value|', fontsize=12)
-    ax.grid(axis='x', alpha=0.3)
+
+    # Add feature names at the end of each bar
+    max_val = max(sorted_means + sorted_stds) if len(sorted_stds) > 0 else max(sorted_means)
+    for i, (name, mean_val, std_val) in enumerate(zip(sorted_names, sorted_means, sorted_stds)):
+        # Place text just after the error bar
+        text_x = mean_val + std_val + max_val * 0.02
+        ax.text(text_x, i, name, va='center', ha='left', fontsize=9)
+
+    # Extend x-axis to make room for labels
+    ax.set_xlim(0, max_val * 1.6)
+
+    ax.set_xlabel('Mean |SHAP Value|', fontsize=14, fontweight='bold')
+    ax.tick_params(axis='x', which='major', labelsize=11)
+    ax.grid(axis='x', alpha=0.3, linestyle='--')
 
     plt.tight_layout()
     plt.savefig(output_path / 'feature_importance_robust.pdf', dpi=300, bbox_inches='tight')
@@ -434,6 +476,49 @@ def plot_feature_importance_with_error(
     plt.close()
 
     print(f"✓ Saved feature importance plot with error bars")
+
+
+def load_and_plot_from_json(plot_data_path: str, output_path: Path):
+    """
+    Load plot data from JSON and regenerate plots without retraining.
+
+    Args:
+        plot_data_path: Path to plot_data.json
+        output_path: Where to save regenerated plots
+    """
+    output_path.mkdir(parents=True, exist_ok=True)
+
+    print("="*80)
+    print("LOADING PLOT DATA FROM JSON")
+    print("="*80)
+    print(f"Loading: {plot_data_path}")
+
+    with open(plot_data_path, 'r') as f:
+        plot_data = json.load(f)
+
+    # Extract data
+    feature_names = plot_data['feature_names']
+    mean_importance = np.array(plot_data['mean_importance'])
+    std_importance = np.array(plot_data['std_importance'])
+    sampled_shap_values = np.array(plot_data['sampled_shap_values'])
+    sampled_feature_values = np.array(plot_data['sampled_feature_values'])
+
+    # Print metadata
+    metadata = plot_data['metadata']
+    print(f"Alphas: {metadata['alphas']}")
+    print(f"Splits: {metadata['n_splits']}")
+    print(f"Models: {metadata['n_models']}")
+    print(f"Features: {len(feature_names)}")
+
+    # Generate plots
+    print("\n" + "="*80)
+    print("GENERATING PLOTS")
+    print("="*80)
+
+    plot_feature_importance_with_error(mean_importance, std_importance, feature_names, output_path)
+    plot_beeswarm_aggregated(sampled_shap_values, sampled_feature_values, feature_names, output_path)
+
+    print(f"\n✓ Plots saved to {output_path}")
 
 
 def plot_beeswarm_aggregated(
@@ -447,6 +532,7 @@ def plot_beeswarm_aggregated(
 
     For beeswarm with error representation, we use the sampled SHAP values
     which naturally show variance through the spread of points.
+    Wider format with feature key in bottom right.
 
     Args:
         shap_values: [n_samples, n_features] SHAP values
@@ -458,7 +544,10 @@ def plot_beeswarm_aggregated(
     mean_abs_shap = np.abs(shap_values).mean(axis=0)
     sorted_indices = np.argsort(mean_abs_shap)
 
-    fig, ax = plt.subplots(figsize=(10, 8))
+    # Half width for 2-column format, compact height
+    n_features = len(feature_names)
+    fig_height = max(5, n_features * 0.18)  # Compact vertical spacing
+    fig, ax = plt.subplots(figsize=(5.5, fig_height))  # 10% wider for column format
 
     # Plot each feature
     for i, feat_idx in enumerate(sorted_indices):
@@ -476,7 +565,7 @@ def plot_beeswarm_aggregated(
         # Add jitter for visualization
         np.random.seed(42)
         y_pos = np.ones_like(shap_vals) * i
-        y_pos += np.random.randn(len(y_pos)) * 0.2
+        y_pos += np.random.randn(len(y_pos)) * 0.15  # Slightly less jitter
 
         # Color by FEATURE VALUE (normalized per feature)
         # Normalize to [0, 1] for colormap
@@ -486,17 +575,35 @@ def plot_beeswarm_aggregated(
             colors = np.ones_like(feat_vals) * 0.5  # Neutral color if all values are the same
 
         scatter = ax.scatter(shap_vals, y_pos, c=colors, cmap='coolwarm',
-                            alpha=0.6, s=20, edgecolors='none', vmin=0, vmax=1)
+                            alpha=0.6, s=12, edgecolors='none', vmin=0, vmax=1)
 
+    # Remove y-axis tick labels (we'll add overlayed names instead)
     ax.set_yticks(range(len(feature_names)))
-    ax.set_yticklabels([feature_names[i] for i in sorted_indices])
-    ax.set_xlabel('SHAP value (impact on model output)', fontsize=12)
+    ax.set_yticklabels(['' for _ in feature_names])
+
+    ax.set_xlabel('SHAP value (impact on model output)', fontsize=12, fontweight='bold')
+    ax.tick_params(axis='x', which='major', labelsize=10, direction='in')
+    ax.tick_params(axis='y', which='major', direction='in')
     ax.axvline(0, color='black', linestyle='--', linewidth=0.8, alpha=0.5)
-    ax.grid(axis='x', alpha=0.3)
+    ax.grid(axis='x', alpha=0.3, linestyle='--')
 
     # Add colorbar with correct label
     cbar = plt.colorbar(scatter, ax=ax)
-    cbar.set_label('Feature value', fontsize=10, rotation=270, labelpad=20)
+    cbar.set_label('Feature value', fontsize=11, fontweight='bold', rotation=270, labelpad=20)
+    cbar.ax.tick_params(labelsize=9)
+
+    # Add feature names aligned with their corresponding y-axis ticks
+    # Names are semi-translucent for readability while not obscuring data
+    sorted_names = [feature_names[i] for i in sorted_indices]
+    for i, name in enumerate(sorted_names):
+        ax.text(0.02, i, name, transform=ax.get_yaxis_transform(),
+                fontsize=7, verticalalignment='center', horizontalalignment='left',
+                fontfamily='monospace', alpha=0.75,
+                bbox=dict(boxstyle='round,pad=0.2', facecolor='white', alpha=0.4,
+                         edgecolor='none'))
+
+    # Add padding at bottom and top to prevent labels from overlapping axes
+    ax.set_ylim(-0.8, len(feature_names) - 0.2)
 
     plt.tight_layout()
     plt.savefig(output_path / 'shap_beeswarm_robust.pdf', dpi=300, bbox_inches='tight')
@@ -508,15 +615,27 @@ def plot_beeswarm_aggregated(
 
 def main():
     parser = argparse.ArgumentParser(description="Robust SHAP analysis across alphas and splits")
-    parser.add_argument('--results', required=True, help="Path to optimization results JSON")
-    parser.add_argument('--config', required=True, help="Path to config JSON")
+    parser.add_argument('--results', help="Path to optimization results JSON")
+    parser.add_argument('--config', help="Path to config JSON")
     parser.add_argument('--dataset', help="Path to dataset JSON (if not provided, inferred from config)")
     parser.add_argument('--alphas', nargs='+', type=float, default=[0.04, 0.05, 0.06, 0.07, 0.08, 0.09, 0.1],
                         help="List of alpha values to aggregate over")
     parser.add_argument('--n-splits', type=int, default=5, help="Number of train/val splits per alpha")
     parser.add_argument('--output', required=True, help="Output directory")
+    parser.add_argument('--plot-only', help="Path to plot_data.json to regenerate plots without retraining")
 
     args = parser.parse_args()
+
+    output_path = Path(args.output)
+
+    # If --plot-only is provided, just load and plot from JSON
+    if args.plot_only:
+        load_and_plot_from_json(args.plot_only, output_path)
+        return
+
+    # Otherwise, need results and config for full run
+    if not args.results or not args.config:
+        parser.error("--results and --config are required unless using --plot-only")
 
     # Infer dataset path if not provided
     if args.dataset is None:
@@ -525,8 +644,6 @@ def main():
         args.dataset = config.get('dataset_path')
         if args.dataset is None:
             raise ValueError("Dataset path not found in config and not provided via --dataset")
-
-    output_path = Path(args.output)
 
     aggregate_shap_across_splits_and_alphas(
         results_path=args.results,

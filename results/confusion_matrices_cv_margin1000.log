@@ -1,0 +1,218 @@
+================================================================================
+CLEAN 20-FOLD CV CONFUSION MATRIX ANALYSIS
+================================================================================
+
+Alpha levels: [0.01, 0.02, 0.03, 0.04, 0.05, 0.06, 0.07, 0.08, 0.09, 0.1]
+Number of folds: 20
+
+Hyperparameters (from convergence ablation):
+  C: 6.0
+  beta_mix: 0.5
+  temp: 0.01
+  beta: 1.0
+  cutoff_temp: 0.001
+  squash_temp: 0.001
+  gamma: 1.0
+  lambda_: 1.0
+  violation_mode: exponential
+  margin: 1000.0
+  lr: 0.015
+  cal_ratio: 0.5
+
+Loading dataset...
+✓ Loaded 202 examples
+✓ Feature columns: ['frequency-score']
+
+================================================================================
+RUNNING 20-FOLD CROSS-VALIDATION
+================================================================================
+
+================================================================================
+ALPHA = 0.01
+================================================================================
+  Fold 5/20...
+  Fold 10/20...
+  Fold 15/20...
+  Fold 20/20...
+
+  τ_soft=326.1563, τ_hard=-1000.0000
+  Agreement Matrix (Soft vs Hard):
+    TP (both include)=   0  FP (soft yes, hard no)=   0
+    FN (soft no, hard yes)=   0  TN (both exclude)=4541
+    Agreement: 100.0%
+
+================================================================================
+ALPHA = 0.02
+================================================================================
+  Fold 5/20...
+  Fold 10/20...
+  Fold 15/20...
+  Fold 20/20...
+
+  τ_soft=326.1562, τ_hard=1.0000
+  Agreement Matrix (Soft vs Hard):
+    TP (both include)=   0  FP (soft yes, hard no)=   0
+    FN (soft no, hard yes)=1529  TN (both exclude)=3012
+    Agreement: 66.3%
+
+================================================================================
+ALPHA = 0.03
+================================================================================
+  Fold 5/20...
+  Fold 10/20...
+  Fold 15/20...
+  Fold 20/20...
+
+  τ_soft=326.1562, τ_hard=1.0000
+  Agreement Matrix (Soft vs Hard):
+    TP (both include)=   0  FP (soft yes, hard no)=   0
+    FN (soft no, hard yes)=1645  TN (both exclude)=2896
+    Agreement: 63.8%
+
+================================================================================
+ALPHA = 0.04
+================================================================================
+  Fold 5/20...
+  Fold 10/20...
+  Fold 15/20...
+  Fold 20/20...
+
+  τ_soft=326.1562, τ_hard=1.0000
+  Agreement Matrix (Soft vs Hard):
+    TP (both include)=   0  FP (soft yes, hard no)=   0
+    FN (soft no, hard yes)=1645  TN (both exclude)=2896
+    Agreement: 63.8%
+
+================================================================================
+ALPHA = 0.05
+================================================================================
+  Fold 5/20...
+  Fold 10/20...
+  Fold 15/20...
+  Fold 20/20...
+
+  τ_soft=326.1562, τ_hard=1.0000
+  Agreement Matrix (Soft vs Hard):
+    TP (both include)=   0  FP (soft yes, hard no)=   0
+    FN (soft no, hard yes)=1749  TN (both exclude)=2792
+    Agreement: 61.5%
+
+================================================================================
+ALPHA = 0.06
+================================================================================
+  Fold 5/20...
+  Fold 10/20...
+  Fold 15/20...
+  Fold 20/20...
+
+  τ_soft=326.1385, τ_hard=1.0000
+  Agreement Matrix (Soft vs Hard):
+    TP (both include)=   0  FP (soft yes, hard no)=   0
+    FN (soft no, hard yes)=1929  TN (both exclude)=2612
+    Agreement: 57.5%
+
+================================================================================
+ALPHA = 0.07
+================================================================================
+  Fold 5/20...
+  Fold 10/20...
+  Fold 15/20...
+  Fold 20/20...
+
+  τ_soft=326.1385, τ_hard=1.0000
+  Agreement Matrix (Soft vs Hard):
+    TP (both include)=   0  FP (soft yes, hard no)=   0
+    FN (soft no, hard yes)=1929  TN (both exclude)=2612
+    Agreement: 57.5%
+
+================================================================================
+ALPHA = 0.08
+================================================================================
+  Fold 5/20...
+  Fold 10/20...
+  Fold 15/20...
+  Fold 20/20...
+
+  τ_soft=325.1739, τ_hard=1.5000
+  Agreement Matrix (Soft vs Hard):
+    TP (both include)=   0  FP (soft yes, hard no)=   0
+    FN (soft no, hard yes)=2209  TN (both exclude)=2332
+    Agreement: 51.4%
+
+================================================================================
+ALPHA = 0.09
+================================================================================
+  Fold 5/20...
+  Fold 10/20...
+  Fold 15/20...
+  Fold 20/20...
+
+  τ_soft=325.1562, τ_hard=2.0000
+  Agreement Matrix (Soft vs Hard):
+    TP (both include)=   0  FP (soft yes, hard no)=   0
+    FN (soft no, hard yes)=2631  TN (both exclude)=1910
+    Agreement: 42.1%
+
+================================================================================
+ALPHA = 0.10
+================================================================================
+  Fold 5/20...
+  Fold 10/20...
+  Fold 15/20...
+  Fold 20/20...
+
+  τ_soft=325.1562, τ_hard=2.0000
+  Agreement Matrix (Soft vs Hard):
+    TP (both include)=   0  FP (soft yes, hard no)=   0
+    FN (soft no, hard yes)=2902  TN (both exclude)=1639
+    Agreement: 36.1%
+
+================================================================================
+GENERATING LATEX TABLE
+================================================================================
+
+✓ Saved LaTeX table to: results/confusion_matrices_cv/confusion_matrices_table.tex
+
+================================================================================
+LATEX TABLE
+================================================================================
+\begin{table}[t]
+\centering
+\caption{Soft vs Hard prediction agreement across miscov erage levels.
+TP: both include, FP: soft includes/hard excludes, FN: soft excludes/hard includes, TN: both exclude.}
+\label{tab:soft_hard_agreement}
+\begin{tabular}{c|rrrr|c}
+\toprule
+$\alpha$ & TP & FP & FN & TN & Agreement \\
+\midrule
+0.01 &    0 &   0 &   0 & 4541 & 100.0% \\
+0.02 &    0 &   0 & 1529 & 3012 & 66.3% \\
+0.03 &    0 &   0 & 1645 & 2896 & 63.8% \\
+0.04 &    0 &   0 & 1645 & 2896 & 63.8% \\
+0.05 &    0 &   0 & 1749 & 2792 & 61.5% \\
+0.06 &    0 &   0 & 1929 & 2612 & 57.5% \\
+0.07 &    0 &   0 & 1929 & 2612 & 57.5% \\
+0.08 &    0 &   0 & 2209 & 2332 & 51.4% \\
+0.09 &    0 &   0 & 2631 & 1910 & 42.1% \\
+0.10 &    0 &   0 & 2902 & 1639 & 36.1% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+✓ Saved full results to: results/confusion_matrices_cv/confusion_matrices_results.json
+
+================================================================================
+ANALYSIS COMPLETE
+================================================================================
+
+Results saved to: results/confusion_matrices_cv
+
+Hyperparameters used (from convergence ablation):
+  temp (t_z): 0.01 - Soft keep temperature
+  beta: 1.0 - Quantile temperature (→ ∞ for hard quantile)
+  cutoff_temp (t_p): 0.001 - Prediction cutoff temperature
+  squash_temp (t_s): 0.001 - Violation squashing temperature
+  lambda_: 1.0 - Violation penalty weight
+  gamma: 1.0 - Ancestor coherence weight
+  margin: 1000.0 - Tau grid margin
+================================================================================

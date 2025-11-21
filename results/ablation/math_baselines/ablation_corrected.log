@@ -1,0 +1,269 @@
+================================================================================
+ABLATION STUDY: MATH Dataset Baseline Comparison
+================================================================================
+
+Dataset: data/MATH_generated_annotations_with_nx_features.json
+Learned results: results/math/optimization_results_all_graph.json
+Alpha values: [0.01, 0.02, 0.03, 0.04, 0.05, 0.06, 0.07, 0.08, 0.09, 0.1]
+
+Methods:
+  1. Learned Model (differentiable conformal factuality)
+  2. NX Reachability (hard conformal, nx_reachability only)
+  3. Claim Index (hard conformal, claim_index only)
+  4. Frequency Score (hard conformal, frequency-score only)
+
+For each baseline method, we sweep beta_mix ∈ [0.0, 0.2, 0.4, 0.6, 0.8, 1.0]
+and select the value that maximizes avg true claims retained while maintaining coverage.
+
+================================================================================
+Alpha = 0.01
+================================================================================
+
+Learned Model: coverage=1.000, claims_retained=0.00
+
+Evaluating NX Reachability...
+
+  Sweeping beta_mix for nx_reachability:
+  Beta sweep:   0%|          | 0/6 [00:00<?, ?it/s]  Beta sweep:  17%|█▋        | 1/6 [00:00<00:04,  1.00it/s]  Beta sweep:  33%|███▎      | 2/6 [00:02<00:04,  1.00s/it]  Beta sweep:  50%|█████     | 3/6 [00:03<00:03,  1.01s/it]  Beta sweep:  67%|██████▋   | 4/6 [00:04<00:02,  1.01s/it]  Beta sweep:  83%|████████▎ | 5/6 [00:05<00:01,  1.00s/it]  Beta sweep: 100%|██████████| 6/6 [00:05<00:00,  1.09it/s]  Beta sweep: 100%|██████████| 6/6 [00:05<00:00,  1.04it/s]
+    Optimal beta_mix=0.60, coverage=0.995, claims_retained=0.51
+
+Evaluating Claim Index...
+
+  Sweeping beta_mix for claim_index:
+  Beta sweep:   0%|          | 0/6 [00:00<?, ?it/s]  Beta sweep:  17%|█▋        | 1/6 [00:00<00:03,  1.38it/s]  Beta sweep:  33%|███▎      | 2/6 [00:01<00:02,  1.37it/s]  Beta sweep:  50%|█████     | 3/6 [00:02<00:02,  1.36it/s]  Beta sweep:  67%|██████▋   | 4/6 [00:02<00:01,  1.38it/s]  Beta sweep:  83%|████████▎ | 5/6 [00:03<00:00,  1.37it/s]  Beta sweep: 100%|██████████| 6/6 [00:04<00:00,  1.47it/s]  Beta sweep: 100%|██████████| 6/6 [00:04<00:00,  1.42it/s]
+    Optimal beta_mix=1.00, coverage=0.995, claims_retained=0.58
+
+Evaluating Frequency Score...
+
+  Sweeping beta_mix for frequency-score:
+  Beta sweep:   0%|          | 0/6 [00:00<?, ?it/s]  Beta sweep:  17%|█▋        | 1/6 [00:00<00:04,  1.11it/s]  Beta sweep:  33%|███▎      | 2/6 [00:01<00:02,  1.70it/s]  Beta sweep:  50%|█████     | 3/6 [00:01<00:01,  2.06it/s]  Beta sweep:  67%|██████▋   | 4/6 [00:01<00:00,  2.31it/s]  Beta sweep:  83%|████████▎ | 5/6 [00:02<00:00,  2.47it/s]  Beta sweep: 100%|██████████| 6/6 [00:02<00:00,  2.60it/s]  Beta sweep: 100%|██████████| 6/6 [00:02<00:00,  2.23it/s]
+    Optimal beta_mix=1.00, coverage=0.995, claims_retained=0.62
+
+================================================================================
+Alpha = 0.02
+================================================================================
+
+Learned Model: coverage=1.000, claims_retained=0.00
+
+Evaluating NX Reachability...
+
+  Sweeping beta_mix for nx_reachability:
+  Beta sweep:   0%|          | 0/6 [00:00<?, ?it/s]  Beta sweep:  17%|█▋        | 1/6 [00:01<00:05,  1.13s/it]  Beta sweep:  33%|███▎      | 2/6 [00:02<00:04,  1.10s/it]  Beta sweep:  50%|█████     | 3/6 [00:03<00:03,  1.05s/it]  Beta sweep:  67%|██████▋   | 4/6 [00:04<00:02,  1.03s/it]  Beta sweep:  83%|████████▎ | 5/6 [00:05<00:01,  1.01s/it]  Beta sweep: 100%|██████████| 6/6 [00:05<00:00,  1.09it/s]  Beta sweep: 100%|██████████| 6/6 [00:05<00:00,  1.02it/s]
+    Optimal beta_mix=0.40, coverage=0.985, claims_retained=1.21
+
+Evaluating Claim Index...
+
+  Sweeping beta_mix for claim_index:
+  Beta sweep:   0%|          | 0/6 [00:00<?, ?it/s]  Beta sweep:  17%|█▋        | 1/6 [00:00<00:03,  1.36it/s]  Beta sweep:  33%|███▎      | 2/6 [00:01<00:02,  1.37it/s]  Beta sweep:  50%|█████     | 3/6 [00:02<00:02,  1.36it/s]  Beta sweep:  67%|██████▋   | 4/6 [00:02<00:01,  1.36it/s]  Beta sweep:  83%|████████▎ | 5/6 [00:03<00:00,  1.34it/s]  Beta sweep: 100%|██████████| 6/6 [00:04<00:00,  1.43it/s]  Beta sweep: 100%|██████████| 6/6 [00:04<00:00,  1.39it/s]
+    Optimal beta_mix=1.00, coverage=0.985, claims_retained=1.17
+
+Evaluating Frequency Score...
+
+  Sweeping beta_mix for frequency-score:
+  Beta sweep:   0%|          | 0/6 [00:00<?, ?it/s]  Beta sweep:  17%|█▋        | 1/6 [00:00<00:01,  2.90it/s]  Beta sweep:  33%|███▎      | 2/6 [00:00<00:01,  2.83it/s]  Beta sweep:  50%|█████     | 3/6 [00:01<00:01,  2.43it/s]  Beta sweep:  67%|██████▋   | 4/6 [00:01<00:00,  2.56it/s]  Beta sweep:  83%|████████▎ | 5/6 [00:01<00:00,  2.61it/s]  Beta sweep: 100%|██████████| 6/6 [00:02<00:00,  2.71it/s]  Beta sweep: 100%|██████████| 6/6 [00:02<00:00,  2.66it/s]
+    Optimal beta_mix=0.80, coverage=0.985, claims_retained=1.32
+
+================================================================================
+Alpha = 0.03
+================================================================================
+
+Learned Model: coverage=1.000, claims_retained=0.00
+
+Evaluating NX Reachability...
+
+  Sweeping beta_mix for nx_reachability:
+  Beta sweep:   0%|          | 0/6 [00:00<?, ?it/s]  Beta sweep:  17%|█▋        | 1/6 [00:01<00:05,  1.06s/it]  Beta sweep:  33%|███▎      | 2/6 [00:02<00:04,  1.03s/it]  Beta sweep:  50%|█████     | 3/6 [00:03<00:03,  1.02s/it]  Beta sweep:  67%|██████▋   | 4/6 [00:04<00:02,  1.02s/it]  Beta sweep:  83%|████████▎ | 5/6 [00:05<00:01,  1.01s/it]  Beta sweep: 100%|██████████| 6/6 [00:05<00:00,  1.09it/s]  Beta sweep: 100%|██████████| 6/6 [00:05<00:00,  1.03it/s]
+    Optimal beta_mix=0.60, coverage=0.975, claims_retained=1.65
+
+Evaluating Claim Index...
+
+  Sweeping beta_mix for claim_index:
+  Beta sweep:   0%|          | 0/6 [00:00<?, ?it/s]  Beta sweep:  17%|█▋        | 1/6 [00:00<00:03,  1.35it/s]  Beta sweep:  33%|███▎      | 2/6 [00:01<00:03,  1.30it/s]  Beta sweep:  50%|█████     | 3/6 [00:02<00:02,  1.30it/s]  Beta sweep:  67%|██████▋   | 4/6 [00:03<00:01,  1.30it/s]  Beta sweep:  83%|████████▎ | 5/6 [00:03<00:00,  1.29it/s]  Beta sweep: 100%|██████████| 6/6 [00:04<00:00,  1.38it/s]  Beta sweep: 100%|██████████| 6/6 [00:04<00:00,  1.34it/s]
+    Optimal beta_mix=0.80, coverage=0.975, claims_retained=1.73
+
+Evaluating Frequency Score...
+
+  Sweeping beta_mix for frequency-score:
+  Beta sweep:   0%|          | 0/6 [00:00<?, ?it/s]  Beta sweep:  17%|█▋        | 1/6 [00:00<00:01,  2.73it/s]  Beta sweep:  33%|███▎      | 2/6 [00:00<00:01,  2.64it/s]  Beta sweep:  50%|█████     | 3/6 [00:01<00:01,  2.57it/s]  Beta sweep:  67%|██████▋   | 4/6 [00:01<00:00,  2.61it/s]  Beta sweep:  83%|████████▎ | 5/6 [00:01<00:00,  2.64it/s]  Beta sweep: 100%|██████████| 6/6 [00:02<00:00,  2.68it/s]  Beta sweep: 100%|██████████| 6/6 [00:02<00:00,  2.65it/s]
+    Optimal beta_mix=0.80, coverage=0.975, claims_retained=1.36
+
+================================================================================
+Alpha = 0.04
+================================================================================
+
+Learned Model: coverage=0.956, claims_retained=1.91
+
+Evaluating NX Reachability...
+
+  Sweeping beta_mix for nx_reachability:
+  Beta sweep:   0%|          | 0/6 [00:00<?, ?it/s]  Beta sweep:  17%|█▋        | 1/6 [00:01<00:05,  1.06s/it]  Beta sweep:  33%|███▎      | 2/6 [00:02<00:04,  1.04s/it]  Beta sweep:  50%|█████     | 3/6 [00:03<00:03,  1.04s/it]  Beta sweep:  67%|██████▋   | 4/6 [00:04<00:02,  1.03s/it]  Beta sweep:  83%|████████▎ | 5/6 [00:05<00:01,  1.03s/it]  Beta sweep: 100%|██████████| 6/6 [00:05<00:00,  1.06it/s]  Beta sweep: 100%|██████████| 6/6 [00:05<00:00,  1.01it/s]
+    Optimal beta_mix=0.40, coverage=0.965, claims_retained=2.47
+
+Evaluating Claim Index...
+
+  Sweeping beta_mix for claim_index:
+  Beta sweep:   0%|          | 0/6 [00:00<?, ?it/s]  Beta sweep:  17%|█▋        | 1/6 [00:00<00:03,  1.38it/s]  Beta sweep:  33%|███▎      | 2/6 [00:01<00:02,  1.38it/s]  Beta sweep:  50%|█████     | 3/6 [00:02<00:02,  1.38it/s]  Beta sweep:  67%|██████▋   | 4/6 [00:02<00:01,  1.38it/s]  Beta sweep:  83%|████████▎ | 5/6 [00:04<00:00,  1.11it/s]  Beta sweep: 100%|██████████| 6/6 [00:04<00:00,  1.25it/s]  Beta sweep: 100%|██████████| 6/6 [00:04<00:00,  1.27it/s]
+    Optimal beta_mix=0.40, coverage=0.965, claims_retained=2.57
+
+Evaluating Frequency Score...
+
+  Sweeping beta_mix for frequency-score:
+  Beta sweep:   0%|          | 0/6 [00:00<?, ?it/s]  Beta sweep:  17%|█▋        | 1/6 [00:00<00:01,  2.83it/s]  Beta sweep:  33%|███▎      | 2/6 [00:00<00:01,  2.81it/s]  Beta sweep:  50%|█████     | 3/6 [00:01<00:01,  2.81it/s]  Beta sweep:  67%|██████▋   | 4/6 [00:01<00:00,  2.82it/s]  Beta sweep:  83%|████████▎ | 5/6 [00:01<00:00,  2.83it/s]  Beta sweep: 100%|██████████| 6/6 [00:02<00:00,  2.85it/s]  Beta sweep: 100%|██████████| 6/6 [00:02<00:00,  2.83it/s]
+    Optimal beta_mix=0.80, coverage=0.960, claims_retained=1.58
+
+================================================================================
+Alpha = 0.05
+================================================================================
+
+Learned Model: coverage=0.956, claims_retained=1.90
+
+Evaluating NX Reachability...
+
+  Sweeping beta_mix for nx_reachability:
+  Beta sweep:   0%|          | 0/6 [00:00<?, ?it/s]  Beta sweep:  17%|█▋        | 1/6 [00:01<00:05,  1.02s/it]  Beta sweep:  33%|███▎      | 2/6 [00:02<00:04,  1.01s/it]  Beta sweep:  50%|█████     | 3/6 [00:03<00:03,  1.01s/it]  Beta sweep:  67%|██████▋   | 4/6 [00:04<00:02,  1.00s/it]  Beta sweep:  83%|████████▎ | 5/6 [00:05<00:00,  1.00it/s]  Beta sweep: 100%|██████████| 6/6 [00:05<00:00,  1.10it/s]  Beta sweep: 100%|██████████| 6/6 [00:05<00:00,  1.04it/s]
+    Optimal beta_mix=0.40, coverage=0.955, claims_retained=2.83
+
+Evaluating Claim Index...
+
+  Sweeping beta_mix for claim_index:
+  Beta sweep:   0%|          | 0/6 [00:00<?, ?it/s]  Beta sweep:  17%|█▋        | 1/6 [00:00<00:03,  1.36it/s]  Beta sweep:  33%|███▎      | 2/6 [00:01<00:02,  1.37it/s]  Beta sweep:  50%|█████     | 3/6 [00:02<00:02,  1.37it/s]  Beta sweep:  67%|██████▋   | 4/6 [00:02<00:01,  1.38it/s]  Beta sweep:  83%|████████▎ | 5/6 [00:03<00:00,  1.37it/s]  Beta sweep: 100%|██████████| 6/6 [00:04<00:00,  1.46it/s]  Beta sweep: 100%|██████████| 6/6 [00:04<00:00,  1.41it/s]
+    Optimal beta_mix=0.40, coverage=0.955, claims_retained=2.72
+
+Evaluating Frequency Score...
+
+  Sweeping beta_mix for frequency-score:
+  Beta sweep:   0%|          | 0/6 [00:00<?, ?it/s]  Beta sweep:  17%|█▋        | 1/6 [00:00<00:01,  2.76it/s]  Beta sweep:  33%|███▎      | 2/6 [00:00<00:01,  2.72it/s]  Beta sweep:  50%|█████     | 3/6 [00:01<00:01,  2.76it/s]  Beta sweep:  67%|██████▋   | 4/6 [00:01<00:00,  2.78it/s]  Beta sweep:  83%|████████▎ | 5/6 [00:01<00:00,  2.79it/s]  Beta sweep: 100%|██████████| 6/6 [00:02<00:00,  2.79it/s]  Beta sweep: 100%|██████████| 6/6 [00:02<00:00,  2.77it/s]
+    Optimal beta_mix=0.80, coverage=0.955, claims_retained=1.89
+
+================================================================================
+Alpha = 0.06
+================================================================================
+
+Learned Model: coverage=0.956, claims_retained=1.79
+
+Evaluating NX Reachability...
+
+  Sweeping beta_mix for nx_reachability:
+  Beta sweep:   0%|          | 0/6 [00:00<?, ?it/s]  Beta sweep:  17%|█▋        | 1/6 [00:00<00:04,  1.02it/s]  Beta sweep:  33%|███▎      | 2/6 [00:01<00:03,  1.00it/s]  Beta sweep:  50%|█████     | 3/6 [00:02<00:03,  1.00s/it]  Beta sweep:  67%|██████▋   | 4/6 [00:03<00:02,  1.00s/it]  Beta sweep:  83%|████████▎ | 5/6 [00:04<00:00,  1.00it/s]  Beta sweep: 100%|██████████| 6/6 [00:05<00:00,  1.10it/s]  Beta sweep: 100%|██████████| 6/6 [00:05<00:00,  1.05it/s]
+    Optimal beta_mix=0.80, coverage=0.941, claims_retained=4.12
+
+Evaluating Claim Index...
+
+  Sweeping beta_mix for claim_index:
+  Beta sweep:   0%|          | 0/6 [00:00<?, ?it/s]  Beta sweep:  17%|█▋        | 1/6 [00:00<00:03,  1.37it/s]  Beta sweep:  33%|███▎      | 2/6 [00:01<00:02,  1.37it/s]  Beta sweep:  50%|█████     | 3/6 [00:02<00:02,  1.36it/s]  Beta sweep:  67%|██████▋   | 4/6 [00:02<00:01,  1.37it/s]  Beta sweep:  83%|████████▎ | 5/6 [00:03<00:00,  1.37it/s]  Beta sweep: 100%|██████████| 6/6 [00:04<00:00,  1.46it/s]  Beta sweep: 100%|██████████| 6/6 [00:04<00:00,  1.41it/s]
+    Optimal beta_mix=0.80, coverage=0.946, claims_retained=3.59
+
+Evaluating Frequency Score...
+
+  Sweeping beta_mix for frequency-score:
+  Beta sweep:   0%|          | 0/6 [00:00<?, ?it/s]  Beta sweep:  17%|█▋        | 1/6 [00:00<00:01,  2.85it/s]  Beta sweep:  33%|███▎      | 2/6 [00:00<00:01,  2.81it/s]  Beta sweep:  50%|█████     | 3/6 [00:01<00:01,  2.77it/s]  Beta sweep:  67%|██████▋   | 4/6 [00:01<00:00,  2.79it/s]  Beta sweep:  83%|████████▎ | 5/6 [00:01<00:00,  2.77it/s]  Beta sweep: 100%|██████████| 6/6 [00:02<00:00,  2.81it/s]  Beta sweep: 100%|██████████| 6/6 [00:02<00:00,  2.80it/s]
+    Optimal beta_mix=0.80, coverage=0.936, claims_retained=2.41
+
+================================================================================
+Alpha = 0.07
+================================================================================
+
+Learned Model: coverage=0.926, claims_retained=3.05
+
+Evaluating NX Reachability...
+
+  Sweeping beta_mix for nx_reachability:
+  Beta sweep:   0%|          | 0/6 [00:00<?, ?it/s]  Beta sweep:  17%|█▋        | 1/6 [00:00<00:04,  1.01it/s]  Beta sweep:  33%|███▎      | 2/6 [00:02<00:04,  1.00s/it]  Beta sweep:  50%|█████     | 3/6 [00:03<00:03,  1.00s/it]  Beta sweep:  67%|██████▋   | 4/6 [00:04<00:02,  1.00s/it]  Beta sweep:  83%|████████▎ | 5/6 [00:05<00:01,  1.01s/it]  Beta sweep: 100%|██████████| 6/6 [00:05<00:00,  1.09it/s]  Beta sweep: 100%|██████████| 6/6 [00:05<00:00,  1.04it/s]
+    Optimal beta_mix=0.80, coverage=0.936, claims_retained=4.28
+
+Evaluating Claim Index...
+
+  Sweeping beta_mix for claim_index:
+  Beta sweep:   0%|          | 0/6 [00:00<?, ?it/s]  Beta sweep:  17%|█▋        | 1/6 [00:00<00:03,  1.37it/s]  Beta sweep:  33%|███▎      | 2/6 [00:01<00:02,  1.34it/s]  Beta sweep:  50%|█████     | 3/6 [00:02<00:02,  1.35it/s]  Beta sweep:  67%|██████▋   | 4/6 [00:02<00:01,  1.35it/s]  Beta sweep:  83%|████████▎ | 5/6 [00:03<00:00,  1.34it/s]  Beta sweep: 100%|██████████| 6/6 [00:04<00:00,  1.44it/s]  Beta sweep: 100%|██████████| 6/6 [00:04<00:00,  1.39it/s]
+    Optimal beta_mix=0.80, coverage=0.931, claims_retained=3.67
+
+Evaluating Frequency Score...
+
+  Sweeping beta_mix for frequency-score:
+  Beta sweep:   0%|          | 0/6 [00:00<?, ?it/s]  Beta sweep:  17%|█▋        | 1/6 [00:00<00:01,  2.86it/s]  Beta sweep:  33%|███▎      | 2/6 [00:00<00:01,  2.82it/s]  Beta sweep:  50%|█████     | 3/6 [00:01<00:01,  2.82it/s]  Beta sweep:  67%|██████▋   | 4/6 [00:01<00:00,  2.82it/s]  Beta sweep:  83%|████████▎ | 5/6 [00:01<00:00,  2.83it/s]  Beta sweep: 100%|██████████| 6/6 [00:02<00:00,  2.86it/s]  Beta sweep: 100%|██████████| 6/6 [00:02<00:00,  2.84it/s]
+    Optimal beta_mix=0.80, coverage=0.936, claims_retained=3.42
+
+================================================================================
+Alpha = 0.08
+================================================================================
+
+Learned Model: coverage=0.924, claims_retained=2.91
+
+Evaluating NX Reachability...
+
+  Sweeping beta_mix for nx_reachability:
+  Beta sweep:   0%|          | 0/6 [00:00<?, ?it/s]  Beta sweep:  17%|█▋        | 1/6 [00:00<00:04,  1.02it/s]  Beta sweep:  33%|███▎      | 2/6 [00:02<00:04,  1.02s/it]  Beta sweep:  50%|█████     | 3/6 [00:03<00:03,  1.01s/it]  Beta sweep:  67%|██████▋   | 4/6 [00:04<00:02,  1.01s/it]  Beta sweep:  83%|████████▎ | 5/6 [00:05<00:00,  1.00it/s]  Beta sweep: 100%|██████████| 6/6 [00:05<00:00,  1.11it/s]  Beta sweep: 100%|██████████| 6/6 [00:05<00:00,  1.05it/s]
+    Optimal beta_mix=0.80, coverage=0.921, claims_retained=4.53
+
+Evaluating Claim Index...
+
+  Sweeping beta_mix for claim_index:
+  Beta sweep:   0%|          | 0/6 [00:00<?, ?it/s]  Beta sweep:  17%|█▋        | 1/6 [00:00<00:03,  1.39it/s]  Beta sweep:  33%|███▎      | 2/6 [00:01<00:02,  1.39it/s]  Beta sweep:  50%|█████     | 3/6 [00:02<00:02,  1.37it/s]  Beta sweep:  67%|██████▋   | 4/6 [00:02<00:01,  1.38it/s]  Beta sweep:  83%|████████▎ | 5/6 [00:03<00:00,  1.38it/s]  Beta sweep: 100%|██████████| 6/6 [00:04<00:00,  1.47it/s]  Beta sweep: 100%|██████████| 6/6 [00:04<00:00,  1.42it/s]
+    Optimal beta_mix=0.80, coverage=0.926, claims_retained=3.79
+
+Evaluating Frequency Score...
+
+  Sweeping beta_mix for frequency-score:
+  Beta sweep:   0%|          | 0/6 [00:00<?, ?it/s]  Beta sweep:  17%|█▋        | 1/6 [00:00<00:01,  2.88it/s]  Beta sweep:  33%|███▎      | 2/6 [00:00<00:01,  2.83it/s]  Beta sweep:  50%|█████     | 3/6 [00:01<00:01,  2.83it/s]  Beta sweep:  67%|██████▋   | 4/6 [00:01<00:00,  2.82it/s]  Beta sweep:  83%|████████▎ | 5/6 [00:01<00:00,  2.83it/s]  Beta sweep: 100%|██████████| 6/6 [00:02<00:00,  2.86it/s]  Beta sweep: 100%|██████████| 6/6 [00:02<00:00,  2.85it/s]
+    Optimal beta_mix=0.80, coverage=0.926, claims_retained=3.83
+
+================================================================================
+Alpha = 0.09
+================================================================================
+
+Learned Model: coverage=0.923, claims_retained=3.07
+
+Evaluating NX Reachability...
+
+  Sweeping beta_mix for nx_reachability:
+  Beta sweep:   0%|          | 0/6 [00:00<?, ?it/s]  Beta sweep:  17%|█▋        | 1/6 [00:00<00:04,  1.01it/s]  Beta sweep:  33%|███▎      | 2/6 [00:01<00:03,  1.00it/s]  Beta sweep:  50%|█████     | 3/6 [00:02<00:03,  1.00s/it]  Beta sweep:  67%|██████▋   | 4/6 [00:03<00:02,  1.00s/it]  Beta sweep:  83%|████████▎ | 5/6 [00:04<00:00,  1.00it/s]  Beta sweep: 100%|██████████| 6/6 [00:05<00:00,  1.10it/s]  Beta sweep: 100%|██████████| 6/6 [00:05<00:00,  1.05it/s]
+    Optimal beta_mix=0.80, coverage=0.916, claims_retained=4.63
+
+Evaluating Claim Index...
+
+  Sweeping beta_mix for claim_index:
+  Beta sweep:   0%|          | 0/6 [00:00<?, ?it/s]  Beta sweep:  17%|█▋        | 1/6 [00:00<00:03,  1.39it/s]  Beta sweep:  33%|███▎      | 2/6 [00:01<00:02,  1.38it/s]  Beta sweep:  50%|█████     | 3/6 [00:02<00:02,  1.37it/s]  Beta sweep:  67%|██████▋   | 4/6 [00:03<00:01,  1.30it/s]  Beta sweep:  83%|████████▎ | 5/6 [00:03<00:00,  1.32it/s]  Beta sweep: 100%|██████████| 6/6 [00:04<00:00,  1.43it/s]  Beta sweep: 100%|██████████| 6/6 [00:04<00:00,  1.38it/s]
+    Optimal beta_mix=0.80, coverage=0.916, claims_retained=4.19
+
+Evaluating Frequency Score...
+
+  Sweeping beta_mix for frequency-score:
+  Beta sweep:   0%|          | 0/6 [00:00<?, ?it/s]  Beta sweep:  17%|█▋        | 1/6 [00:00<00:01,  2.81it/s]  Beta sweep:  33%|███▎      | 2/6 [00:00<00:01,  2.79it/s]  Beta sweep:  50%|█████     | 3/6 [00:01<00:01,  2.78it/s]  Beta sweep:  67%|██████▋   | 4/6 [00:01<00:00,  2.80it/s]  Beta sweep:  83%|████████▎ | 5/6 [00:01<00:00,  2.80it/s]  Beta sweep: 100%|██████████| 6/6 [00:02<00:00,  2.83it/s]  Beta sweep: 100%|██████████| 6/6 [00:02<00:00,  2.81it/s]
+    Optimal beta_mix=0.80, coverage=0.916, claims_retained=4.03
+
+================================================================================
+Alpha = 0.1
+================================================================================
+
+Learned Model: coverage=0.894, claims_retained=3.58
+
+Evaluating NX Reachability...
+
+  Sweeping beta_mix for nx_reachability:
+  Beta sweep:   0%|          | 0/6 [00:00<?, ?it/s]  Beta sweep:  17%|█▋        | 1/6 [00:01<00:05,  1.00s/it]  Beta sweep:  33%|███▎      | 2/6 [00:02<00:04,  1.08s/it]  Beta sweep:  50%|█████     | 3/6 [00:03<00:03,  1.08s/it]  Beta sweep:  67%|██████▋   | 4/6 [00:04<00:02,  1.05s/it]  Beta sweep:  83%|████████▎ | 5/6 [00:05<00:01,  1.04s/it]  Beta sweep: 100%|██████████| 6/6 [00:05<00:00,  1.06it/s]  Beta sweep: 100%|██████████| 6/6 [00:05<00:00,  1.00it/s]
+    Optimal beta_mix=0.80, coverage=0.906, claims_retained=4.82
+
+Evaluating Claim Index...
+
+  Sweeping beta_mix for claim_index:
+  Beta sweep:   0%|          | 0/6 [00:00<?, ?it/s]  Beta sweep:  17%|█▋        | 1/6 [00:01<00:06,  1.23s/it]  Beta sweep:  33%|███▎      | 2/6 [00:01<00:03,  1.07it/s]  Beta sweep:  50%|█████     | 3/6 [00:02<00:02,  1.10it/s]  Beta sweep:  67%|██████▋   | 4/6 [00:03<00:01,  1.10it/s]  Beta sweep:  83%|████████▎ | 5/6 [00:04<00:00,  1.18it/s]  Beta sweep: 100%|██████████| 6/6 [00:05<00:00,  1.30it/s]  Beta sweep: 100%|██████████| 6/6 [00:05<00:00,  1.18it/s]
+    Optimal beta_mix=0.80, coverage=0.906, claims_retained=4.67
+
+Evaluating Frequency Score...
+
+  Sweeping beta_mix for frequency-score:
+  Beta sweep:   0%|          | 0/6 [00:00<?, ?it/s]  Beta sweep:  17%|█▋        | 1/6 [00:00<00:01,  2.86it/s]  Beta sweep:  33%|███▎      | 2/6 [00:00<00:01,  2.80it/s]  Beta sweep:  50%|█████     | 3/6 [00:01<00:01,  2.80it/s]  Beta sweep:  67%|██████▋   | 4/6 [00:01<00:00,  2.81it/s]  Beta sweep:  83%|████████▎ | 5/6 [00:01<00:00,  2.71it/s]  Beta sweep: 100%|██████████| 6/6 [00:02<00:00,  2.77it/s]  Beta sweep: 100%|██████████| 6/6 [00:02<00:00,  2.77it/s]
+    Optimal beta_mix=0.80, coverage=0.906, claims_retained=4.21
+
+
+Results saved to: results/ablation/math_baselines/ablation_results.json
+
+================================================================================
+Generating plots...
+================================================================================
+Plot saved to: results/ablation/math_baselines/ablation_comparison.pdf
+Plot saved to: results/ablation/math_baselines/ablation_comparison.png
+
+================================================================================
+DONE!
+================================================================================

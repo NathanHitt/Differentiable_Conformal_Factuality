@@ -111,16 +111,16 @@
   },
   "random_seed": 42,
   "calibration_validation": {
-    "dataset": "data/MATH_generated_annotations.json",
+    "dataset": "data/MATH_generated_annotations_with_nx_features.json",
     "alphas": [0.01, 0.02, 0.03, 0.04, 0.05, 0.06, 0.07, 0.08, 0.09, 0.1],
     "hyperparams": {
       "C": 6.0,
       "beta_mix": 0.5,
-      "temp": 0.2,
-      "beta": 20.0,
+      "temp": 0.01,
+      "beta": 1.0,
       "gamma": 1.0,
       "lambda_": 1.0,
-      "margin": 1000,
+      "margin": 20.0,
       "noise": 0.0,
       "violation_mode": "exponential"
     },

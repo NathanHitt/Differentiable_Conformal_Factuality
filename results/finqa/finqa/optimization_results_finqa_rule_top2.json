@@ -1,0 +1,51 @@
+{
+  "results": {
+    "0.05": {
+      "alpha": 0.05,
+      "target_coverage": 0.95,
+      "learned": {
+        "coverage": 0.9700000000000001,
+        "avg_claims_retained": 0.45666666666666667,
+        "precision": 0.18888888888888888,
+        "marginal_coverage": 0.0,
+        "method": "fold_averaged_cv"
+      },
+      "baseline": {
+        "coverage": 0.951,
+        "avg_claims_retained": 0.9754,
+        "precision": 0.4328066666666666,
+        "marginal_coverage": 0.0,
+        "method": "fold_averaged_cv"
+      },
+      "hyperparams": {
+        "temp": 1.0,
+        "beta": 1,
+        "gamma": 1,
+        "lambda_": 1.2,
+        "violation_mode": "exponential",
+        "squash_temp": 1.2,
+        "cutoff_temp": 0.1,
+        "lr": 0.015,
+        "hard_coverage_mean": 0.9700000000000001,
+        "hard_coverage_std": 0.060461190490723495,
+        "hard_avg_claims_retained_mean": 0.45666666666666667,
+        "hard_avg_claims_retained_std": 0.399736024006955,
+        "hard_precision_mean": 0.18888888888888888,
+        "hard_precision_std": 0.14907119849998599
+      },
+      "metadata": {
+        "n_folds": 10,
+        "data_source": "held_out_test_sets_per_fold"
+      }
+    }
+  },
+  "metadata": {
+    "timestamp": "2025-11-20T11:29:46.738473",
+    "dataset": "data/finqa_with_rule_features.json",
+    "source": "hyperparameter_optimization",
+    "n_folds": 10,
+    "alpha_margin": 0.0,
+    "alpha_margin_pct": 0.0,
+    "evaluation_method": "cross_validated_on_held_out_sets"
+  }
+}

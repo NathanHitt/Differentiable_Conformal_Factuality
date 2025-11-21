@@ -319,13 +319,26 @@ class HyperparamSearch:
 
         # Use loky backend with thread management to avoid oversubscription
         # Each worker gets 1 thread to prevent: n_workers * n_threads > n_cpus
+        # IMPORTANT: Force CPU in parallel mode to avoid MPS conflicts
+        # MPS doesn't support multi-process training
         from joblib import parallel_backend
 
-        with parallel_backend('loky', inner_max_num_threads=1):
-            results = Parallel(n_jobs=self.config.n_workers, verbose=0)(
-                delayed(trial_fn)(params, alpha, return_model=False)
-                for params in tqdm(combinations, desc=desc, ncols=100)
-            )
+        # Store original device setting and force CPU for parallel workers
+        original_device = os.environ.get('PYTORCH_DEVICE', None)
+        os.environ['PYTORCH_DEVICE'] = 'cpu'
+
+        try:
+            with parallel_backend('loky', inner_max_num_threads=1):
+                results = Parallel(n_jobs=self.config.n_workers, verbose=0)(
+                    delayed(trial_fn)(params, alpha, return_model=False)
+                    for params in tqdm(combinations, desc=desc, ncols=100)
+                )
+        finally:
+            # Restore original device setting
+            if original_device is not None:
+                os.environ['PYTORCH_DEVICE'] = original_device
+            else:
+                os.environ.pop('PYTORCH_DEVICE', None)
 
         # Filter out failed trials (None results)
         return [r for r, _ in results if r is not None]

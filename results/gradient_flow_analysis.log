@@ -1,0 +1,72 @@
+================================================================================
+GRADIENT FLOW ANALYSIS
+================================================================================
+
+Loading dataset from data/MATH_generated_annotations_with_nx_features.json...
+✓ Loaded 202 examples
+
+Hyperparameters:
+  temp: 1.0
+  beta: 1
+  gamma: 1
+  lambda_: 1.0
+  violation_mode: exponential
+  squash_temp: 1.0
+  cutoff_temp: 0.01
+  lr: 0.015
+  hard_coverage_mean: 0.9564516129032258
+  hard_coverage_std: 0.07013811259728678
+  hard_avg_claims_retained_mean: 1.9
+  hard_avg_claims_retained_std: 1.4783522903140494
+  hard_precision_mean: 0.29648762975375875
+  hard_precision_std: 0.21662630216824105
+  C: 6.0
+  beta_mix: 0.0
+  margin: 20.0
+
+✓ Created model with 30 features
+
+✓ Selected Example 93 with 12 claims
+  Features shape: torch.Size([12, 30])
+  Labels: 12.0/12 TRUE claims
+
+================================================================================
+TRACING GRADIENT FLOW THROUGH EACH STAGE
+================================================================================
+
+[Stage 1] Model Scores
+--------------------------------------------------------------------------------
+  Shape: torch.Size([12])
+  Range: [0.0873, 0.5039]
+  Mean: 0.2966, Std: 0.1668
+  Requires grad: True
+
+[Stage 2] Risk Computation: risk = C - scores
+--------------------------------------------------------------------------------
+  Shape: torch.Size([12])
+  Range: [5.4961, 5.9127]
+  Mean: 5.7034, Std: 0.1668
+  Requires grad: True
+  ∇risk magnitude: 2.009860
+  ∇risk per claim (mean): 0.580196
+
+[Stage 3] Tau Grid Construction
+--------------------------------------------------------------------------------
+  Grid size: 14
+  Range: [-14.5039, 25.9127]
+  Requires grad: True
+
+[Stage 4] Soft Keep: σ((τ - risk) / temp)
+--------------------------------------------------------------------------------
+  Shape: torch.Size([12, 14]) [n_claims, n_tau]
+  Range: [0.0000, 1.0000]
+  Mean: 0.5000
+  Requires grad: True
+  ∇soft_keep magnitude: 5.954157
+
+[Stage 5] Ancestor Coherence
+--------------------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/nathanhittesdorf/Desktop/diff_conf_factuality/experiments/run_gradient_flow_analysis.py", line 213, in <module>
+    dataset.raw_data['data'][example_idx]['ancestors_matrix'],
+KeyError: 'ancestors_matrix'

@@ -1,0 +1,70 @@
+{
+  "alphas": [
+    0.05
+  ],
+  "dataset_path": "data/finqa_with_rule_features.json",
+  "feature_cols": [
+    "frequency-score"
+  ],
+  "base_hyperparams": {
+    "C": 6.0,
+    "beta_mix": 0.0
+  },
+  "exclude_perfect_coverage": false,
+  "debug_mode": true,
+  "search_space": {
+    "temp": [
+      0.1,
+      0.5,
+      1
+    ],
+    "beta": [
+      1,
+      2,
+      5,
+      10
+    ],
+    "gamma": [
+      1
+    ],
+    "lambda_": [
+      0.2,
+      0.4,
+      0.8,
+      1.2
+    ],
+    "violation_mode": [
+      "exponential"
+    ],
+    "squash_temp": [
+      0.5,
+      0.8,
+      1.2
+    ],
+    "cutoff_temp": [
+      0.01,
+      0.1,
+      0.5
+    ],
+    "lr": [
+      0.015
+    ]
+  },
+  "training_config": {
+    "n_epochs": 100,
+    "seed": 42,
+    "train_ratio": 0.7,
+    "val_ratio": 0.15,
+    "cal_ratio": 0.5
+  },
+  "n_folds": 10,
+  "base_seed": 42,
+  "alpha_margin": 0.0,
+  "alpha_margin_pct": 0.0,
+  "evaluate_baseline": true,
+  "baseline_n_trials": 50,
+  "n_workers": 1,
+  "save_models": false,
+  "output_dir": "./results/finqa",
+  "output_filename": "optimization_results_finqa_frequency_only"
+}

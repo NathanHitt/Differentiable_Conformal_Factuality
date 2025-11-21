@@ -1,0 +1,106 @@
+{
+  "config": {
+    "dataset": "data/MATH_generated_annotations_with_nx_features.json",
+    "n_folds": 20,
+    "seed": 42,
+    "beta_mix_range": [
+      0.0,
+      1.0
+    ],
+    "beta_mix_step": 0.1
+  },
+  "results_by_alpha": {
+    "0.05": {
+      "alpha": 0.05,
+      "best_beta_mix": 0.0,
+      "best_coverage": 0.9396039603960397,
+      "best_coverage_std": 0.030177724067580517,
+      "best_claims": 1.6153465346534652,
+      "best_claims_std": 0.39262482038629976,
+      "baseline_beta_mix": 0.5,
+      "baseline_coverage": 0.9366336633663366,
+      "baseline_claims": 1.6950495049504952,
+      "absolute_improvement": -0.07970297029703,
+      "percent_improvement": -4.702102803738335,
+      "all_results": [
+        {
+          "beta_mix": 0.0,
+          "coverage_mean": 0.9396039603960397,
+          "coverage_std": 0.030177724067580517,
+          "claims_mean": 1.6153465346534652,
+          "claims_std": 0.39262482038629976
+        },
+        {
+          "beta_mix": 0.1,
+          "coverage_mean": 0.9381188118811881,
+          "coverage_std": 0.032519138415673235,
+          "claims_mean": 1.6465346534653467,
+          "claims_std": 0.43068851710351763
+        },
+        {
+          "beta_mix": 0.2,
+          "coverage_mean": 0.9376237623762375,
+          "coverage_std": 0.03329736974415887,
+          "claims_mean": 1.639108910891089,
+          "claims_std": 0.42468755994980595
+        },
+        {
+          "beta_mix": 0.3,
+          "coverage_mean": 0.9376237623762375,
+          "coverage_std": 0.03329736974415887,
+          "claims_mean": 1.6663366336633665,
+          "claims_std": 0.4921807971314948
+        },
+        {
+          "beta_mix": 0.4,
+          "coverage_mean": 0.9371287128712872,
+          "coverage_std": 0.03447976267201157,
+          "claims_mean": 1.688118811881188,
+          "claims_std": 0.5154556622552562
+        },
+        {
+          "beta_mix": 0.5,
+          "coverage_mean": 0.9366336633663366,
+          "coverage_std": 0.035061249920051024,
+          "claims_mean": 1.6950495049504952,
+          "claims_std": 0.5133030790628423
+        },
+        {
+          "beta_mix": 0.6,
+          "coverage_mean": 0.9371287128712869,
+          "coverage_std": 0.03518336022026021,
+          "claims_mean": 1.6965346534653463,
+          "claims_std": 0.5329021095537404
+        },
+        {
+          "beta_mix": 0.7,
+          "coverage_mean": 0.9371287128712872,
+          "coverage_std": 0.03532239794921428,
+          "claims_mean": 1.6861386138613859,
+          "claims_std": 0.5469533121698409
+        },
+        {
+          "beta_mix": 0.8,
+          "coverage_mean": 0.9371287128712871,
+          "coverage_std": 0.03532239794921429,
+          "claims_mean": 1.689108910891089,
+          "claims_std": 0.5627770151903733
+        },
+        {
+          "beta_mix": 0.9,
+          "coverage_mean": 0.9371287128712871,
+          "coverage_std": 0.03532239794921429,
+          "claims_mean": 1.6965346534653463,
+          "claims_std": 0.5727898197678134
+        },
+        {
+          "beta_mix": 1.0,
+          "coverage_mean": 0.9376237623762375,
+          "coverage_std": 0.035574741036082526,
+          "claims_mean": 1.6915841584158418,
+          "claims_std": 0.5750700549337973
+        }
+      ]
+    }
+  }
+}

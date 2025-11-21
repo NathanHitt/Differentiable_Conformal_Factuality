@@ -1,0 +1,151 @@
+{
+  "example_idx": 93,
+  "n_claims": 12,
+  "hyperparameters": {
+    "temp": 1.0,
+    "beta": 1,
+    "gamma": 1,
+    "lambda_": 1.0,
+    "violation_mode": "exponential",
+    "squash_temp": 1.0,
+    "cutoff_temp": 0.01,
+    "lr": 0.015,
+    "hard_coverage_mean": 0.9564516129032258,
+    "hard_coverage_std": 0.07013811259728678,
+    "hard_avg_claims_retained_mean": 1.9,
+    "hard_avg_claims_retained_std": 1.4783522903140494,
+    "hard_precision_mean": 0.29648762975375875,
+    "hard_precision_std": 0.21662630216824105,
+    "C": 6.0,
+    "beta_mix": 0.0,
+    "margin": 20.0
+  },
+  "stages": {
+    "model_scores": {
+      "shape": [
+        12
+      ],
+      "range": [
+        0.5425945520401001,
+        1.4625900983810425
+      ],
+      "mean": 1.0381628274917603,
+      "std": 0.3536374866962433,
+      "requires_grad": true
+    },
+    "risk": {
+      "shape": [
+        12
+      ],
+      "range": [
+        4.537409782409668,
+        5.4574055671691895
+      ],
+      "mean": 4.961837291717529,
+      "std": 0.3536374866962433,
+      "gradient_norm": 1.7147696018218994,
+      "gradient_per_claim_mean": 0.4950113594532013
+    },
+    "tau_grid": {
+      "grid_size": 14,
+      "range": [
+        -15.462590217590332,
+        25.45740509033203
+      ],
+      "requires_grad": true
+    },
+    "soft_keep": {
+      "shape": [
+        12,
+        14
+      ],
+      "range": [
+        8.214120494898225e-10,
+        1.0
+      ],
+      "mean": 0.5,
+      "gradient_norm": 4.873341083526611
+    },
+    "ancestor_coherence": {
+      "shape": [
+        12,
+        14
+      ],
+      "range": [
+        -20.123153686523438,
+        0.0
+      ],
+      "mean": -2.151540756225586,
+      "gradient_norm": 17.103410720825195
+    },
+    "validity": {
+      "shape": [
+        14
+      ],
+      "range": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "gradient_norm": 0.0
+    },
+    "violation": {
+      "shape": [
+        14
+      ],
+      "range": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "gradient_norm": 0.0
+    },
+    "soft_supremum": {
+      "tau_tilde": 6.466694355010986,
+      "pi_shape": [
+        14
+      ],
+      "pi_range": [
+        0.04257779195904732,
+        0.11573843657970428
+      ],
+      "pi_entropy": 2.620516061782837,
+      "gradient_norm": 0.07098673284053802
+    },
+    "final_predictions": {
+      "shape": [
+        12
+      ],
+      "range": [
+        0.7328809499740601,
+        0.8731701970100403
+      ],
+      "mean": 0.812921941280365,
+      "sum": 9.7550630569458,
+      "gradient_norm": 0.23785895109176636
+    }
+  },
+  "gradient_summary": {
+    "Risk": {
+      "norm": 1.7147696018218994
+    },
+    "Soft Keep": {
+      "norm": 4.873341083526611
+    },
+    "Coherence": {
+      "norm": 17.103410720825195
+    },
+    "Validity": {
+      "norm": 0.0
+    },
+    "Violation": {
+      "norm": 0.0
+    },
+    "\u03c4_tilde": {
+      "norm": 0.07098673284053802
+    },
+    "Predictions": {
+      "norm": 0.23785895109176636
+    }
+  }
+}

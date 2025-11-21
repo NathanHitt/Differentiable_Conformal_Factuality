@@ -1,0 +1,368 @@
+{
+  "best_hyperparams": {
+    "C": 6.0,
+    "beta_mix": 0.5,
+    "gamma": 1.0,
+    "violation_mode": "exponential",
+    "lr": 0.015,
+    "cal_ratio": 0.5,
+    "temp": 0.01,
+    "beta": 1.0,
+    "cutoff_temp": 0.001,
+    "squash_temp": 0.001,
+    "margin": 1000.0,
+    "lambda_": 0.4,
+    "soft_quantile_strength": 1e-06
+  },
+  "best_result": {
+    "cm_distance": 74,
+    "coverage_diff": 0.23376623376623376,
+    "precision_diff": 0.972972972972973,
+    "soft_cm": {
+      "TP": 0,
+      "FP": 0,
+      "FN": 154,
+      "TN": 8
+    },
+    "hard_cm": {
+      "TP": 36,
+      "FP": 1,
+      "FN": 118,
+      "TN": 7
+    },
+    "soft_metrics": {
+      "coverage": 0.0,
+      "precision": 0.0,
+      "specificity": 1.0,
+      "accuracy": 0.04938271604938271
+    },
+    "hard_metrics": {
+      "coverage": 0.23376623376623376,
+      "precision": 0.972972972972973,
+      "specificity": 0.875,
+      "accuracy": 0.2654320987654321
+    }
+  },
+  "top_10": [
+    {
+      "hyperparams": {
+        "C": 6.0,
+        "beta_mix": 0.5,
+        "gamma": 1.0,
+        "violation_mode": "exponential",
+        "lr": 0.015,
+        "cal_ratio": 0.5,
+        "temp": 0.01,
+        "beta": 1.0,
+        "cutoff_temp": 0.001,
+        "squash_temp": 0.001,
+        "margin": 1000.0,
+        "lambda_": 0.4,
+        "soft_quantile_strength": 1e-06
+      },
+      "cm_distance": 74,
+      "coverage_diff": 0.23376623376623376,
+      "precision_diff": 0.972972972972973,
+      "soft_cm": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 154,
+        "TN": 8
+      },
+      "hard_cm": {
+        "TP": 36,
+        "FP": 1,
+        "FN": 118,
+        "TN": 7
+      }
+    },
+    {
+      "hyperparams": {
+        "C": 6.0,
+        "beta_mix": 0.5,
+        "gamma": 1.0,
+        "violation_mode": "exponential",
+        "lr": 0.015,
+        "cal_ratio": 0.5,
+        "temp": 0.01,
+        "beta": 1.0,
+        "cutoff_temp": 0.001,
+        "squash_temp": 0.001,
+        "margin": 1000.0,
+        "lambda_": 0.4,
+        "soft_quantile_strength": 1e-05
+      },
+      "cm_distance": 74,
+      "coverage_diff": 0.23376623376623376,
+      "precision_diff": 0.972972972972973,
+      "soft_cm": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 154,
+        "TN": 8
+      },
+      "hard_cm": {
+        "TP": 36,
+        "FP": 1,
+        "FN": 118,
+        "TN": 7
+      }
+    },
+    {
+      "hyperparams": {
+        "C": 6.0,
+        "beta_mix": 0.5,
+        "gamma": 1.0,
+        "violation_mode": "exponential",
+        "lr": 0.015,
+        "cal_ratio": 0.5,
+        "temp": 0.01,
+        "beta": 1.0,
+        "cutoff_temp": 0.001,
+        "squash_temp": 0.001,
+        "margin": 1000.0,
+        "lambda_": 0.4,
+        "soft_quantile_strength": 0.0001
+      },
+      "cm_distance": 74,
+      "coverage_diff": 0.23376623376623376,
+      "precision_diff": 0.972972972972973,
+      "soft_cm": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 154,
+        "TN": 8
+      },
+      "hard_cm": {
+        "TP": 36,
+        "FP": 1,
+        "FN": 118,
+        "TN": 7
+      }
+    },
+    {
+      "hyperparams": {
+        "C": 6.0,
+        "beta_mix": 0.5,
+        "gamma": 1.0,
+        "violation_mode": "exponential",
+        "lr": 0.015,
+        "cal_ratio": 0.5,
+        "temp": 0.01,
+        "beta": 1.0,
+        "cutoff_temp": 0.001,
+        "squash_temp": 0.001,
+        "margin": 1000.0,
+        "lambda_": 0.4,
+        "soft_quantile_strength": 0.001
+      },
+      "cm_distance": 74,
+      "coverage_diff": 0.23376623376623376,
+      "precision_diff": 0.972972972972973,
+      "soft_cm": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 154,
+        "TN": 8
+      },
+      "hard_cm": {
+        "TP": 36,
+        "FP": 1,
+        "FN": 118,
+        "TN": 7
+      }
+    },
+    {
+      "hyperparams": {
+        "C": 6.0,
+        "beta_mix": 0.5,
+        "gamma": 1.0,
+        "violation_mode": "exponential",
+        "lr": 0.015,
+        "cal_ratio": 0.5,
+        "temp": 0.01,
+        "beta": 1.0,
+        "cutoff_temp": 0.001,
+        "squash_temp": 0.001,
+        "margin": 1000.0,
+        "lambda_": 0.4,
+        "soft_quantile_strength": 0.01
+      },
+      "cm_distance": 74,
+      "coverage_diff": 0.23376623376623376,
+      "precision_diff": 0.972972972972973,
+      "soft_cm": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 154,
+        "TN": 8
+      },
+      "hard_cm": {
+        "TP": 36,
+        "FP": 1,
+        "FN": 118,
+        "TN": 7
+      }
+    },
+    {
+      "hyperparams": {
+        "C": 6.0,
+        "beta_mix": 0.5,
+        "gamma": 1.0,
+        "violation_mode": "exponential",
+        "lr": 0.015,
+        "cal_ratio": 0.5,
+        "temp": 0.01,
+        "beta": 1.0,
+        "cutoff_temp": 0.001,
+        "squash_temp": 0.001,
+        "margin": 1000.0,
+        "lambda_": 0.8,
+        "soft_quantile_strength": 1e-06
+      },
+      "cm_distance": 74,
+      "coverage_diff": 0.23376623376623376,
+      "precision_diff": 0.972972972972973,
+      "soft_cm": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 154,
+        "TN": 8
+      },
+      "hard_cm": {
+        "TP": 36,
+        "FP": 1,
+        "FN": 118,
+        "TN": 7
+      }
+    },
+    {
+      "hyperparams": {
+        "C": 6.0,
+        "beta_mix": 0.5,
+        "gamma": 1.0,
+        "violation_mode": "exponential",
+        "lr": 0.015,
+        "cal_ratio": 0.5,
+        "temp": 0.01,
+        "beta": 1.0,
+        "cutoff_temp": 0.001,
+        "squash_temp": 0.001,
+        "margin": 1000.0,
+        "lambda_": 0.8,
+        "soft_quantile_strength": 1e-05
+      },
+      "cm_distance": 74,
+      "coverage_diff": 0.23376623376623376,
+      "precision_diff": 0.972972972972973,
+      "soft_cm": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 154,
+        "TN": 8
+      },
+      "hard_cm": {
+        "TP": 36,
+        "FP": 1,
+        "FN": 118,
+        "TN": 7
+      }
+    },
+    {
+      "hyperparams": {
+        "C": 6.0,
+        "beta_mix": 0.5,
+        "gamma": 1.0,
+        "violation_mode": "exponential",
+        "lr": 0.015,
+        "cal_ratio": 0.5,
+        "temp": 0.01,
+        "beta": 1.0,
+        "cutoff_temp": 0.001,
+        "squash_temp": 0.001,
+        "margin": 1000.0,
+        "lambda_": 0.8,
+        "soft_quantile_strength": 0.0001
+      },
+      "cm_distance": 74,
+      "coverage_diff": 0.23376623376623376,
+      "precision_diff": 0.972972972972973,
+      "soft_cm": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 154,
+        "TN": 8
+      },
+      "hard_cm": {
+        "TP": 36,
+        "FP": 1,
+        "FN": 118,
+        "TN": 7
+      }
+    },
+    {
+      "hyperparams": {
+        "C": 6.0,
+        "beta_mix": 0.5,
+        "gamma": 1.0,
+        "violation_mode": "exponential",
+        "lr": 0.015,
+        "cal_ratio": 0.5,
+        "temp": 0.01,
+        "beta": 1.0,
+        "cutoff_temp": 0.001,
+        "squash_temp": 0.001,
+        "margin": 1000.0,
+        "lambda_": 0.8,
+        "soft_quantile_strength": 0.001
+      },
+      "cm_distance": 74,
+      "coverage_diff": 0.23376623376623376,
+      "precision_diff": 0.972972972972973,
+      "soft_cm": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 154,
+        "TN": 8
+      },
+      "hard_cm": {
+        "TP": 36,
+        "FP": 1,
+        "FN": 118,
+        "TN": 7
+      }
+    },
+    {
+      "hyperparams": {
+        "C": 6.0,
+        "beta_mix": 0.5,
+        "gamma": 1.0,
+        "violation_mode": "exponential",
+        "lr": 0.015,
+        "cal_ratio": 0.5,
+        "temp": 0.01,
+        "beta": 1.0,
+        "cutoff_temp": 0.001,
+        "squash_temp": 0.001,
+        "margin": 1000.0,
+        "lambda_": 0.8,
+        "soft_quantile_strength": 0.01
+      },
+      "cm_distance": 74,
+      "coverage_diff": 0.23376623376623376,
+      "precision_diff": 0.972972972972973,
+      "soft_cm": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 154,
+        "TN": 8
+      },
+      "hard_cm": {
+        "TP": 36,
+        "FP": 1,
+        "FN": 118,
+        "TN": 7
+      }
+    }
+  ]
+}

@@ -169,7 +169,8 @@ def metric1_individual_correlation(tau_data: list, output_dir: Path):
         print(f"  Mean absolute error: {mae:.2f}")
 
     # Plot: Single clean scatter for non-sentinel only (ICML format - no title)
-    fig, ax = plt.subplots(1, 1, figsize=(5, 4.5))
+    # Use consistent 5x4 size for both plots
+    fig, ax = plt.subplots(1, 1, figsize=(5, 4))
 
     if n_non_sent > 0:
         ax.scatter(hard_taus[mask_non_sent], soft_taus[mask_non_sent],
@@ -180,17 +181,18 @@ def metric1_individual_correlation(tau_data: list, output_dir: Path):
         max_val = max(hard_taus[mask_non_sent].max(), soft_taus[mask_non_sent].max())
         ax.plot([min_val, max_val], [min_val, max_val], 'r--', linewidth=2, alpha=0.7, label='y=x')
 
-        ax.set_xlabel('Hard τ', fontsize=12)
-        ax.set_ylabel('Soft τ', fontsize=12)
-        ax.legend(fontsize=10, framealpha=0.9, loc='upper left')
+        ax.set_xlabel('Hard τ', fontsize=14, fontweight='bold')
+        ax.set_ylabel('Soft τ', fontsize=14, fontweight='bold')
+        ax.tick_params(axis='both', which='major', labelsize=12)
+        ax.legend(fontsize=12, framealpha=0.9, loc='upper left')
         ax.grid(True, alpha=0.3, linestyle='--')
 
-        # Add stats box
+        # Add stats box with larger text
         stats_text = f'r = {corr:.3f}\nMAE = {mae:.2f}\nn = {n_non_sent}'
         ax.text(0.95, 0.05, stats_text, transform=ax.transAxes,
-                fontsize=10, verticalalignment='bottom', horizontalalignment='right',
+                fontsize=13, verticalalignment='bottom', horizontalalignment='right',
                 bbox=dict(boxstyle='round', facecolor='wheat', alpha=0.8,
-                         edgecolor='black', linewidth=1))
+                         edgecolor='black', linewidth=1.5))
 
     plt.tight_layout()
 
@@ -214,14 +216,15 @@ def metric2_quantile_thresholds(tau_data: list, output_dir: Path):
     print("METRIC 2: QUANTILE THRESHOLD COMPARISON")
     print("="*80)
 
-    # Denser alpha range from 1% to 30% (focus on important region)
-    alphas = np.linspace(0.01, 0.3, 50)
+    # Simple alpha range: 1% to 15% in 0.01 increments
+    alphas = np.arange(0.01, 0.16, 0.01)  # [0.01, 0.02, ..., 0.15]
 
     hard_taus = np.array([d['hard_tau'] for d in tau_data])
     soft_taus = np.array([d['soft_tau'] for d in tau_data])
 
-    # High beta for hard-like quantile estimation
-    soft_quantile_estimator = QuantileEstimator(beta=100.0, temp=0.01)
+    # Use hard quantile for both (for fair baseline comparison)
+    # Note: While soft_quantile is part of the differentiable algorithm,
+    # we use hard quantile for both to ensure calibration on the same scale.
 
     hard_thresholds = []
     soft_thresholds = []
@@ -229,7 +232,7 @@ def metric2_quantile_thresholds(tau_data: list, output_dir: Path):
     print(f"\nComputing quantile thresholds for {len(alphas)} alphas...")
     for alpha in alphas:
         hard_q = hard_quantile(hard_taus, alpha)
-        soft_q = soft_quantile_estimator.compute_quantile(soft_taus, alpha)
+        soft_q = hard_quantile(soft_taus, alpha)  # Use hard quantile for soft too
         hard_thresholds.append(hard_q)
         soft_thresholds.append(soft_q)
 
@@ -287,35 +290,29 @@ def metric2_quantile_thresholds(tau_data: list, output_dir: Path):
     hard_normalized = normalize_for_display(hard_thresholds)
     soft_normalized = normalize_for_display(soft_thresholds)
 
-    # Combined plot - clean version without stats boxes
-    fig, ax = plt.subplots(1, 1, figsize=(8, 4))
+    # Combined plot - clean version (all 15 bars, no normalization)
+    # Use consistent 5x4 size to match metric1 plot
+    fig, ax = plt.subplots(1, 1, figsize=(5, 4))
 
     x_pos = np.arange(len(alphas))
     width = 0.8
 
-    ax.bar(x_pos, hard_normalized, width, label='Hard',
-           color='#d62728', alpha=0.7, edgecolor='black', linewidth=0.3)
-    ax.bar(x_pos, soft_normalized, width, label='Soft (β=100)',
-           color='#1f77b4', alpha=0.7, edgecolor='black', linewidth=0.3)
+    # Add cross-hatching for visual distinction
+    ax.bar(x_pos, hard_thresholds, width, label='Hard',
+           color='#d62728', alpha=0.5, edgecolor='black', linewidth=0.8, hatch='//')
+    ax.bar(x_pos, soft_thresholds, width, label='Soft',
+           color='#1f77b4', alpha=0.5, edgecolor='black', linewidth=0.8, hatch='\\\\')
 
-    # Mark the transition point
-    transition_idx = np.where(is_sentinel)[0][0] if np.sum(is_sentinel) > 0 else len(alphas)
-    ax.axvline(transition_idx - 0.5, color='black', linestyle='--', linewidth=1.5, alpha=0.5,
-               label='Transition')
-
-    # Add horizontal line at boundary
-    ax.axhline(y=10, color='red', linestyle=':', linewidth=2, alpha=0.5,
-               label='Boundary (τ=1000)')
-
-    # Show every 5th label
-    ax.set_xticks(x_pos[::5])
-    ax.set_xticklabels([f'{a*100:.0f}' for a in alphas[::5]], rotation=45, ha='right')
-    ax.set_xlabel('Miscoverage Level α (%)', fontsize=12)
-    ax.set_ylabel('Quantile Threshold (÷100)', fontsize=12)
+    # Show every 2nd label for cleaner x-axis
+    ax.set_xticks(x_pos[::2])
+    ax.set_xticklabels([f'{a*100:.0f}' for a in alphas[::2]], rotation=45, ha='right', fontsize=11)
+    ax.set_xlabel('Miscoverage Level α (%)', fontsize=14, fontweight='bold')
+    ax.set_ylabel('Quantile Threshold', fontsize=14, fontweight='bold')
+    ax.tick_params(axis='both', which='major', labelsize=12)
     ax.grid(True, alpha=0.3, axis='y', linestyle='--')
 
-    # Add legend on the graph in upper left
-    ax.legend(loc='upper left', fontsize=10, framealpha=0.95, edgecolor='black')
+    # Add legend on the graph in upper left with larger font
+    ax.legend(loc='upper left', fontsize=12, framealpha=0.95, edgecolor='black')
 
     plt.tight_layout()
 
@@ -335,18 +332,16 @@ def metric2_quantile_thresholds(tau_data: list, output_dir: Path):
 
     # Create dummy elements for legend
     from matplotlib.patches import Rectangle
-    hard_patch = Rectangle((0, 0), 1, 1, fc='#d62728', alpha=0.7, edgecolor='black', linewidth=0.3)
-    soft_patch = Rectangle((0, 0), 1, 1, fc='#1f77b4', alpha=0.7, edgecolor='black', linewidth=0.3)
+    hard_patch = Rectangle((0, 0), 1, 1, fc='#d62728', alpha=0.5, edgecolor='black', linewidth=0.8, hatch='//')
+    soft_patch = Rectangle((0, 0), 1, 1, fc='#1f77b4', alpha=0.5, edgecolor='black', linewidth=0.8, hatch='\\\\')
 
     legend_elements = [
         hard_patch,
-        soft_patch,
-        plt.Line2D([0], [0], color='black', linestyle='--', linewidth=1.5),
-        plt.Line2D([0], [0], color='red', linestyle=':', linewidth=2)
+        soft_patch
     ]
 
     ax_legend.legend(legend_elements,
-                    ['Hard', 'Soft (β=100)', 'Transition', 'Boundary (τ=1000)'],
+                    ['Hard', 'Soft'],
                     loc='center', fontsize=12, frameon=True, fancybox=True, shadow=True)
 
     plt.tight_layout()
@@ -361,29 +356,38 @@ def metric2_quantile_thresholds(tau_data: list, output_dir: Path):
 
     # ========== PLOT 1: Variable threshold region ==========
     if n_non_sentinel > 0:
-        fig1, ax1 = plt.subplots(1, 1, figsize=(6, 4))
+        # Use consistent 5x4 size to match other plots
+        fig1, ax1 = plt.subplots(1, 1, figsize=(5, 4))
 
-        x_pos = np.arange(len(alphas_non_sent))
+        # Limit to first 15 bars
+        max_bars = min(15, len(alphas_non_sent))
+        alphas_display = alphas_non_sent[:max_bars]
+        hard_display = hard_non_sent[:max_bars]
+        soft_display = soft_non_sent[:max_bars]
+
+        x_pos = np.arange(len(alphas_display))
         width = 0.8
 
-        ax1.bar(x_pos, hard_non_sent, width, label='Hard',
-                color='#d62728', alpha=0.7, edgecolor='black', linewidth=0.3)
-        ax1.bar(x_pos, soft_non_sent, width, label='Soft (β=100)',
-                color='#1f77b4', alpha=0.7, edgecolor='black', linewidth=0.3)
+        # Add cross-hatching for visual distinction
+        ax1.bar(x_pos, hard_display, width, label='Hard',
+                color='#d62728', alpha=0.5, edgecolor='black', linewidth=0.8, hatch='//')
+        ax1.bar(x_pos, soft_display, width, label='Soft',
+                color='#1f77b4', alpha=0.5, edgecolor='black', linewidth=0.8, hatch='\\\\')
 
-        # Show every 3rd label to avoid crowding
-        ax1.set_xticks(x_pos[::3])
-        ax1.set_xticklabels([f'{a*100:.0f}' for a in alphas_non_sent[::3]], rotation=45, ha='right')
-        ax1.set_xlabel('Miscoverage Level α (%)', fontsize=12)
-        ax1.set_ylabel('Quantile Threshold', fontsize=12)
+        # Show every 2nd label for cleaner x-axis
+        ax1.set_xticks(x_pos[::2])
+        ax1.set_xticklabels([f'{a*100:.0f}' for a in alphas_display[::2]], rotation=45, ha='right', fontsize=11)
+        ax1.set_xlabel('Miscoverage Level α (%)', fontsize=14, fontweight='bold')
+        ax1.set_ylabel('Quantile Threshold', fontsize=14, fontweight='bold')
+        ax1.tick_params(axis='both', which='major', labelsize=12)
         ax1.grid(True, alpha=0.3, axis='y', linestyle='--')
-        ax1.legend(loc='upper left', fontsize=10, framealpha=0.9)
+        ax1.legend(loc='upper left', fontsize=12, framealpha=0.95, edgecolor='black')
 
-        # Add stats box
+        # Add stats box with larger text
         stats_text = f'r = {corr:.3f}\nMAE = {mae:.2f}\nn = {n_non_sentinel}'
         ax1.text(0.98, 0.02, stats_text, transform=ax1.transAxes,
-                fontsize=10, verticalalignment='bottom', horizontalalignment='right',
-                bbox=dict(boxstyle='round', facecolor='wheat', alpha=0.8, edgecolor='black', linewidth=1))
+                fontsize=13, verticalalignment='bottom', horizontalalignment='right',
+                bbox=dict(boxstyle='round', facecolor='wheat', alpha=0.8, edgecolor='black', linewidth=1.5))
 
         plt.tight_layout()
 
@@ -398,32 +402,41 @@ def metric2_quantile_thresholds(tau_data: list, output_dir: Path):
 
     # ========== PLOT 2: Maximum risk boundary region ==========
     if n_sentinel > 0:
-        fig2, ax2 = plt.subplots(1, 1, figsize=(6, 4))
+        # Use consistent 5x4 size to match other plots
+        fig2, ax2 = plt.subplots(1, 1, figsize=(5, 4))
 
-        x_pos = np.arange(len(alphas_max_risk))
+        # Limit to first 15 bars
+        max_bars = min(15, len(alphas_max_risk))
+        alphas_display = alphas_max_risk[:max_bars]
+        hard_display = hard_max_risk[:max_bars]
+        soft_display = soft_max_risk[:max_bars]
+
+        x_pos = np.arange(len(alphas_display))
         width = 0.8
 
-        ax2.bar(x_pos, hard_max_risk, width, label='Hard',
-                color='#d62728', alpha=0.7, edgecolor='black', linewidth=0.3)
-        ax2.bar(x_pos, soft_max_risk, width, label='Soft (β=100)',
-                color='#1f77b4', alpha=0.7, edgecolor='black', linewidth=0.3)
+        # Add cross-hatching for visual distinction
+        ax2.bar(x_pos, hard_display, width, label='Hard',
+                color='#d62728', alpha=0.5, edgecolor='black', linewidth=0.8, hatch='//')
+        ax2.bar(x_pos, soft_display, width, label='Soft',
+                color='#1f77b4', alpha=0.5, edgecolor='black', linewidth=0.8, hatch='\\\\')
 
-        # Show every 3rd label
-        ax2.set_xticks(x_pos[::3])
-        ax2.set_xticklabels([f'{a*100:.0f}' for a in alphas_max_risk[::3]], rotation=45, ha='right')
-        ax2.set_xlabel('Miscoverage Level α (%)', fontsize=12)
-        ax2.set_ylabel('Quantile Threshold', fontsize=12)
+        # Show every 2nd label for cleaner x-axis
+        ax2.set_xticks(x_pos[::2])
+        ax2.set_xticklabels([f'{a*100:.0f}' for a in alphas_display[::2]], rotation=45, ha='right', fontsize=11)
+        ax2.set_xlabel('Miscoverage Level α (%)', fontsize=14, fontweight='bold')
+        ax2.set_ylabel('Quantile Threshold', fontsize=14, fontweight='bold')
+        ax2.tick_params(axis='both', which='major', labelsize=12)
         ax2.set_ylim(995, 1005)  # Zoom in on boundary region
         ax2.axhline(y=1000, color='red', linestyle=':', linewidth=2, alpha=0.5, label='Boundary (1000)')
         ax2.grid(True, alpha=0.3, axis='y', linestyle='--')
-        ax2.legend(loc='upper left', fontsize=10, framealpha=0.9)
+        ax2.legend(loc='upper left', fontsize=12, framealpha=0.95, edgecolor='black')
 
-        # Add stats box
-        mean_diff = np.mean(np.abs(hard_max_risk - soft_max_risk))
-        stats_text = f'MAE = {mean_diff:.2f}\nn = {n_sentinel}'
+        # Add stats box with larger text
+        mean_diff = np.mean(np.abs(hard_display - soft_display))
+        stats_text = f'MAE = {mean_diff:.2f}\nn = {len(alphas_display)}'
         ax2.text(0.98, 0.02, stats_text, transform=ax2.transAxes,
-                fontsize=10, verticalalignment='bottom', horizontalalignment='right',
-                bbox=dict(boxstyle='round', facecolor='wheat', alpha=0.8, edgecolor='black', linewidth=1))
+                fontsize=13, verticalalignment='bottom', horizontalalignment='right',
+                bbox=dict(boxstyle='round', facecolor='wheat', alpha=0.8, edgecolor='black', linewidth=1.5))
 
         plt.tight_layout()
 

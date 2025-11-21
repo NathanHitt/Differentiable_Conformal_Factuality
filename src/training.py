@@ -256,7 +256,7 @@ def train_conformal_scorer(
     lr: float = 0.01,
     alpha: float = 0.1,
     seed: int = 42,
-    device: str = 'cpu',
+    device: str = 'auto',
     use_cols: List[str] = None,
     model_class: nn.Module = None,
     cal_ratio: float = 0.5,
@@ -271,6 +271,7 @@ def train_conformal_scorer(
     Args:
         data_path: Path to dataset JSON file (optional if dataset provided)
         dataset: Pre-loaded dataset object (optional, for performance)
+        device: 'auto' (default, uses MPS/CUDA/CPU), 'mps', 'cuda', or 'cpu'
         ... (other args)
 
     Returns:
@@ -278,7 +279,25 @@ def train_conformal_scorer(
     """
     # Setup
     set_seed(seed)
-    device = torch.device(device)
+
+    # Auto-detect best available device
+    # Check environment variable first (for parallel worker override)
+    env_device = os.environ.get('PYTORCH_DEVICE', None)
+    if env_device is not None:
+        device = torch.device(env_device)
+    elif device == 'auto':
+        # Default to CPU (MPS disabled due to compatibility issues)
+        if torch.cuda.is_available():
+            device = torch.device('cuda')
+            if verbose:
+                print("Using CUDA GPU")
+        else:
+            device = torch.device('cpu')
+            if verbose:
+                print("Using CPU")
+    else:
+        device = torch.device(device)
+
     debugger = TrainingDebugger(enabled=verbose)
 
     # Data - load only if not pre-loaded

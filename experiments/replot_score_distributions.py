@@ -1,25 +1,22 @@
 """
 Replot score distributions from saved JSON data with cleaner visualization.
+Optimized for 2-column ICML format with individual plot outputs.
 """
 import json
 import numpy as np
 import matplotlib.pyplot as plt
 from pathlib import Path
+import argparse
 
-# Load the saved data
-input_file = Path('results/model_score_analysis/score_analysis.json')
-output_dir = Path('results/model_score_analysis')
-output_dir.mkdir(parents=True, exist_ok=True)
+def create_individual_plots(data, alpha, output_dir):
+    """
+    Create 4 individual plots for a given alpha, optimized for 2-column format.
 
-print(f"Loading data from {input_file}...")
-with open(input_file, 'r') as f:
-    data = json.load(f)
-
-alphas = data['alphas']
-print(f"Alphas: {alphas}")
-
-# Process each alpha
-for alpha in alphas:
+    Args:
+        data: Loaded JSON data
+        alpha: Target alpha value
+        output_dir: Output directory path
+    """
     alpha_key = str(alpha)
     print(f"\nProcessing α={alpha:.2f}...")
 
@@ -46,138 +43,144 @@ for alpha in alphas:
     hard_z_true = hard_z[hard_labels]
     hard_z_false = hard_z[~hard_labels]
 
-    # Create 2x2 grid visualization
-    fig, axes = plt.subplots(2, 2, figsize=(14, 10))
-
-    # Even wider bins for better comparison (16 bins instead of 40)
+    # Common bin settings
     all_z = np.concatenate([learned_z, hard_z])
     z_min, z_max = all_z.min(), all_z.max()
     z_bins = np.linspace(z_min, z_max, 16)
 
-    # ========== TOP LEFT: Learned vs Hard for FALSE claims (SWAPPED) ==========
-    ax = axes[0, 0]
-    ax.hist(hard_z_false, bins=z_bins, alpha=0.6, label='Hard Baseline', color='#FF9800', density=True, edgecolor='black', linewidth=0.8, hatch='//')
-    ax.hist(learned_z_false, bins=z_bins, alpha=0.6, label='Learned', color='#1976D2', density=True, edgecolor='black', linewidth=0.8)
-    ax.set_xlabel('Z-Score', fontsize=11)
-    ax.set_ylabel('Density', fontsize=11)
-    ax.set_title('FALSE Claims: Learned vs Hard Baseline', fontsize=12, fontweight='bold')
-    ax.legend(loc='upper right', fontsize=9)
-    ax.grid(True, alpha=0.3, axis='y')
-    ax.set_xlim(z_min, z_max)
-
-    # ========== TOP RIGHT: Learned vs Hard for TRUE claims (SWAPPED) ==========
-    ax = axes[0, 1]
-    ax.hist(hard_z_true, bins=z_bins, alpha=0.6, label='Hard Baseline', color='#FF9800', density=True, edgecolor='black', linewidth=0.8, hatch='//')
-    ax.hist(learned_z_true, bins=z_bins, alpha=0.6, label='Learned', color='#1976D2', density=True, edgecolor='black', linewidth=0.8)
-    ax.set_xlabel('Z-Score', fontsize=11)
-    ax.set_ylabel('Density', fontsize=11)
-    ax.set_title('TRUE Claims: Learned vs Hard Baseline', fontsize=12, fontweight='bold')
-    ax.legend(loc='upper right', fontsize=9)
-    ax.grid(True, alpha=0.3, axis='y')
-    ax.set_xlim(z_min, z_max)
-
-    # ========== BOTTOM LEFT: TRUE vs FALSE for Hard Baseline (SWAPPED) ==========
-    ax = axes[1, 0]
-    ax.hist(hard_z_false, bins=z_bins, alpha=0.6, label='FALSE', color='#EF5350', density=True, edgecolor='black', linewidth=0.8, hatch='//')
-    ax.hist(hard_z_true, bins=z_bins, alpha=0.6, label='TRUE', color='#66BB6A', density=True, edgecolor='black', linewidth=0.8)
-    ax.set_xlabel('Z-Score', fontsize=11)
-    ax.set_ylabel('Density', fontsize=11)
-    ax.set_title('Hard Baseline: TRUE vs FALSE Claims', fontsize=12, fontweight='bold')
-    ax.legend(loc='upper right', fontsize=9)
-    ax.grid(True, alpha=0.3, axis='y')
-    ax.set_xlim(z_min, z_max)
-
-    # Add separation metric
+    # Calculate separation metrics
     separation_hard = hard_z_true.mean() - hard_z_false.mean()
-    ax.text(0.02, 0.98, f'Separation = {separation_hard:.3f}', transform=ax.transAxes,
-            verticalalignment='top', horizontalalignment='left',
-            bbox=dict(boxstyle='round', facecolor='wheat', alpha=0.7),
-            fontsize=10, fontweight='bold')
-
-    # ========== BOTTOM RIGHT: TRUE vs FALSE for Learned Model (SWAPPED) ==========
-    ax = axes[1, 1]
-    ax.hist(learned_z_false, bins=z_bins, alpha=0.6, label='FALSE', color='#EF5350', density=True, edgecolor='black', linewidth=0.8, hatch='//')
-    ax.hist(learned_z_true, bins=z_bins, alpha=0.6, label='TRUE', color='#66BB6A', density=True, edgecolor='black', linewidth=0.8)
-    ax.set_xlabel('Z-Score', fontsize=11)
-    ax.set_ylabel('Density', fontsize=11)
-    ax.set_title('Learned Model: TRUE vs FALSE Claims', fontsize=12, fontweight='bold')
-    ax.legend(loc='upper right', fontsize=9)
-    ax.grid(True, alpha=0.3, axis='y')
-    ax.set_xlim(z_min, z_max)
-
-    # Add separation metric
     separation_learned = learned_z_true.mean() - learned_z_false.mean()
-    ax.text(0.02, 0.98, f'Separation = {separation_learned:.3f}', transform=ax.transAxes,
-            verticalalignment='top', horizontalalignment='left',
-            bbox=dict(boxstyle='round', facecolor='wheat', alpha=0.7),
-            fontsize=10, fontweight='bold')
 
-    # Overall title
-    fig.suptitle(f'Score Distribution Comparison (α={alpha:.2f})', fontsize=14, fontweight='bold', y=0.995)
-
-    plt.tight_layout(rect=[0, 0, 1, 0.99])
-    plt.savefig(output_dir / f'score_comparison_2x2_alpha_{alpha:.2f}.png', dpi=300, bbox_inches='tight')
-    plt.close()
-
-    # Also create PDF version without overall title
-    fig, axes = plt.subplots(2, 2, figsize=(14, 10))
-
-    # ========== TOP LEFT: FALSE claims (SWAPPED) ==========
-    ax = axes[0, 0]
-    ax.hist(hard_z_false, bins=z_bins, alpha=0.6, label='Hard Baseline', color='#FF9800', density=True, edgecolor='black', linewidth=0.8, hatch='//')
-    ax.hist(learned_z_false, bins=z_bins, alpha=0.6, label='Learned', color='#1976D2', density=True, edgecolor='black', linewidth=0.8)
-    ax.set_xlabel('Z-Score', fontsize=11)
-    ax.set_ylabel('Density', fontsize=11)
-    ax.set_title('FALSE Claims: Learned vs Hard Baseline', fontsize=12, fontweight='bold')
-    ax.legend(loc='upper right', fontsize=9)
-    ax.grid(True, alpha=0.3, axis='y')
+    # ========== PLOT 1: FALSE Claims - Learned vs Hard Baseline ==========
+    fig, ax = plt.subplots(figsize=(5, 4))
+    ax.hist(hard_z_false, bins=z_bins, alpha=0.6, label='Hard Baseline', color='#FF9800',
+            density=True, edgecolor='black', linewidth=0.8, hatch='//')
+    ax.hist(learned_z_false, bins=z_bins, alpha=0.6, label='Learned', color='#1976D2',
+            density=True, edgecolor='black', linewidth=0.8)
+    ax.set_xlabel('Z-Score', fontsize=14, fontweight='bold')
+    ax.set_ylabel('Density', fontsize=14, fontweight='bold')
+    ax.tick_params(axis='both', which='major', labelsize=12)
+    ax.legend(loc='upper right', fontsize=11, framealpha=0.9)
+    ax.grid(True, alpha=0.3, axis='y', linestyle='--')
     ax.set_xlim(z_min, z_max)
-
-    # ========== TOP RIGHT: TRUE claims (SWAPPED) ==========
-    ax = axes[0, 1]
-    ax.hist(hard_z_true, bins=z_bins, alpha=0.6, label='Hard Baseline', color='#FF9800', density=True, edgecolor='black', linewidth=0.8, hatch='//')
-    ax.hist(learned_z_true, bins=z_bins, alpha=0.6, label='Learned', color='#1976D2', density=True, edgecolor='black', linewidth=0.8)
-    ax.set_xlabel('Z-Score', fontsize=11)
-    ax.set_ylabel('Density', fontsize=11)
-    ax.set_title('TRUE Claims: Learned vs Hard Baseline', fontsize=12, fontweight='bold')
-    ax.legend(loc='upper right', fontsize=9)
-    ax.grid(True, alpha=0.3, axis='y')
-    ax.set_xlim(z_min, z_max)
-
-    # ========== BOTTOM LEFT: Hard Baseline (SWAPPED) ==========
-    ax = axes[1, 0]
-    ax.hist(hard_z_false, bins=z_bins, alpha=0.6, label='FALSE', color='#EF5350', density=True, edgecolor='black', linewidth=0.8, hatch='//')
-    ax.hist(hard_z_true, bins=z_bins, alpha=0.6, label='TRUE', color='#66BB6A', density=True, edgecolor='black', linewidth=0.8)
-    ax.set_xlabel('Z-Score', fontsize=11)
-    ax.set_ylabel('Density', fontsize=11)
-    ax.set_title('Hard Baseline: TRUE vs FALSE Claims', fontsize=12, fontweight='bold')
-    ax.legend(loc='upper right', fontsize=9)
-    ax.grid(True, alpha=0.3, axis='y')
-    ax.set_xlim(z_min, z_max)
-    ax.text(0.02, 0.98, f'Separation = {separation_hard:.3f}', transform=ax.transAxes,
-            verticalalignment='top', horizontalalignment='left',
-            bbox=dict(boxstyle='round', facecolor='wheat', alpha=0.7),
-            fontsize=10, fontweight='bold')
-
-    # ========== BOTTOM RIGHT: Learned Model (SWAPPED) ==========
-    ax = axes[1, 1]
-    ax.hist(learned_z_false, bins=z_bins, alpha=0.6, label='FALSE', color='#EF5350', density=True, edgecolor='black', linewidth=0.8, hatch='//')
-    ax.hist(learned_z_true, bins=z_bins, alpha=0.6, label='TRUE', color='#66BB6A', density=True, edgecolor='black', linewidth=0.8)
-    ax.set_xlabel('Z-Score', fontsize=11)
-    ax.set_ylabel('Density', fontsize=11)
-    ax.set_title('Learned Model: TRUE vs FALSE Claims', fontsize=12, fontweight='bold')
-    ax.legend(loc='upper right', fontsize=9)
-    ax.grid(True, alpha=0.3, axis='y')
-    ax.set_xlim(z_min, z_max)
-    ax.text(0.02, 0.98, f'Separation = {separation_learned:.3f}', transform=ax.transAxes,
-            verticalalignment='top', horizontalalignment='left',
-            bbox=dict(boxstyle='round', facecolor='wheat', alpha=0.7),
-            fontsize=10, fontweight='bold')
-
     plt.tight_layout()
-    plt.savefig(output_dir / f'score_comparison_2x2_alpha_{alpha:.2f}.pdf', bbox_inches='tight')
+    plt.savefig(output_dir / f'score_dist_false_claims_alpha_{alpha:.2f}.pdf', dpi=300, bbox_inches='tight')
+    plt.savefig(output_dir / f'score_dist_false_claims_alpha_{alpha:.2f}.png', dpi=300, bbox_inches='tight')
     plt.close()
+    print(f"  ✓ Saved: score_dist_false_claims_alpha_{alpha:.2f}.pdf")
 
-    print(f"✓ Saved: score_comparison_2x2_alpha_{alpha:.2f}.pdf and .png")
+    # ========== PLOT 2: TRUE Claims - Learned vs Hard Baseline ==========
+    fig, ax = plt.subplots(figsize=(5, 4))
+    ax.hist(hard_z_true, bins=z_bins, alpha=0.6, label='Hard Baseline', color='#FF9800',
+            density=True, edgecolor='black', linewidth=0.8, hatch='//')
+    ax.hist(learned_z_true, bins=z_bins, alpha=0.6, label='Learned', color='#1976D2',
+            density=True, edgecolor='black', linewidth=0.8)
+    ax.set_xlabel('Z-Score', fontsize=14, fontweight='bold')
+    ax.set_ylabel('Density', fontsize=14, fontweight='bold')
+    ax.tick_params(axis='both', which='major', labelsize=12)
+    ax.legend(loc='upper right', fontsize=11, framealpha=0.9)
+    ax.grid(True, alpha=0.3, axis='y', linestyle='--')
+    ax.set_xlim(z_min, z_max)
+    plt.tight_layout()
+    plt.savefig(output_dir / f'score_dist_true_claims_alpha_{alpha:.2f}.pdf', dpi=300, bbox_inches='tight')
+    plt.savefig(output_dir / f'score_dist_true_claims_alpha_{alpha:.2f}.png', dpi=300, bbox_inches='tight')
+    plt.close()
+    print(f"  ✓ Saved: score_dist_true_claims_alpha_{alpha:.2f}.pdf")
 
-print("\n✓ All plots generated!")
+    # ========== PLOT 3: Hard Baseline - TRUE vs FALSE Claims ==========
+    fig, ax = plt.subplots(figsize=(5, 4))
+    ax.hist(hard_z_false, bins=z_bins, alpha=0.6, label='FALSE', color='#EF5350',
+            density=True, edgecolor='black', linewidth=0.8, hatch='//')
+    ax.hist(hard_z_true, bins=z_bins, alpha=0.6, label='TRUE', color='#66BB6A',
+            density=True, edgecolor='black', linewidth=0.8)
+    ax.set_xlabel('Z-Score', fontsize=14, fontweight='bold')
+    ax.set_ylabel('Density', fontsize=14, fontweight='bold')
+    ax.tick_params(axis='both', which='major', labelsize=12)
+    ax.legend(loc='upper right', fontsize=11, framealpha=0.9)
+    ax.grid(True, alpha=0.3, axis='y', linestyle='--')
+    ax.set_xlim(z_min, z_max)
+    plt.tight_layout()
+    plt.savefig(output_dir / f'score_dist_hard_baseline_alpha_{alpha:.2f}.pdf', dpi=300, bbox_inches='tight')
+    plt.savefig(output_dir / f'score_dist_hard_baseline_alpha_{alpha:.2f}.png', dpi=300, bbox_inches='tight')
+    plt.close()
+    print(f"  ✓ Saved: score_dist_hard_baseline_alpha_{alpha:.2f}.pdf")
+
+    # ========== PLOT 4: Learned Model - TRUE vs FALSE Claims ==========
+    fig, ax = plt.subplots(figsize=(5, 4))
+    ax.hist(learned_z_false, bins=z_bins, alpha=0.6, label='FALSE', color='#EF5350',
+            density=True, edgecolor='black', linewidth=0.8, hatch='//')
+    ax.hist(learned_z_true, bins=z_bins, alpha=0.6, label='TRUE', color='#66BB6A',
+            density=True, edgecolor='black', linewidth=0.8)
+    ax.set_xlabel('Z-Score', fontsize=14, fontweight='bold')
+    ax.set_ylabel('Density', fontsize=14, fontweight='bold')
+    ax.tick_params(axis='both', which='major', labelsize=12)
+    ax.legend(loc='upper right', fontsize=11, framealpha=0.9)
+    ax.grid(True, alpha=0.3, axis='y', linestyle='--')
+    ax.set_xlim(z_min, z_max)
+    plt.tight_layout()
+    plt.savefig(output_dir / f'score_dist_learned_model_alpha_{alpha:.2f}.pdf', dpi=300, bbox_inches='tight')
+    plt.savefig(output_dir / f'score_dist_learned_model_alpha_{alpha:.2f}.png', dpi=300, bbox_inches='tight')
+    plt.close()
+    print(f"  ✓ Saved: score_dist_learned_model_alpha_{alpha:.2f}.pdf")
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Replot score distributions with ICML-optimized formatting")
+    parser.add_argument('--input', default='results/model_score_analysis/score_analysis.json',
+                        help='Path to score analysis JSON')
+    parser.add_argument('--output', default='results/model_score_analysis',
+                        help='Output directory')
+    parser.add_argument('--alpha', type=float, default=0.05,
+                        help='Target alpha value (default: 0.05)')
+    parser.add_argument('--all-alphas', action='store_true',
+                        help='Process all alphas in the data')
+
+    args = parser.parse_args()
+
+    # Load the saved data
+    input_file = Path(args.input)
+    output_dir = Path(args.output)
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    print("="*80)
+    print("SCORE DISTRIBUTION REPLOTTING")
+    print("="*80)
+    print(f"Input: {input_file}")
+    print(f"Output: {output_dir}")
+
+    with open(input_file, 'r') as f:
+        data = json.load(f)
+
+    available_alphas = data['alphas']
+    print(f"Available alphas: {available_alphas}")
+
+    if args.all_alphas:
+        alphas_to_process = available_alphas
+    else:
+        # Check if requested alpha is available
+        if args.alpha not in available_alphas:
+            print(f"ERROR: Alpha {args.alpha} not found in data")
+            print(f"Available alphas: {available_alphas}")
+            return
+        alphas_to_process = [args.alpha]
+
+    print(f"Processing alphas: {alphas_to_process}")
+
+    # Process each alpha
+    for alpha in alphas_to_process:
+        create_individual_plots(data, alpha, output_dir)
+
+    print("\n" + "="*80)
+    print("COMPLETE")
+    print("="*80)
+    print(f"Individual plots saved to: {output_dir}")
+    print("Files generated per alpha:")
+    print("  - score_dist_false_claims_alpha_X.XX.pdf/.png")
+    print("  - score_dist_true_claims_alpha_X.XX.pdf/.png")
+    print("  - score_dist_hard_baseline_alpha_X.XX.pdf/.png")
+    print("  - score_dist_learned_model_alpha_X.XX.pdf/.png")
+
+
+if __name__ == '__main__':
+    main()

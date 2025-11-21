@@ -1,0 +1,2 @@
+temp,beta,gamma,lambda_,violation_mode,squash_temp,cutoff_temp,lr,alpha,n_folds,hard_coverage_mean,hard_coverage_std,hard_coverage,hard_avg_claims_retained_mean,hard_avg_claims_retained_std,hard_avg_claims_retained,hard_precision_mean,hard_precision_std,hard_precision
+0.5,1,1,0.8,exponential,0.8,0.01,0.015,0.05,50,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0

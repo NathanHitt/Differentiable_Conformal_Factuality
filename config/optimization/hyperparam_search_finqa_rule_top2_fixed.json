@@ -1,0 +1,42 @@
+{
+  "alphas": [0.05],
+  "dataset_path": "data/finqa_with_rule_features.json",
+  "feature_cols": [
+    "frequency-score",
+    "is_suspicious_op",
+    "composite_risk_score"
+  ],
+  "base_hyperparams": {
+    "C": 6.0,
+    "beta_mix": 0.0
+  },
+  "exclude_perfect_coverage": false,
+  "debug_mode": true,
+  "search_space": {
+    "temp": [0.1, 0.5, 1],
+    "beta": [1, 5, 10],
+    "gamma": [1],
+    "lambda_": [0.5, 0.8, 1.0],
+    "violation_mode": ["exponential"],
+    "squash_temp": [0.8, 1.2],
+    "cutoff_temp": [0.01, 0.1],
+    "lr": [0.015, 0.03]
+  },
+  "training_config": {
+    "n_epochs": 100,
+    "seed": 42,
+    "train_ratio": 0.80,
+    "val_ratio": 0.05,
+    "cal_ratio": 0.7
+  },
+  "n_folds": 20,
+  "base_seed": 42,
+  "alpha_margin": 0.0,
+  "alpha_margin_pct": 0.0,
+  "evaluate_baseline": true,
+  "baseline_n_trials": 50,
+  "n_workers": 6,
+  "save_models": false,
+  "output_dir": "./results/finqa",
+  "output_filename": "optimization_results_finqa_rule_top2_fixed"
+}

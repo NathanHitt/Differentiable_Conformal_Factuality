@@ -135,7 +135,11 @@ def compute_confusion_matrix_data(predictions: List[np.ndarray],
         'coverage': coverage,
         'precision': precision,
         'avg_set_size': avg_set_size,
-        'n_examples': len(predictions)
+        'n_examples': len(predictions),
+        'TP': int(tp),
+        'TN': int(tn),
+        'FP': int(fp),
+        'FN': int(fn)
     }
 
     return cm, stats
@@ -420,6 +424,9 @@ def main():
         print(f"  Hard:           Cov={stats_hard['coverage']:.3f}, Prec={stats_hard['precision']:.3f}, Size={stats_hard['avg_set_size']:.2f}")
         print(f"  Soft (τ_hard):  Cov={stats_soft_hard['coverage']:.3f}, Prec={stats_soft_hard['precision']:.3f}, Size={stats_soft_hard['avg_set_size']:.2f}, Agr={agr_soft_hard['agreement']*100:.1f}%")
         print(f"  Soft (τ_soft):  Cov={stats_soft_soft['coverage']:.3f}, Prec={stats_soft_soft['precision']:.3f}, Size={stats_soft_soft['avg_set_size']:.2f}, Agr={agr_soft_soft['agreement']*100:.1f}%")
+        print(f"\n  Confusion Matrix (Soft τ_soft):")
+        print(f"    TP={stats_soft_soft['TP']:4d}  FP={stats_soft_soft['FP']:4d}")
+        print(f"    FN={stats_soft_soft['FN']:4d}  TN={stats_soft_soft['TN']:4d}")
 
         # Generate plots for select alphas (0.05 and 0.15 for paper)
         if alpha in [0.05, 0.15]:

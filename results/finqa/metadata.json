@@ -1,8 +1,8 @@
 {
-  "timestamp": "2025-10-14T20:10:44.044675",
-  "dataset": "data/NEW_finqa_open_subclaims_with_scores_&_graphs_computed_risk_scre.json",
+  "timestamp": "2025-11-19T15:50:27.596280",
+  "dataset": "data/finqa_with_nx_features.json",
   "source": "hyperparameter_optimization",
-  "n_folds": 5,
+  "n_folds": 20,
   "alpha_margin": 0.0,
   "alpha_margin_pct": 0.0,
   "evaluation_method": "cross_validated_on_held_out_sets"

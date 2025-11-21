@@ -1,84 +1,73 @@
 {
   "alphas": [
-    0.025,
+    0.01,
+    0.02,
+    0.03,
+    0.04,
     0.05,
-    0.075,
+    0.06,
+    0.07,
+    0.08,
+    0.09,
     0.1
   ],
-  "dataset_path": "data/NEW_finqa_open_subclaims_with_scores_&_graphs_computed_risk_scre.json",
+  "dataset_path": "data/finqa_with_nx_features.json",
   "feature_cols": [
     "frequency-score",
+    "problem_relevance",
+    "coherent_to_ancestors",
     "claim_index",
-    "relevance_to_prompt",
-    "supported_by_context",
-    "coherence_with_ancestors",
-    "arithmetic_validity",
-    "unit_consistency",
-    "table_grounding",
-    "overall_risk",
-    "numeral_grounding_ambiguity",
-    "forbidden_op_flag",
-    "div_by_zero_flag",
-    "percent_format_mismatch",
-    "unit_conversion_count",
-    "contradiction_adjacent_count",
-    "self_consistency_frequency",
-    "question_is_ambiguous"
+    "proportion_calculation",
+    "inference_gap_size",
+    "nx_reachability",
+    "has_missing_dependencies",
+    "uses_problem_data"
   ],
   "base_hyperparams": {
     "C": 6.0,
-    "beta_mix": 1.0
+    "beta_mix": 0.0
   },
   "search_space": {
     "temp": [
       0.1,
-      0.2
+      0.5
     ],
     "beta": [
-      20,
-      40,
-      60
+      1
     ],
     "gamma": [
-      1.0
+      1
     ],
     "lambda_": [
-      1.0
+      0.8
     ],
     "violation_mode": [
       "exponential"
     ],
     "squash_temp": [
-      1
+      0.8,
+      1.0
+    ],
+    "cutoff_temp": [
+      0.01
     ],
     "lr": [
-      0.015,
-      0.02
-    ],
-    "cal_ratio": [
-      0.3,
-      0.5,
-      0.7
-    ],
-    "train_ratio": [
-      0.55,
-      0.6,
-      0.7,
-      0.75
-    ],
-    "val_ratio": [
-      0.1,
-      0.15,
-      0.2
+      0.015
     ]
   },
   "training_config": {
-    "n_epochs": 150,
-    "seed": 42
+    "n_epochs": 100,
+    "seed": 42,
+    "train_ratio": 0.7,
+    "val_ratio": 0.15,
+    "cal_ratio": 0.5
   },
   "evaluate_baseline": true,
-  "baseline_n_trials": 100,
+  "baseline_n_trials": 50,
   "n_workers": 6,
   "save_models": false,
-  "output_dir": "./results"
+  "output_dir": "./results",
+  "output_filename": "optimization_results_finqa_top_features",
+  "debug_mode": true,
+  "exclude_perfect_coverage": false
 }

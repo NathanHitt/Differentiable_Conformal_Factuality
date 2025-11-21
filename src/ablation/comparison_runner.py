@@ -375,7 +375,7 @@ class ComparisonRunner:
 
         # Configure retention plot
         ax2.set_xlabel("Alpha (Miscoverage Level)", fontsize=12)
-        ax2.set_ylabel("Avg. True Claims Retained (Fraction)", fontsize=12)
+        ax2.set_ylabel("Avg Claims (%)", fontsize=12)
         ax2.set_title("True Claim Retention vs Alpha", fontsize=14, fontweight='bold')
         ax2.legend(fontsize=9, loc='best')
         ax2.grid(True, alpha=0.3)
@@ -401,11 +401,12 @@ class ComparisonRunner:
         target_coverage = [1 - alpha for alpha in alphas]
         ax.plot(alphas, target_coverage, 'k--', label='Target Coverage (1-α)', linewidth=2, zorder=1)
 
-        # Configure (NO TITLE for LaTeX)
-        ax.set_xlabel("Miscoverage Level (α)", fontsize=11)
-        ax.set_ylabel("Coverage", fontsize=11)
-        ax.legend(fontsize=8, loc='best', framealpha=0.95)
-        ax.grid(True, alpha=0.3)
+        # Configure (NO TITLE for LaTeX) - ICML 2-column format
+        ax.set_xlabel("Miscoverage Level (α)", fontsize=14, fontweight='bold')
+        ax.set_ylabel("Coverage", fontsize=14, fontweight='bold')
+        ax.tick_params(axis='both', which='major', labelsize=12)
+        ax.legend(fontsize=11, loc='best', framealpha=0.95, edgecolor='black')
+        ax.grid(True, alpha=0.3, linestyle='--')
         ax.set_ylim([0.7, 1.0])
 
         plt.tight_layout()
@@ -424,11 +425,12 @@ class ComparisonRunner:
             retention = df['true_retention'].values
             ax.plot(alphas, retention, **style)
 
-        # Configure (NO TITLE for LaTeX)
-        ax.set_xlabel("Miscoverage Level (α)", fontsize=11)
-        ax.set_ylabel("Avg. True Claims Retained (Fraction)", fontsize=11)
-        ax.legend(fontsize=8, loc='best', framealpha=0.95)
-        ax.grid(True, alpha=0.3)
+        # Configure (NO TITLE for LaTeX) - ICML 2-column format
+        ax.set_xlabel("Miscoverage Level (α)", fontsize=14, fontweight='bold')
+        ax.set_ylabel("Avg Claims (%)", fontsize=14, fontweight='bold')
+        ax.tick_params(axis='both', which='major', labelsize=12)
+        ax.legend(fontsize=11, loc='best', framealpha=0.95, edgecolor='black')
+        ax.grid(True, alpha=0.3, linestyle='--')
 
         plt.tight_layout()
         plt.savefig(output_dir / 'retention_vs_alpha.pdf', bbox_inches='tight', pad_inches=0.05)
@@ -474,14 +476,25 @@ class ComparisonRunner:
 
 def main():
     """Main entry point."""
-    if len(sys.argv) < 2:
-        print("Usage: python src/ablation/comparison_runner.py <config.json>")
-        sys.exit(1)
+    import argparse
 
-    config_path = sys.argv[1]
+    parser = argparse.ArgumentParser(description="Run factuality methods comparison")
+    parser.add_argument('config', help='Path to config JSON')
+    parser.add_argument('--replot', help='Path to existing comparison_results.json to replot')
 
-    runner = ComparisonRunner(config_path)
-    runner.run()
+    args = parser.parse_args()
+
+    runner = ComparisonRunner(args.config)
+
+    if args.replot:
+        # Load existing results and replot
+        print(f"Loading results from: {args.replot}")
+        with open(args.replot, 'r') as f:
+            runner.results = json.load(f)
+        runner.create_plots()
+        print("✓ Plots regenerated from existing results")
+    else:
+        runner.run()
 
 
 if __name__ == "__main__":

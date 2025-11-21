@@ -1,0 +1,12 @@
+[
+  {
+    "model_name": "Hard Baseline",
+    "alpha": 0.05,
+    "coverage": 0.9473,
+    "coverage_std": 0.03352178396207456,
+    "avg_claims_retained": 1.0082,
+    "set_size_std": 0.2875600111281122,
+    "precision": 0.44454166666666667,
+    "precision_std": 0.11369304282193839
+  }
+]

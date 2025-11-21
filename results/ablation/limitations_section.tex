@@ -1,0 +1,70 @@
+\section{Limitations}
+\label{sec:limitations}
+
+While our theoretical framework for differentiable conformal factuality is sound and demonstrates correct coverage guarantees, our empirical evaluation reveals a significant limitation in the learned model's performance relative to simple hand-crafted baselines.
+
+\subsection{Empirical Performance Gap}
+
+We conducted an ablation study comparing our learned neural scoring model against hard conformal prediction using individual features with optimized descendant-median mixing (controlled by hyperparameter $\beta_{\text{mix}} \in [0,1]$). The results, shown in Figures~\ref{fig:coverage_vs_alpha} and~\ref{fig:retention_vs_alpha}, reveal that simple baselines using graph-based features alone can outperform the learned model.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.7\linewidth]{results/ablation/math_baselines/ablation_coverage_vs_alpha.pdf}
+    \caption{Coverage vs. miscoverage level $\alpha$ for the ablation study on the MATH dataset. All methods achieve the target coverage guarantee (black dashed line), confirming that both the learned model and hard conformal baselines provide valid conformal prediction sets.}
+    \label{fig:coverage_vs_alpha}
+\end{figure}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.7\linewidth]{results/ablation/math_baselines/ablation_retention_vs_alpha.pdf}
+    \caption{Average claims retained vs. $\alpha$ for the ablation study on the MATH dataset. NX Reachability (graph-based structural feature) with optimized $\beta_{\text{mix}}$ consistently retains more claims than the learned model across most $\alpha$ levels, despite the learned model having access to 30+ features including NX Reachability itself.}
+    \label{fig:retention_vs_alpha}
+\end{figure}
+
+\paragraph{Key Findings.} At the commonly used miscoverage level $\alpha=0.05$, we observe:
+
+\begin{itemize}
+    \item \textbf{Learned Model} (30+ features, neural network): 1.90 claims retained (coverage: 95.6\%)
+    \item \textbf{NX Reachability} (single feature, $\beta_{\text{mix}}=0.4$): 2.23 claims retained (coverage: 95.0\%) --- \textbf{17\% better}
+    \item \textbf{Claim Index} (single feature, $\beta_{\text{mix}}=0.8$): 1.86 claims retained (coverage: 95.0\%)
+    \item \textbf{Frequency Score} (single feature, $\beta_{\text{mix}}=0.6$): 1.39 claims retained (coverage: 95.0\%)
+\end{itemize}
+
+The NX Reachability feature, which measures the number of descendant claims reachable from each node in the dependency graph, proves to be highly discriminative. Remarkably, using this single feature with optimized descendant-median mixing outperforms our neural network trained on all available features, including NX Reachability itself.
+
+\subsection{Analysis of the Performance Gap}
+
+We identify several factors contributing to this limitation:
+
+\paragraph{Feature Discriminative Power.} Our analysis reveals that traditional LLM-based features have limited discriminative power on the MATH dataset:
+\begin{itemize}
+    \item \textbf{Frequency-score}: Constant across all claims in 83\% of questions (167/202), leading to all-or-nothing conformal prediction behavior
+    \item \textbf{NX Reachability}: Varies across claims in 95\% of questions (192/202), providing strong discriminative signal
+    \item \textbf{Correlation with ground truth}: frequency-score ($r=0.04$) vs. nx\_reachability ($r=0.16$)
+\end{itemize}
+
+\paragraph{Neural Network Learning Challenges.} Despite having access to NX Reachability and 29 other features, the neural network fails to exploit this information as effectively as direct feature usage:
+\begin{itemize}
+    \item The learned model without graph features (semantic features only) achieves only 1.35 claims, \emph{worse} than the frequency-score baseline (1.44 claims)
+    \item Adding graph features improves performance to 1.90 claims, but still underperforms direct use of NX Reachability (2.23 claims)
+    \item This suggests potential overfitting, suboptimal feature combination learning, or training objective mismatch
+\end{itemize}
+
+\paragraph{Descendant Mixing vs. Neural Combination.} The hard conformal baseline benefits from explicit descendant-median mixing in the graph structure, controlled by $\beta_{\text{mix}}$. For each node $i$ with descendants $D(i)$:
+\begin{equation}
+    \text{risk}_i = (1 - \beta_{\text{mix}}) \cdot \text{risk}_i^{\text{base}} + \beta_{\text{mix}} \cdot \text{median}_{j \in D(i)}(\text{risk}_j^{\text{base}})
+\end{equation}
+This explicit structural propagation may encode inductive biases that the neural network struggles to learn purely from data.
+
+\subsection{Implications and Future Work}
+
+These findings do not invalidate our theoretical contributions---the differentiable conformal framework remains sound and achieves correct coverage. However, they highlight important directions for future work:
+
+\begin{enumerate}
+    \item \textbf{Hybrid architectures}: Incorporating explicit graph propagation mechanisms (e.g., graph neural networks with descendant pooling) rather than treating graph features as standard inputs
+    \item \textbf{Feature engineering}: Developing more discriminative LLM-based features that vary meaningfully within questions
+    \item \textbf{Training objectives}: Exploring loss functions that directly optimize for conformal prediction efficiency (claims retained) rather than just prediction accuracy
+    \item \textbf{Dataset characteristics}: Investigating whether these limitations persist on other domains where LLM features may be more discriminative
+\end{enumerate}
+
+Our results demonstrate that while the differentiable conformal factuality framework provides correct theoretical guarantees and a principled approach to learning, careful attention must be paid to feature engineering and architectural design to realize its full empirical potential. In some settings, simpler hand-crafted approaches with strong structural features may be preferable to complex learned models.

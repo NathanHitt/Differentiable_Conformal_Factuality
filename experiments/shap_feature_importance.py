@@ -224,6 +224,7 @@ def plot_feature_importance(
     Plot 1: Overall feature importance ranking.
 
     Shows mean |SHAP value| per feature.
+    Optimized for 2-column ICML format (~3.25" column width).
     """
     # Compute mean absolute SHAP value per feature
     importance = np.abs(shap_values).mean(axis=0)
@@ -233,16 +234,20 @@ def plot_feature_importance(
     sorted_names = [feature_names[i] for i in sorted_indices]
     sorted_importance = importance[sorted_indices]
 
-    # Plot
-    fig, ax = plt.subplots(figsize=(10, 6))
+    # Plot - optimized for 2-column format
+    # Height scales with number of features for readability
+    n_features = len(sorted_names)
+    fig_height = max(4, n_features * 0.25)  # ~0.25 inches per feature
+    fig, ax = plt.subplots(figsize=(5, fig_height))
 
     y_pos = np.arange(len(sorted_names))
-    ax.barh(y_pos, sorted_importance, color='steelblue')
+    ax.barh(y_pos, sorted_importance, color='steelblue', height=0.7)
     ax.set_yticks(y_pos)
-    ax.set_yticklabels(sorted_names)
+    ax.set_yticklabels(sorted_names, fontsize=11)
     ax.invert_yaxis()
-    ax.set_xlabel('Mean |SHAP Value|', fontsize=12)
-    ax.grid(axis='x', alpha=0.3)
+    ax.set_xlabel('Mean |SHAP Value|', fontsize=14, fontweight='bold')
+    ax.tick_params(axis='x', which='major', labelsize=12)
+    ax.grid(axis='x', alpha=0.3, linestyle='--')
 
     plt.tight_layout()
     plt.savefig(output_path / 'feature_importance.pdf', dpi=300, bbox_inches='tight')
@@ -267,9 +272,13 @@ def plot_shap_summary(
 
     Shows feature importance, direction, and feature values in one plot.
     Each dot is a claim, colored by the feature value (high=pink/red, low=blue).
+    Optimized for 2-column ICML format (~3.25" column width).
     """
     # Use SHAP's built-in summary plot which handles everything properly
-    fig = plt.figure(figsize=(10, 8))
+    # Height scales with number of features for readability
+    n_features = len(explanation.feature_names)
+    fig_height = max(4, n_features * 0.25)  # ~0.25 inches per feature
+    fig = plt.figure(figsize=(5, fig_height))
 
     shap.summary_plot(
         explanation.values,
@@ -280,9 +289,14 @@ def plot_shap_summary(
         cmap='coolwarm'  # Blue (low) to Red (high)
     )
 
-    # Get current axes
+    # Get current axes and increase font sizes
     ax = plt.gca()
-    ax.set_xlabel('SHAP value (impact on model output)', fontsize=12)
+    ax.set_xlabel('SHAP value (impact on model output)', fontsize=12, fontweight='bold')
+    ax.tick_params(axis='both', which='major', labelsize=10)
+
+    # Increase y-axis label font size (feature names)
+    for label in ax.get_yticklabels():
+        label.set_fontsize(10)
 
     # Fix colorbar label - SHAP creates it internally, so we need to find it
     # The colorbar is the last axis added by SHAP
@@ -292,7 +306,8 @@ def plot_shap_summary(
         if hasattr(ax_obj, 'get_ylabel'):
             ylabel = ax_obj.get_ylabel()
             if 'SHAP' in ylabel or ylabel:  # Found colorbar
-                ax_obj.set_ylabel('Feature value', fontsize=10)
+                ax_obj.set_ylabel('Feature value', fontsize=11, fontweight='bold')
+                ax_obj.tick_params(labelsize=9)
 
     plt.tight_layout()
     plt.savefig(output_path / 'shap_summary_beeswarm.pdf', dpi=300, bbox_inches='tight')
