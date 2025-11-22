@@ -138,7 +138,9 @@ class HyperparamSearch:
         search_params: Dict,
         alpha: float,
         return_model: bool = False,
-        seed: int = None
+        seed: int = None,
+        fold_idx: int = None,
+        n_folds: int = None
     ) -> Optional[Tuple[Dict, Optional[Any]]]:
         """
         Run a single training trial with given hyperparameters.
@@ -151,6 +153,8 @@ class HyperparamSearch:
             alpha: Current alpha level
             return_model: Whether to return the trained model
             seed: Random seed (if None, uses config.base_seed)
+            fold_idx: Current fold index for K-fold CV (optional)
+            n_folds: Total number of folds for K-fold CV (optional)
 
         Returns:
             Tuple of (results_dict, model) or None if trial failed
@@ -163,6 +167,11 @@ class HyperparamSearch:
             # Override seed if provided
             if seed is not None:
                 training_config['seed'] = seed
+
+            # Add fold parameters for K-fold CV
+            if fold_idx is not None and n_folds is not None:
+                training_config['fold_idx'] = fold_idx
+                training_config['n_folds'] = n_folds
 
             # REUSE existing training function with pre-loaded dataset
             model, metrics = train_conformal_scorer(
@@ -201,8 +210,8 @@ class HyperparamSearch:
         """
         Run a trial across multiple folds and average the results.
 
-        For each fold, uses a different seed (base_seed + fold_idx) to create
-        different train/cal/test splits. Results are averaged across folds.
+        Uses sequential K-fold partitioning (matching ablation study methodology).
+        Each fold uses a different sequential portion of the data as test set.
 
         Args:
             search_params: Parameters from search space
@@ -216,12 +225,15 @@ class HyperparamSearch:
         fold_models = []
 
         for fold_idx in range(self.config.n_folds):
-            seed = self.config.base_seed + fold_idx
+            # Use same base seed for all folds (sequential partitioning handles variation)
+            seed = self.config.base_seed
 
             trial_result = self.run_single_trial(
                 search_params, alpha,
                 return_model=return_model,
-                seed=seed
+                seed=seed,
+                fold_idx=fold_idx,
+                n_folds=self.config.n_folds
             )
 
             if trial_result is not None:
@@ -747,11 +759,49 @@ class HyperparamSearch:
         results['summary'].to_csv(summary_path, index=False)
         print(f"  ✓ Summary: {summary_path}")
 
-        # Save all results
+        # Save all results (CSV format)
         if not results['all_results'].empty:
             all_results_path = save_dir / 'alpha_sweep_all_results.csv'
             results['all_results'].to_csv(all_results_path, index=False)
-            print(f"  ✓ All results: {all_results_path}")
+            print(f"  ✓ All results CSV: {all_results_path}")
+
+        # Save all results (JSON format) - comprehensive file with all hyperparameter combinations
+        if not results['all_results'].empty:
+            all_results_json_path = save_dir / 'alpha_sweep_all_results.json'
+
+            # Organize results by alpha for easier analysis
+            results_by_alpha = {}
+            for _, row in results['all_results'].iterrows():
+                alpha = row['alpha']
+                alpha_key = str(alpha)
+
+                if alpha_key not in results_by_alpha:
+                    results_by_alpha[alpha_key] = {
+                        'alpha': alpha,
+                        'target_coverage': 1.0 - alpha,
+                        'trials': []
+                    }
+
+                # Convert row to dict, handling NaN values
+                trial_dict = row.to_dict()
+                # Replace NaN with None for JSON serialization
+                trial_dict = {k: (None if pd.isna(v) else v) for k, v in trial_dict.items()}
+                results_by_alpha[alpha_key]['trials'].append(trial_dict)
+
+            # Sort trials by coverage (desc), then claims retained (desc)
+            for alpha_key in results_by_alpha:
+                results_by_alpha[alpha_key]['trials'].sort(
+                    key=lambda x: (
+                        -x.get('hard_coverage', 0),
+                        -x.get('hard_avg_claims_retained', 0)
+                    )
+                )
+
+            with open(all_results_json_path, 'w') as f:
+                json.dump(results_by_alpha, f, indent=2)
+
+            print(f"  ✓ All results JSON: {all_results_json_path}")
+            print(f"     (Contains all {len(results['all_results'])} hyperparameter trials organized by alpha)")
 
         # Save baseline results
         if results.get('baseline_results'):
@@ -796,7 +846,11 @@ class HyperparamSearch:
         optimization_results_dict = {}
         for best_model in results['best_models']:
             alpha = best_model['alpha']
-            baseline = next((b for b in results['baseline_results'] if b['alpha'] == alpha), None)
+            # Handle case when baseline_results is None (--no-baseline flag)
+            if results['baseline_results'] is not None:
+                baseline = next((b for b in results['baseline_results'] if b['alpha'] == alpha), None)
+            else:
+                baseline = None
             optimization_results_dict[alpha] = {
                 'best': best_model,
                 'baseline': baseline if baseline else {'coverage': 0.0, 'avg_claims_retained': 0.0}

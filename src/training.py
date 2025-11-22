@@ -263,7 +263,9 @@ def train_conformal_scorer(
     train_ratio: float = 0.7,
     val_ratio: float = 0.15,
     verbose: bool = True,
-    dataset: Reasoning_Graph_Dataset = None
+    dataset: Reasoning_Graph_Dataset = None,
+    fold_idx: int = None,
+    n_folds: int = None
 ) -> Tuple[nn.Module, Dict[str, float]]:
     """
     Train a conformal scorer model.
@@ -272,6 +274,8 @@ def train_conformal_scorer(
         data_path: Path to dataset JSON file (optional if dataset provided)
         dataset: Pre-loaded dataset object (optional, for performance)
         device: 'auto' (default, uses MPS/CUDA/CPU), 'mps', 'cuda', or 'cpu'
+        fold_idx: Current fold index for K-fold CV (optional)
+        n_folds: Total number of folds for K-fold CV (optional)
         ... (other args)
 
     Returns:
@@ -304,7 +308,8 @@ def train_conformal_scorer(
     if dataset is None:
         dataset = Reasoning_Graph_Dataset(data_path, use_cols or ['frequency-score'])
     noise_dict = {i: np.random.normal(0, 1) for i in range(len(dataset))}
-    train_idx, val_idx, test_idx = split_dataset(dataset, train_ratio, val_ratio, seed)
+    train_idx, val_idx, test_idx = split_dataset(dataset, train_ratio, val_ratio, seed,
+                                                   fold_idx=fold_idx, n_folds=n_folds)
 
     if verbose:
         print(f"Splits: train={len(train_idx)}, val={len(val_idx)}, test={len(test_idx)}")

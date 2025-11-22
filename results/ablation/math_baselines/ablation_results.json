@@ -12,16 +12,16 @@
       "NX Reachability": {
         "coverage": 0.995049504950495,
         "coverage_std": 0.07018538058791002,
-        "avg_claims_retained": 0.4207920792079208,
-        "set_size_std": 1.0274275124808598,
-        "beta_mix": 1.0
+        "avg_claims_retained": 0.42574257425742573,
+        "set_size_std": 1.051604475711257,
+        "beta_mix": 0.9
       },
       "Claim Index": {
         "coverage": 0.995049504950495,
         "coverage_std": 0.07018538058791002,
-        "avg_claims_retained": 0.37623762376237624,
-        "set_size_std": 1.4981935336688073,
-        "beta_mix": 1.0
+        "avg_claims_retained": 0.3712871287128713,
+        "set_size_std": 1.487827616549378,
+        "beta_mix": 0.9
       },
       "Frequency Score": {
         "coverage": 0.995049504950495,
@@ -45,22 +45,22 @@
       "NX Reachability": {
         "coverage": 0.9851485148514851,
         "coverage_std": 0.12095833388980809,
-        "avg_claims_retained": 0.9207920792079208,
-        "set_size_std": 1.608659538629722,
+        "avg_claims_retained": 0.9108910891089109,
+        "set_size_std": 1.6050601290423323,
         "beta_mix": 0.0
       },
       "Claim Index": {
-        "coverage": 0.9851485148514851,
-        "coverage_std": 0.12095833388980809,
-        "avg_claims_retained": 0.8118811881188119,
-        "set_size_std": 2.2873430099767886,
+        "coverage": 0.9801980198019802,
+        "coverage_std": 0.1393192799947553,
+        "avg_claims_retained": 0.8366336633663366,
+        "set_size_std": 2.316117559401031,
         "beta_mix": 1.0
       },
       "Frequency Score": {
-        "coverage": 0.9801980198019802,
-        "coverage_std": 0.1393192799947553,
-        "avg_claims_retained": 0.3415841584158416,
-        "set_size_std": 1.6035707264104475,
+        "coverage": 0.9851485148514851,
+        "coverage_std": 0.1209583338898081,
+        "avg_claims_retained": 0.33663366336633666,
+        "set_size_std": 1.6030739513572803,
         "beta_mix": 0.0
       }
     }
@@ -78,9 +78,9 @@
       "NX Reachability": {
         "coverage": 0.9752475247524752,
         "coverage_std": 0.15536984976708135,
-        "avg_claims_retained": 1.5346534653465347,
-        "set_size_std": 2.2252571614016166,
-        "beta_mix": 0.8
+        "avg_claims_retained": 1.5891089108910892,
+        "set_size_std": 2.2392714953132806,
+        "beta_mix": 0.7
       },
       "Claim Index": {
         "coverage": 0.9752475247524752,
@@ -92,8 +92,8 @@
       "Frequency Score": {
         "coverage": 0.9752475247524752,
         "coverage_std": 0.15536984976708135,
-        "avg_claims_retained": 0.6732673267326733,
-        "set_size_std": 2.251991026181446,
+        "avg_claims_retained": 0.6435643564356436,
+        "set_size_std": 2.220891616579009,
         "beta_mix": 0.0
       }
     }
@@ -110,24 +110,24 @@
       },
       "NX Reachability": {
         "coverage": 0.9653465346534653,
-        "coverage_std": 0.18290052675159568,
-        "avg_claims_retained": 2.004950495049505,
-        "set_size_std": 2.689358429054316,
-        "beta_mix": 0.8
+        "coverage_std": 0.18290052675159565,
+        "avg_claims_retained": 2.0643564356435644,
+        "set_size_std": 2.716071863556474,
+        "beta_mix": 0.9
       },
       "Claim Index": {
-        "coverage": 0.9653465346534653,
-        "coverage_std": 0.18290052675159565,
-        "avg_claims_retained": 1.3465346534653466,
-        "set_size_std": 2.794746286025725,
-        "beta_mix": 0.6
+        "coverage": 0.9603960396039604,
+        "coverage_std": 0.19502688716427935,
+        "avg_claims_retained": 1.4108910891089108,
+        "set_size_std": 2.881226395581205,
+        "beta_mix": 0.7
       },
       "Frequency Score": {
         "coverage": 0.9653465346534653,
-        "coverage_std": 0.18290052675159565,
+        "coverage_std": 0.18290052675159568,
         "avg_claims_retained": 1.0148514851485149,
         "set_size_std": 2.665284192994902,
-        "beta_mix": 1.0
+        "beta_mix": 0.9
       }
     }
   },
@@ -142,25 +142,25 @@
         "beta_mix": 0.0
       },
       "NX Reachability": {
-        "coverage": 0.9504950495049505,
-        "coverage_std": 0.21691982475452123,
-        "avg_claims_retained": 2.227722772277228,
-        "set_size_std": 2.6453066532032583,
-        "beta_mix": 0.4
+        "coverage": 0.9554455445544554,
+        "coverage_std": 0.20632342558588818,
+        "avg_claims_retained": 2.207920792079208,
+        "set_size_std": 2.871218845210591,
+        "beta_mix": 1.0
       },
       "Claim Index": {
         "coverage": 0.9504950495049505,
         "coverage_std": 0.21691982475452123,
-        "avg_claims_retained": 1.8613861386138615,
-        "set_size_std": 3.235109690919785,
-        "beta_mix": 0.8
+        "avg_claims_retained": 1.811881188118812,
+        "set_size_std": 3.166072843952026,
+        "beta_mix": 0.5
       },
       "Frequency Score": {
-        "coverage": 0.9504950495049505,
-        "coverage_std": 0.21691982475452123,
-        "avg_claims_retained": 1.386138613861386,
-        "set_size_std": 3.0522522021514984,
-        "beta_mix": 0.6
+        "coverage": 0.9554455445544554,
+        "coverage_std": 0.20632342558588818,
+        "avg_claims_retained": 1.3663366336633664,
+        "set_size_std": 3.033550911753836,
+        "beta_mix": 0.5
       }
     }
   },
@@ -177,22 +177,22 @@
       "NX Reachability": {
         "coverage": 0.9455445544554455,
         "coverage_std": 0.22691419081912556,
-        "avg_claims_retained": 2.896039603960396,
-        "set_size_std": 2.928873699384522,
-        "beta_mix": 0.4
+        "avg_claims_retained": 2.905940594059406,
+        "set_size_std": 3.032181248735604,
+        "beta_mix": 0.5
       },
       "Claim Index": {
-        "coverage": 0.9405940594059405,
-        "coverage_std": 0.23638289873887766,
-        "avg_claims_retained": 2.257425742574257,
-        "set_size_std": 3.3923427616917876,
+        "coverage": 0.9455445544554455,
+        "coverage_std": 0.22691419081912556,
+        "avg_claims_retained": 2.237623762376238,
+        "set_size_std": 3.3981605823730234,
         "beta_mix": 0.8
       },
       "Frequency Score": {
         "coverage": 0.9455445544554455,
         "coverage_std": 0.22691419081912556,
-        "avg_claims_retained": 1.5940594059405941,
-        "set_size_std": 3.2063619241361603,
+        "avg_claims_retained": 1.5445544554455446,
+        "set_size_std": 3.1670480132643606,
         "beta_mix": 0.4
       }
     }
@@ -210,22 +210,22 @@
       "NX Reachability": {
         "coverage": 0.9306930693069307,
         "coverage_std": 0.2539753532352606,
-        "avg_claims_retained": 3.202970297029703,
-        "set_size_std": 3.0038574357261427,
+        "avg_claims_retained": 3.1683168316831685,
+        "set_size_std": 3.019964287149318,
         "beta_mix": 0.2
       },
       "Claim Index": {
-        "coverage": 0.9306930693069307,
-        "coverage_std": 0.25397535323526055,
-        "avg_claims_retained": 2.707920792079208,
-        "set_size_std": 3.616359505488085,
+        "coverage": 0.9356435643564357,
+        "coverage_std": 0.24538680656225206,
+        "avg_claims_retained": 2.623762376237624,
+        "set_size_std": 3.573420817588457,
         "beta_mix": 1.0
       },
       "Frequency Score": {
-        "coverage": 0.9306930693069307,
-        "coverage_std": 0.2539753532352606,
-        "avg_claims_retained": 1.9405940594059405,
-        "set_size_std": 3.4117495937799687,
+        "coverage": 0.9356435643564357,
+        "coverage_std": 0.24538680656225206,
+        "avg_claims_retained": 1.8613861386138615,
+        "set_size_std": 3.380285602118121,
         "beta_mix": 0.4
       }
     }
@@ -242,7 +242,7 @@
       },
       "NX Reachability": {
         "coverage": 0.9207920792079208,
-        "coverage_std": 0.27006300390071003,
+        "coverage_std": 0.27006300390071,
         "avg_claims_retained": 3.282178217821782,
         "set_size_std": 2.987528401276953,
         "beta_mix": 0.0
@@ -250,15 +250,15 @@
       "Claim Index": {
         "coverage": 0.9257425742574258,
         "coverage_std": 0.2621893599379279,
-        "avg_claims_retained": 3.381188118811881,
-        "set_size_std": 3.926079667896554,
+        "avg_claims_retained": 3.237623762376238,
+        "set_size_std": 3.841277930021853,
         "beta_mix": 1.0
       },
       "Frequency Score": {
-        "coverage": 0.9207920792079208,
-        "coverage_std": 0.27006300390071003,
-        "avg_claims_retained": 2.1782178217821784,
-        "set_size_std": 3.4951056007615082,
+        "coverage": 0.9257425742574258,
+        "coverage_std": 0.2621893599379279,
+        "avg_claims_retained": 2.1732673267326734,
+        "set_size_std": 3.497478330327534,
         "beta_mix": 1.0
       }
     }
@@ -274,25 +274,25 @@
         "beta_mix": 0.0
       },
       "NX Reachability": {
-        "coverage": 0.9108910891089109,
-        "coverage_std": 0.28490088257303287,
-        "avg_claims_retained": 4.0049504950495045,
-        "set_size_std": 3.470523007854048,
-        "beta_mix": 0.8
+        "coverage": 0.9158415841584159,
+        "coverage_std": 0.27762524540217726,
+        "avg_claims_retained": 3.8465346534653464,
+        "set_size_std": 3.3774459961219114,
+        "beta_mix": 0.7
       },
       "Claim Index": {
-        "coverage": 0.9108910891089109,
-        "coverage_std": 0.28490088257303287,
-        "avg_claims_retained": 3.6831683168316833,
-        "set_size_std": 3.9487576516508867,
+        "coverage": 0.9158415841584159,
+        "coverage_std": 0.27762524540217726,
+        "avg_claims_retained": 3.50990099009901,
+        "set_size_std": 3.932902713336967,
         "beta_mix": 1.0
       },
       "Frequency Score": {
-        "coverage": 0.9108910891089109,
-        "coverage_std": 0.28490088257303287,
-        "avg_claims_retained": 2.6485148514851486,
-        "set_size_std": 3.6641456222247144,
-        "beta_mix": 1.0
+        "coverage": 0.9158415841584159,
+        "coverage_std": 0.27762524540217726,
+        "avg_claims_retained": 2.297029702970297,
+        "set_size_std": 3.572570293789645,
+        "beta_mix": 0.9
       }
     }
   },
@@ -307,25 +307,25 @@
         "beta_mix": 0.0
       },
       "NX Reachability": {
-        "coverage": 0.900990099009901,
-        "coverage_std": 0.298675309485116,
-        "avg_claims_retained": 4.1683168316831685,
-        "set_size_std": 3.4984276720900502,
-        "beta_mix": 0.8
+        "coverage": 0.905940594059406,
+        "coverage_std": 0.29191134629317955,
+        "avg_claims_retained": 4.306930693069307,
+        "set_size_std": 3.398434625836966,
+        "beta_mix": 0.6
       },
       "Claim Index": {
-        "coverage": 0.900990099009901,
-        "coverage_std": 0.298675309485116,
-        "avg_claims_retained": 3.9356435643564356,
-        "set_size_std": 3.969040689104297,
-        "beta_mix": 1.0
+        "coverage": 0.905940594059406,
+        "coverage_std": 0.29191134629317955,
+        "avg_claims_retained": 3.896039603960396,
+        "set_size_std": 3.9893526806128223,
+        "beta_mix": 0.9
       },
       "Frequency Score": {
-        "coverage": 0.900990099009901,
-        "coverage_std": 0.298675309485116,
-        "avg_claims_retained": 3.366336633663366,
-        "set_size_std": 3.814310656942861,
-        "beta_mix": 0.6
+        "coverage": 0.905940594059406,
+        "coverage_std": 0.29191134629317955,
+        "avg_claims_retained": 3.2524752475247523,
+        "set_size_std": 3.7955965643216465,
+        "beta_mix": 0.9
       }
     }
   }

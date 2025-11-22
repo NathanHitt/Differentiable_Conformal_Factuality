@@ -21,6 +21,18 @@
     "has_unnecessary_dependencies",
     "problem_relevance",
     "uses_problem_data",
+    "linear_equations",
+    "quadratic_equations",
+    "polynomial_algebra",
+    "rational_expressions",
+    "exponents_logarithms",
+    "inequalities",
+    "sequences_series",
+    "functions",
+    "word_problems",
+    "coordinate_geometry",
+    "abstract_algebra",
+    "complex_numbers",
     "nx_in_degree",
     "nx_out_degree",
     "nx_pagerank",
@@ -39,33 +51,38 @@
   "search_space": {
     "temp": [
       0.1,
-      0.2,
       0.5,
       1.0
     ],
     "beta": [
       1,
-      5,
-      40,
-      100
+      5
     ],
     "gamma": [
-      1
+      0.5,
+      1,
+      1.5
     ],
     "lambda_": [
-      0.1,
-      0.3,
-      1
+      0.4,
+      0.6,
+      0.8,
+      1,
+      1.2,
+      1.5,
+      3
     ],
     "violation_mode": [
       "exponential"
     ],
     "squash_temp": [
+      0.4,
       0.8,
-      1.0
+      1
     ],
     "cutoff_temp": [
-      0.01
+      0.01,
+      0.5
     ],
     "lr": [
       0.015
@@ -83,7 +100,7 @@
   "n_workers": 6,
   "save_models": false,
   "output_dir": "./results",
-  "output_filename": "optimization_results_informative_graph",
+  "output_filename": "optimization_results_all_graph",
   "debug_mode": true,
   "exclude_perfect_coverage": false
 }

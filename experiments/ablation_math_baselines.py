@@ -31,7 +31,7 @@ import copy
 import random
 
 from src.hard.non_conformity import r_score, highest_risk_graph
-from src.utilities import compute_quantile
+from src.utilities import compute_quantile, generate_kfold_splits
 
 
 def evaluate_baseline_with_beta_sweep(
@@ -39,7 +39,7 @@ def evaluate_baseline_with_beta_sweep(
     alpha: float,
     score_type: str,
     beta_values: List[float],
-    n_folds: int = 20,
+    n_folds: int = 50,
     seed: int = 42
 ) -> Tuple[float, Dict]:
     """
@@ -47,9 +47,10 @@ def evaluate_baseline_with_beta_sweep(
 
     Uses the same methodology as optimize_baseline_beta_mix.py:
     - Fixed noise across all folds and beta values
-    - Proper K-fold CV with sequential fold assignment (no reshuffling)
+    - Proper K-fold CV with random fold assignment using sklearn KFold
     - Each fold: 1/K test, (K-1)/K calibration
     - Selects beta_mix that maximizes claims retained while meeting coverage target
+    - Default: 50-fold CV for more reliable statistical estimates
 
     Returns:
         optimal_beta: best beta_mix value
@@ -69,16 +70,17 @@ def evaluate_baseline_with_beta_sweep(
     results_by_beta = {}
 
     print(f"\n  Sweeping beta_mix for {score_type}:")
+
+    # Generate random K-fold splits once (same as optimization)
+    fold_assignments = generate_kfold_splits(len(questions), n_folds=n_folds, seed=seed)
+
     for beta in tqdm(beta_values, desc=f"  Beta sweep"):
         all_coverage, all_total_retained = [], []
 
-        # Proper K-fold cross-validation
-        fold_size = len(questions) // n_folds
+        # Proper K-fold cross-validation using random splits
         for fold in range(n_folds):
-            # Test set for this fold (1/K of data)
-            test_start = fold * fold_size
-            test_end = test_start + fold_size if fold < n_folds - 1 else len(questions)
-            test_idx = list(range(test_start, test_end))
+            # Test set for this fold (1/K of data, randomly assigned)
+            test_idx = fold_assignments[fold]
             # Calibration set is all remaining folds ((K-1)/K of data)
             cal_idx = [i for i in range(len(questions)) if i not in test_idx]
 
@@ -162,7 +164,7 @@ def run_ablation_study(
         learned_data = json.load(f)
 
     # Beta values to sweep
-    beta_values = [0.0, 0.2, 0.4, 0.6, 0.8, 1.0]
+    beta_values = [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
 
     # Methods to compare
     baseline_methods = {
@@ -201,7 +203,7 @@ def run_ablation_study(
         for method_name, score_type in baseline_methods.items():
             print(f"\nEvaluating {method_name}...")
             optimal_beta, results = evaluate_baseline_with_beta_sweep(
-                data_path, alpha, score_type, beta_values, n_folds=20, seed=seed
+                data_path, alpha, score_type, beta_values, n_folds=50, seed=seed
             )
             all_results[alpha_key]['methods'][method_name] = results
 
@@ -301,8 +303,8 @@ if __name__ == '__main__':
     print("  3. Claim Index (hard conformal, claim_index only)")
     print("  4. Frequency Score (hard conformal, frequency-score only)")
     print("\nMethodology:")
-    print("  - 20-fold cross-validation with proper sequential fold assignment")
-    print("  - For each baseline, sweep beta_mix ∈ [0.0, 0.2, 0.4, 0.6, 0.8, 1.0]")
+    print("  - 50-fold cross-validation with random fold assignment (sklearn KFold, seed=42)")
+    print("  - For each baseline, sweep beta_mix ∈ [0.0, 0.1, 0.2, ..., 0.9, 1.0] (11 values)")
     print("  - Select beta_mix that maximizes claims retained while meeting coverage target")
     print("  - Graph-level coverage: checks if predicted subgraph is coherently factual")
 
