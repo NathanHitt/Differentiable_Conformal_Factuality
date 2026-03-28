@@ -2,8 +2,8 @@
 # Python 3.10+
 
 # Core Deep Learning
-torch>=2.0
-torchsort>=0.1.10
+torch==2.0.1
+torchsort==0.1.10
 
 # Scientific Computing
 numpy>=1.24
