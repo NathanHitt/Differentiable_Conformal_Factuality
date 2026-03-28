@@ -30,6 +30,7 @@ def set_seed(seed: int):
     torch.manual_seed(seed)
     if torch.cuda.is_available():
         torch.cuda.manual_seed_all(seed)
+    # MPS doesn't have a separate seed function - torch.manual_seed handles it
 
 def split_indices(indices: List[int], cal_ratio: float = 0.5) -> Tuple[List[int], List[int]]:
     """Split indices into two groups."""

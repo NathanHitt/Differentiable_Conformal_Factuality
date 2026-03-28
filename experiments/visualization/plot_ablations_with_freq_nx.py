@@ -42,19 +42,33 @@ def plot_coverage_and_retention_with_freq_nx(
     freq_nx_results: Dict[str, Any],
     output_dir: Path
 ):
-    """Plot coverage and claim retention comparison including freq+nx results."""
+    """Plot coverage and claim retention comparison including freq+nx results.
+
+    Uses the same style as the optimization output plots (ICML 2-column format).
+    """
 
     # Get alphas from ablation results
     alphas = sorted([float(a) for a in ablation_results.keys()])
 
-    # Create figure with 2 subplots
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 5))
-
-    # Define styles
-    baseline_learned_style = {'color': '#1f77b4', 'marker': 'o', 'linestyle': '-', 'linewidth': 3}
-    freq_nx_style = {'color': '#2ca02c', 'marker': 's', 'linestyle': '--', 'linewidth': 2.5}
-    nx_only_style = {'color': '#ff7f0e', 'marker': '^', 'linestyle': ':', 'linewidth': 2}
-    freq_only_style = {'color': '#d62728', 'marker': 'v', 'linestyle': ':', 'linewidth': 2}
+    # Define styles (matching optimization output)
+    styles = {
+        'baseline_learned': {
+            'color': '#1f77b4', 'marker': 'o', 'linestyle': '-', 'linewidth': 3,
+            'label': 'Learned Model (All Features)', 'zorder': 4
+        },
+        'freq_nx': {
+            'color': '#2ca02c', 'marker': 's', 'linestyle': '--', 'linewidth': 2.5,
+            'label': 'Learned Model (Freq + NX)', 'zorder': 3
+        },
+        'nx_only': {
+            'color': '#ff7f0e', 'marker': '^', 'linestyle': ':', 'linewidth': 2,
+            'label': 'Hard Baseline (NX Only)', 'zorder': 2
+        },
+        'freq_only': {
+            'color': '#d62728', 'marker': 'v', 'linestyle': ':', 'linewidth': 2,
+            'label': 'Hard Baseline (Freq Only)', 'zorder': 2
+        },
+    }
 
     # Extract baseline learned model results
     baseline_coverage = []
@@ -98,16 +112,21 @@ def plot_coverage_and_retention_with_freq_nx(
                 freq_coverage.append(methods['Frequency Score']['coverage'])
                 freq_retention.append(methods['Frequency Score']['avg_claims_retained'])
 
-    # Plot all variants
-    ax1.plot(alphas, baseline_coverage, label='Learned Model (All Features)', zorder=4, **baseline_learned_style)
-    ax1.plot(alphas, freq_nx_coverage, label='Learned Model (Freq + NX)', zorder=3, **freq_nx_style)
-    ax1.plot(alphas, nx_coverage, label='Hard Baseline (NX Only)', zorder=2, **nx_only_style)
-    ax1.plot(alphas, freq_coverage, label='Hard Baseline (Freq Only)', zorder=2, **freq_only_style)
+    # ========================================
+    # 1. Combined plot (PNG) - for quick viewing
+    # ========================================
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 5))
 
-    ax2.plot(alphas, baseline_retention, label='Learned Model (All Features)', zorder=4, **baseline_learned_style)
-    ax2.plot(alphas, freq_nx_retention, label='Learned Model (Freq + NX)', zorder=3, **freq_nx_style)
-    ax2.plot(alphas, nx_retention, label='Hard Baseline (NX Only)', zorder=2, **nx_only_style)
-    ax2.plot(alphas, freq_retention, label='Hard Baseline (Freq Only)', zorder=2, **freq_only_style)
+    # Plot all variants
+    ax1.plot(alphas, baseline_coverage, **styles['baseline_learned'])
+    ax1.plot(alphas, freq_nx_coverage, **styles['freq_nx'])
+    ax1.plot(alphas, nx_coverage, **styles['nx_only'])
+    ax1.plot(alphas, freq_coverage, **styles['freq_only'])
+
+    ax2.plot(alphas, baseline_retention, **styles['baseline_learned'])
+    ax2.plot(alphas, freq_nx_retention, **styles['freq_nx'])
+    ax2.plot(alphas, nx_retention, **styles['nx_only'])
+    ax2.plot(alphas, freq_retention, **styles['freq_only'])
 
     # Add target coverage line
     target_coverage = [1 - alpha for alpha in alphas]
@@ -118,30 +137,74 @@ def plot_coverage_and_retention_with_freq_nx(
     ax1.set_ylabel("Coverage", fontsize=12)
     ax1.set_title("Coverage vs Alpha", fontsize=14, fontweight='bold')
     ax1.legend(fontsize=9, loc='best')
-    ax1.grid(True, alpha=0.3)
+    ax1.grid(True, alpha=0.3, linestyle='--')
 
     # Set dynamic y-axis range based on data to show all differences
     all_coverage_values = baseline_coverage + freq_nx_coverage + nx_coverage + freq_coverage
-    min_coverage = min(all_coverage_values)
-    max_coverage = max(all_coverage_values)
+    min_coverage = min(all_coverage_values) if all_coverage_values else 0.8
+    max_coverage = max(all_coverage_values) if all_coverage_values else 1.0
     y_margin = (max_coverage - min_coverage) * 0.1  # 10% margin
-    ax1.set_ylim([max(0.8, min_coverage - y_margin), min(1.0, max_coverage + y_margin)])
+    ax1.set_ylim([max(0.7, min_coverage - y_margin), min(1.0, max_coverage + y_margin)])
 
     # Configure retention plot
     ax2.set_xlabel("Alpha (Miscoverage Level)", fontsize=12)
     ax2.set_ylabel("Average Claims Retained", fontsize=12)
     ax2.set_title("Claim Retention vs Alpha", fontsize=14, fontweight='bold')
     ax2.legend(fontsize=9, loc='best')
-    ax2.grid(True, alpha=0.3)
+    ax2.grid(True, alpha=0.3, linestyle='--')
 
     plt.tight_layout()
 
-    # Save plot
+    # Save combined plot
     output_path = output_dir / "ablation_comparison_with_freq_nx.png"
     plt.savefig(output_path, dpi=300, bbox_inches='tight')
     print(f"✓ Saved comparison plot to {output_path}")
-
     plt.close()
+
+    # ========================================
+    # 2. Separate coverage plot (PDF for LaTeX/ICML)
+    # ========================================
+    fig, ax = plt.subplots(1, 1, figsize=(6, 4))
+
+    ax.plot(alphas, baseline_coverage, **styles['baseline_learned'])
+    ax.plot(alphas, freq_nx_coverage, **styles['freq_nx'])
+    ax.plot(alphas, nx_coverage, **styles['nx_only'])
+    ax.plot(alphas, freq_coverage, **styles['freq_only'])
+    ax.plot(alphas, target_coverage, 'k--', label='Target Coverage (1-α)', linewidth=2, zorder=1)
+
+    # Configure (NO TITLE for LaTeX) - ICML 2-column format
+    ax.set_xlabel("Miscoverage Level (α)", fontsize=14, fontweight='bold')
+    ax.set_ylabel("Coverage", fontsize=14, fontweight='bold')
+    ax.tick_params(axis='both', which='major', labelsize=12)
+    ax.legend(fontsize=11, loc='best', framealpha=0.95, edgecolor='black')
+    ax.grid(True, alpha=0.3, linestyle='--')
+    ax.set_ylim([max(0.7, min_coverage - y_margin), min(1.0, max_coverage + y_margin)])
+
+    plt.tight_layout()
+    plt.savefig(output_dir / 'coverage_vs_alpha.pdf', bbox_inches='tight', pad_inches=0.05)
+    print(f"✓ Saved: {output_dir / 'coverage_vs_alpha.pdf'}")
+    plt.close()
+
+    # ========================================
+    # 3. Separate retention plot (PDF for LaTeX/ICML)
+    # ========================================
+    fig, ax = plt.subplots(1, 1, figsize=(6, 4))
+
+    ax.plot(alphas, baseline_retention, **styles['baseline_learned'])
+    ax.plot(alphas, freq_nx_retention, **styles['freq_nx'])
+    ax.plot(alphas, nx_retention, **styles['nx_only'])
+    ax.plot(alphas, freq_retention, **styles['freq_only'])
+
+    # Configure (NO TITLE for LaTeX) - ICML 2-column format
+    ax.set_xlabel("Miscoverage Level (α)", fontsize=14, fontweight='bold')
+    ax.set_ylabel("Average Claims Retained", fontsize=14, fontweight='bold')
+    ax.tick_params(axis='both', which='major', labelsize=12)
+    ax.legend(fontsize=11, loc='best', framealpha=0.95, edgecolor='black')
+    ax.grid(True, alpha=0.3, linestyle='--')
+
+    plt.tight_layout()
+    plt.savefig(output_dir / 'retention_vs_alpha.pdf', bbox_inches='tight', pad_inches=0.05)
+    print(f"✓ Saved: {output_dir / 'retention_vs_alpha.pdf'}")
 
 
 def create_comparison_table(

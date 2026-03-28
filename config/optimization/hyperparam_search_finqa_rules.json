@@ -1,0 +1,55 @@
+{
+  "alphas": [
+    0.03,
+    0.04,
+    0.05,
+    0.06,
+    0.07,
+    0.08,
+    0.09,
+    0.1
+  ],
+  "dataset_path": "data/finqa_with_all_features.json",
+  "feature_cols": [
+    "frequency-score",
+    "nx_reachability",
+    "is_suspicious_op",
+    "composite_risk_score",
+    "cascading_risk",
+    "percent_operation_risk",
+    "chain_length"
+  ],
+  "base_hyperparams": {
+    "C": 6.0,
+    "beta_mix": 0.0
+  },
+  "exclude_perfect_coverage": false,
+  "debug_mode": true,
+  "search_space": {
+    "gamma": [0.5, 1.0, 2.0],
+    "lambda_": [0.3, 0.5, 0.7, 0.9, 1.0, 1.1],
+    "squash_temp": [0.4, 1.0],
+    "beta": [1],
+    "temp": [0.5, 1.0],
+    "violation_mode": ["exponential"],
+    "cutoff_temp": [0.01, 0.1],
+    "lr": [0.01, 0.015]
+  },
+  "training_config": {
+    "n_epochs": 100,
+    "seed": 42,
+    "train_ratio": 0.7,
+    "val_ratio": 0.15,
+    "cal_ratio": 0.5
+  },
+  "n_folds": 5,
+  "base_seed": 42,
+  "alpha_margin": 0.0,
+  "alpha_margin_pct": 0.0,
+  "evaluate_baseline": true,
+  "baseline_n_trials": 50,
+  "n_workers": 6,
+  "save_models": false,
+  "output_dir": "./results/finqa",
+  "output_filename": "optimization_results_finqa_rules"
+}

@@ -1,0 +1,134 @@
+{
+  "alphas": [
+    0.03,
+    0.04,
+    0.05,
+    0.06,
+    0.07,
+    0.08,
+    0.09,
+    0.1
+  ],
+  "dataset_path": "data/MATH_generated_annotations_with_nx_features.json",
+  "feature_cols": [
+    "frequency-score",
+    "claim_index",
+    "coherent_to_ancestors",
+    "inference_gap_size",
+    "has_missing_dependencies",
+    "has_unnecessary_dependencies",
+    "problem_relevance",
+    "uses_problem_data",
+    "linear_equations",
+    "quadratic_equations",
+    "polynomial_algebra",
+    "rational_expressions",
+    "exponents_logarithms",
+    "inequalities",
+    "sequences_series",
+    "functions",
+    "word_problems",
+    "coordinate_geometry",
+    "abstract_algebra",
+    "complex_numbers",
+    "nx_in_degree",
+    "nx_out_degree",
+    "nx_pagerank",
+    "nx_betweenness",
+    "nx_closeness",
+    "nx_clustering",
+    "nx_is_source",
+    "nx_is_sink",
+    "nx_reachability",
+    "nx_depth_from_sources"
+  ],
+  "base_hyperparams": {
+    "C": 6.0,
+    "beta_mix": 0.0
+  },
+  "exclude_perfect_coverage": false,
+  "debug_mode": true,
+  "search_space": {
+    "gamma": [1.5, 2.0, 5.0],
+    "lambda_": [1.3, 1.5, 1.7],
+    "beta": [1],
+    "temp": [0.1],
+    "violation_mode": ["exponential"],
+    "lr": [0.015]
+  },
+  "per_alpha_search_space": {
+    "0.03": {
+      "lambda_": [1.20, 1.25, 1.30, 1.35, 1.40],
+      "gamma": [4.0, 5.0, 6.0],
+      "squash_temp": [1.0],
+      "temp": [1.0],
+      "cutoff_temp": [0.5]
+    },
+    "0.04": {
+      "lambda_": [1.20, 1.25, 1.30, 1.35, 1.40],
+      "gamma": [4.0, 5.0, 6.0],
+      "squash_temp": [2.0],
+      "temp": [0.1],
+      "cutoff_temp": [0.1]
+    },
+    "0.05": {
+      "lambda_": [1.30, 1.35, 1.40, 1.45, 1.50],
+      "gamma": [4.0, 5.0, 6.0],
+      "squash_temp": [2.0],
+      "temp": [0.1],
+      "cutoff_temp": [0.1]
+    },
+    "0.06": {
+      "lambda_": [1.50, 1.55, 1.60, 1.65, 1.70],
+      "gamma": [4.0, 5.0, 6.0],
+      "squash_temp": [0.4],
+      "temp": [0.1],
+      "cutoff_temp": [0.1]
+    },
+    "0.07": {
+      "lambda_": [1.60, 1.65, 1.70, 1.75, 1.80],
+      "gamma": [1.0, 1.5, 2.0],
+      "squash_temp": [0.4],
+      "temp": [0.1],
+      "cutoff_temp": [0.1]
+    },
+    "0.08": {
+      "lambda_": [1.60, 1.65, 1.70, 1.75, 1.80],
+      "gamma": [4.0, 5.0, 6.0],
+      "squash_temp": [1.0],
+      "temp": [0.1],
+      "cutoff_temp": [0.1]
+    },
+    "0.09": {
+      "lambda_": [1.60, 1.65, 1.70, 1.75, 1.80],
+      "gamma": [1.5, 2.0, 2.5],
+      "squash_temp": [0.4],
+      "temp": [0.1],
+      "cutoff_temp": [0.01]
+    },
+    "0.1": {
+      "lambda_": [1.70, 1.75, 1.80, 1.85, 1.90],
+      "gamma": [4.0, 5.0, 6.0],
+      "squash_temp": [2.0],
+      "temp": [0.1],
+      "cutoff_temp": [0.5]
+    }
+  },
+  "training_config": {
+    "n_epochs": 100,
+    "seed": 42,
+    "train_ratio": 0.7,
+    "val_ratio": 0.15,
+    "cal_ratio": 0.5
+  },
+  "n_folds": 20,
+  "base_seed": 42,
+  "alpha_margin": 0.0,
+  "alpha_margin_pct": 0.0,
+  "evaluate_baseline": true,
+  "baseline_n_trials": 50,
+  "n_workers": 6,
+  "save_models": false,
+  "output_dir": "./results/math_anneal",
+  "output_filename": "optimization_results_math_anneal"
+}

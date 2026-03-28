@@ -1,0 +1,98 @@
+{
+  "alphas": [
+    0.01,
+    0.02
+  ],
+  "dataset_path": "data/MATH_generated_annotations_with_nx_features.json",
+  "feature_cols": [
+    "frequency-score",
+    "claim_index",
+    "coherent_to_ancestors",
+    "inference_gap_size",
+    "has_missing_dependencies",
+    "has_unnecessary_dependencies",
+    "problem_relevance",
+    "uses_problem_data",
+    "linear_equations",
+    "quadratic_equations",
+    "polynomial_algebra",
+    "rational_expressions",
+    "exponents_logarithms",
+    "inequalities",
+    "sequences_series",
+    "functions",
+    "word_problems",
+    "coordinate_geometry",
+    "abstract_algebra",
+    "complex_numbers",
+    "nx_in_degree",
+    "nx_out_degree",
+    "nx_pagerank",
+    "nx_betweenness",
+    "nx_closeness",
+    "nx_clustering",
+    "nx_is_source",
+    "nx_is_sink",
+    "nx_reachability",
+    "nx_depth_from_sources"
+  ],
+  "base_hyperparams": {
+    "C": 6.0,
+    "beta_mix": 0.0,
+    "model_class": "WarmStartLogisticClaimScorer",
+    "model_kwargs": {
+      "align_dim": 0,
+      "init_scale": 1.0
+    }
+  },
+  "search_space": {
+    "temp": [
+      0.1,
+      0.5,
+      1.0
+    ],
+    "beta": [
+      1
+    ],
+    "gamma": [
+      1.0,
+      2.0,
+      5.0
+    ],
+    "lambda_": [
+      1.5,
+      1.8,
+      2.0,
+      2.2,
+      2.5,
+      3.0
+    ],
+    "violation_mode": [
+      "exponential"
+    ],
+    "squash_temp": [
+      0.8
+    ],
+    "cutoff_temp": [
+      0.1
+    ],
+    "lr": [
+      0
+    ]
+  },
+  "training_config": {
+    "n_epochs": 1,
+    "seed": 42,
+    "train_ratio": 0.7,
+    "val_ratio": 0.15,
+    "cal_ratio": 0.5
+  },
+  "evaluate_baseline": true,
+  "baseline_n_trials": 50,
+  "n_workers": 6,
+  "save_models": false,
+  "output_dir": "./results/math_strict_alpha",
+  "output_filename": "optimization_results_math_strict_alpha",
+  "debug_mode": true,
+  "exclude_perfect_coverage": false
+}

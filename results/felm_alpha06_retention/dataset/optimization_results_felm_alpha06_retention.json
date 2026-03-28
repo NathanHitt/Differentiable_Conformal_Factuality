@@ -1,0 +1,51 @@
+{
+  "results": {
+    "0.06": {
+      "alpha": 0.06,
+      "target_coverage": 0.94,
+      "learned": {
+        "coverage": 0.9340073529411764,
+        "avg_claims_retained": 1.4983455882352943,
+        "precision": 0.28091039781297134,
+        "marginal_coverage": 0.0,
+        "method": "fold_averaged_cv"
+      },
+      "baseline": {
+        "coverage": 0.9461445783132528,
+        "avg_claims_retained": 3.267108433734939,
+        "precision": 0.7097722317842801,
+        "marginal_coverage": 0.0,
+        "method": "fold_averaged_cv"
+      },
+      "hyperparams": {
+        "temp": 1.0,
+        "beta": 1,
+        "gamma": 0.5,
+        "lambda_": 4.5,
+        "violation_mode": "exponential",
+        "squash_temp": 0.4,
+        "cutoff_temp": 0.01,
+        "lr": 0.01,
+        "hard_coverage_mean": 0.9340073529411764,
+        "hard_coverage_std": 0.059559674558190036,
+        "hard_avg_claims_retained_mean": 1.4983455882352943,
+        "hard_avg_claims_retained_std": 0.8692466211099047,
+        "hard_precision_mean": 0.28091039781297134,
+        "hard_precision_std": 0.1527680417561023
+      },
+      "metadata": {
+        "n_folds": 20,
+        "data_source": "held_out_test_sets_per_fold"
+      }
+    }
+  },
+  "metadata": {
+    "timestamp": "2025-12-20T09:09:04.471395",
+    "dataset": "data/felm_annotated_with_nx_features.json",
+    "source": "hyperparameter_optimization",
+    "n_folds": 20,
+    "alpha_margin": 0.0,
+    "alpha_margin_pct": 0.0,
+    "evaluation_method": "cross_validated_on_held_out_sets"
+  }
+}

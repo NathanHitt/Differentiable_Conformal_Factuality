@@ -292,13 +292,21 @@ $\alpha$ & $\tau_{\text{hard}}$ & $\tau_{\text{soft}}$ & Cov & Prec & Size & Agr
 
 def main():
     """Run prediction validation using entire dataset."""
+    import argparse
+    parser = argparse.ArgumentParser(description='Prediction validation analysis')
+    parser.add_argument('--config', type=str, default=None,
+                        help='Path to config file (default: config/evaluation_config.json)')
+    args = parser.parse_args()
 
     print("="*80)
     print("PREDICTION VALIDATION ANALYSIS")
     print("="*80)
 
     # Load config
-    config_path = Path(__file__).parent.parent / 'config/evaluation_config.json'
+    if args.config:
+        config_path = Path(args.config)
+    else:
+        config_path = Path(__file__).parent.parent / 'config/evaluation_config.json'
     with open(config_path, 'r') as f:
         config = json.load(f)
 

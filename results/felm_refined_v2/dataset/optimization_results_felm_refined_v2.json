@@ -1,0 +1,393 @@
+{
+  "results": {
+    "0.01": {
+      "alpha": 0.01,
+      "target_coverage": 0.99,
+      "learned": {
+        "coverage": 0.9886507936507936,
+        "avg_claims_retained": 0.23460317460317456,
+        "precision": 0.06749007936507936,
+        "marginal_coverage": 0.0,
+        "method": "fold_averaged_cv"
+      },
+      "baseline": {
+        "coverage": 0.9918873239436619,
+        "avg_claims_retained": 0.4446760563380282,
+        "precision": 0.13114084507042253,
+        "marginal_coverage": 0.0,
+        "method": "fold_averaged_cv"
+      },
+      "hyperparams": {
+        "temp": 1.0,
+        "beta": 1,
+        "gamma": 1.5,
+        "lambda_": 0.8,
+        "violation_mode": "exponential",
+        "squash_temp": 0.8,
+        "cutoff_temp": 0.01,
+        "lr": 0.015,
+        "hard_coverage_mean": 0.9886507936507936,
+        "hard_coverage_std": 0.018881717993244618,
+        "hard_avg_claims_retained_mean": 0.23460317460317456,
+        "hard_avg_claims_retained_std": 0.17954293050740736,
+        "hard_precision_mean": 0.06749007936507936,
+        "hard_precision_std": 0.04056674991304061
+      },
+      "metadata": {
+        "n_folds": 20,
+        "data_source": "held_out_test_sets_per_fold"
+      }
+    },
+    "0.02": {
+      "alpha": 0.02,
+      "target_coverage": 0.98,
+      "learned": {
+        "coverage": 0.9773809523809524,
+        "avg_claims_retained": 0.9075396825396824,
+        "precision": 0.2555011337868481,
+        "marginal_coverage": 0.0,
+        "method": "fold_averaged_cv"
+      },
+      "baseline": {
+        "coverage": 0.9808450704225352,
+        "avg_claims_retained": 0.8967887323943661,
+        "precision": 0.2575446009389671,
+        "marginal_coverage": 0.0,
+        "method": "fold_averaged_cv"
+      },
+      "hyperparams": {
+        "temp": 1.0,
+        "beta": 1,
+        "gamma": 1.0,
+        "lambda_": 1.4,
+        "violation_mode": "exponential",
+        "squash_temp": 0.8,
+        "cutoff_temp": 0.01,
+        "lr": 0.015,
+        "hard_coverage_mean": 0.9773809523809524,
+        "hard_coverage_std": 0.027706825483668544,
+        "hard_avg_claims_retained_mean": 0.9075396825396824,
+        "hard_avg_claims_retained_std": 0.2815391035324192,
+        "hard_precision_mean": 0.2555011337868481,
+        "hard_precision_std": 0.0898998482794998
+      },
+      "metadata": {
+        "n_folds": 20,
+        "data_source": "held_out_test_sets_per_fold"
+      }
+    },
+    "0.03": {
+      "alpha": 0.03,
+      "target_coverage": 0.97,
+      "learned": {
+        "coverage": 0.968968253968254,
+        "avg_claims_retained": 1.4461904761904762,
+        "precision": 0.3895017636684303,
+        "marginal_coverage": 0.0,
+        "method": "fold_averaged_cv"
+      },
+      "baseline": {
+        "coverage": 0.9710985915492957,
+        "avg_claims_retained": 1.180281690140845,
+        "precision": 0.33245070422535217,
+        "marginal_coverage": 0.0,
+        "method": "fold_averaged_cv"
+      },
+      "hyperparams": {
+        "temp": 1.0,
+        "beta": 1,
+        "gamma": 1.5,
+        "lambda_": 1.35,
+        "violation_mode": "exponential",
+        "squash_temp": 0.8,
+        "cutoff_temp": 0.01,
+        "lr": 0.015,
+        "hard_coverage_mean": 0.968968253968254,
+        "hard_coverage_std": 0.030918683325523853,
+        "hard_avg_claims_retained_mean": 1.4461904761904762,
+        "hard_avg_claims_retained_std": 0.6224556980170983,
+        "hard_precision_mean": 0.3895017636684303,
+        "hard_precision_std": 0.148490521557211
+      },
+      "metadata": {
+        "n_folds": 20,
+        "data_source": "held_out_test_sets_per_fold"
+      }
+    },
+    "0.04": {
+      "alpha": 0.04,
+      "target_coverage": 0.96,
+      "learned": {
+        "coverage": 0.9548015873015873,
+        "avg_claims_retained": 1.8394841269841273,
+        "precision": 0.4992717251883918,
+        "marginal_coverage": 0.0,
+        "method": "fold_averaged_cv"
+      },
+      "baseline": {
+        "coverage": 0.9588732394366198,
+        "avg_claims_retained": 1.447492957746479,
+        "precision": 0.40163380281690136,
+        "marginal_coverage": 0.0,
+        "method": "fold_averaged_cv"
+      },
+      "hyperparams": {
+        "temp": 1.0,
+        "beta": 1,
+        "gamma": 1.5,
+        "lambda_": 1.35,
+        "violation_mode": "exponential",
+        "squash_temp": 0.8,
+        "cutoff_temp": 0.01,
+        "lr": 0.015,
+        "hard_coverage_mean": 0.9548015873015873,
+        "hard_coverage_std": 0.03389128183812011,
+        "hard_avg_claims_retained_mean": 1.8394841269841273,
+        "hard_avg_claims_retained_std": 0.5131260118565807,
+        "hard_precision_mean": 0.4992717251883918,
+        "hard_precision_std": 0.10136902853657971
+      },
+      "metadata": {
+        "n_folds": 20,
+        "data_source": "held_out_test_sets_per_fold"
+      }
+    },
+    "0.05": {
+      "alpha": 0.05,
+      "target_coverage": 0.95,
+      "learned": {
+        "coverage": 0.9448412698412698,
+        "avg_claims_retained": 1.9813492063492064,
+        "precision": 0.5023523751380894,
+        "marginal_coverage": 0.0,
+        "method": "fold_averaged_cv"
+      },
+      "baseline": {
+        "coverage": 0.9509859154929577,
+        "avg_claims_retained": 1.6611830985915492,
+        "precision": 0.45214741784037554,
+        "marginal_coverage": 0.0,
+        "method": "fold_averaged_cv"
+      },
+      "hyperparams": {
+        "temp": 1.0,
+        "beta": 1,
+        "gamma": 1.0,
+        "lambda_": 1.35,
+        "violation_mode": "exponential",
+        "squash_temp": 0.8,
+        "cutoff_temp": 0.01,
+        "lr": 0.015,
+        "hard_coverage_mean": 0.9448412698412698,
+        "hard_coverage_std": 0.042664543716081,
+        "hard_avg_claims_retained_mean": 1.9813492063492064,
+        "hard_avg_claims_retained_std": 0.7092427135736888,
+        "hard_precision_mean": 0.5023523751380894,
+        "hard_precision_std": 0.1438852905334853
+      },
+      "metadata": {
+        "n_folds": 20,
+        "data_source": "held_out_test_sets_per_fold"
+      }
+    },
+    "0.06": {
+      "alpha": 0.06,
+      "target_coverage": 0.94,
+      "learned": {
+        "coverage": 0.9378968253968255,
+        "avg_claims_retained": 1.8183333333333334,
+        "precision": 0.47411111111111104,
+        "marginal_coverage": 0.0,
+        "method": "fold_averaged_cv"
+      },
+      "baseline": {
+        "coverage": 0.9394366197183099,
+        "avg_claims_retained": 1.9679999999999997,
+        "precision": 0.5214323272971161,
+        "marginal_coverage": 0.0,
+        "method": "fold_averaged_cv"
+      },
+      "hyperparams": {
+        "temp": 1.0,
+        "beta": 1,
+        "gamma": 1.0,
+        "lambda_": 1.9,
+        "violation_mode": "exponential",
+        "squash_temp": 0.8,
+        "cutoff_temp": 0.01,
+        "lr": 0.015,
+        "hard_coverage_mean": 0.9378968253968255,
+        "hard_coverage_std": 0.03534364554517941,
+        "hard_avg_claims_retained_mean": 1.8183333333333334,
+        "hard_avg_claims_retained_std": 1.022265936780956,
+        "hard_precision_mean": 0.47411111111111104,
+        "hard_precision_std": 0.25585673659023356
+      },
+      "metadata": {
+        "n_folds": 20,
+        "data_source": "held_out_test_sets_per_fold"
+      }
+    },
+    "0.07": {
+      "alpha": 0.07,
+      "target_coverage": 0.9299999999999999,
+      "learned": {
+        "coverage": 0.9238095238095239,
+        "avg_claims_retained": 2.3774206349206346,
+        "precision": 0.6131025132275132,
+        "marginal_coverage": 0.0,
+        "method": "fold_averaged_cv"
+      },
+      "baseline": {
+        "coverage": 0.9312676056338028,
+        "avg_claims_retained": 2.2001690140845067,
+        "precision": 0.5760910798122065,
+        "marginal_coverage": 0.0,
+        "method": "fold_averaged_cv"
+      },
+      "hyperparams": {
+        "temp": 1.0,
+        "beta": 1,
+        "gamma": 1.25,
+        "lambda_": 1.85,
+        "violation_mode": "exponential",
+        "squash_temp": 0.8,
+        "cutoff_temp": 0.01,
+        "lr": 0.015,
+        "hard_coverage_mean": 0.9238095238095239,
+        "hard_coverage_std": 0.0449012802546422,
+        "hard_avg_claims_retained_mean": 2.3774206349206346,
+        "hard_avg_claims_retained_std": 0.8892500143348084,
+        "hard_precision_mean": 0.6131025132275132,
+        "hard_precision_std": 0.20975714622619804
+      },
+      "metadata": {
+        "n_folds": 20,
+        "data_source": "held_out_test_sets_per_fold"
+      }
+    },
+    "0.08": {
+      "alpha": 0.08,
+      "target_coverage": 0.92,
+      "learned": {
+        "coverage": 0.9423015873015872,
+        "avg_claims_retained": 0.834126984126984,
+        "precision": 0.20574735449735448,
+        "marginal_coverage": 0.0,
+        "method": "fold_averaged_cv"
+      },
+      "baseline": {
+        "coverage": 0.9214647887323943,
+        "avg_claims_retained": 2.4501971830985916,
+        "precision": 0.6371147999105745,
+        "marginal_coverage": 0.0,
+        "method": "fold_averaged_cv"
+      },
+      "hyperparams": {
+        "temp": 1.0,
+        "beta": 1,
+        "gamma": 1.0,
+        "lambda_": 2.1,
+        "violation_mode": "exponential",
+        "squash_temp": 0.8,
+        "cutoff_temp": 0.01,
+        "lr": 0.015,
+        "hard_coverage_mean": 0.9423015873015872,
+        "hard_coverage_std": 0.032533003573164895,
+        "hard_avg_claims_retained_mean": 0.834126984126984,
+        "hard_avg_claims_retained_std": 0.3530217254282499,
+        "hard_precision_mean": 0.20574735449735448,
+        "hard_precision_std": 0.08099254347940871
+      },
+      "metadata": {
+        "n_folds": 20,
+        "data_source": "held_out_test_sets_per_fold"
+      }
+    },
+    "0.09": {
+      "alpha": 0.09,
+      "target_coverage": 0.91,
+      "learned": {
+        "coverage": 0.9139285714285714,
+        "avg_claims_retained": 2.760357142857143,
+        "precision": 0.7079765419765419,
+        "marginal_coverage": 0.0,
+        "method": "fold_averaged_cv"
+      },
+      "baseline": {
+        "coverage": 0.9079999999999998,
+        "avg_claims_retained": 2.6562816901408444,
+        "precision": 0.6821681198300918,
+        "marginal_coverage": 0.0,
+        "method": "fold_averaged_cv"
+      },
+      "hyperparams": {
+        "temp": 1.0,
+        "beta": 1,
+        "gamma": 1.0,
+        "lambda_": 1.65,
+        "violation_mode": "exponential",
+        "squash_temp": 0.8,
+        "cutoff_temp": 0.01,
+        "lr": 0.015,
+        "hard_coverage_mean": 0.9139285714285714,
+        "hard_coverage_std": 0.04530729530451504,
+        "hard_avg_claims_retained_mean": 2.760357142857143,
+        "hard_avg_claims_retained_std": 0.444718557405786,
+        "hard_precision_mean": 0.7079765419765419,
+        "hard_precision_std": 0.05769065357895684
+      },
+      "metadata": {
+        "n_folds": 20,
+        "data_source": "held_out_test_sets_per_fold"
+      }
+    },
+    "0.1": {
+      "alpha": 0.1,
+      "target_coverage": 0.9,
+      "learned": {
+        "coverage": 0.896904761904762,
+        "avg_claims_retained": 2.809166666666667,
+        "precision": 0.7147747107389966,
+        "marginal_coverage": 0.0,
+        "method": "fold_averaged_cv"
+      },
+      "baseline": {
+        "coverage": 0.9007887323943662,
+        "avg_claims_retained": 2.7548732394366198,
+        "precision": 0.7018582606751622,
+        "marginal_coverage": 0.0,
+        "method": "fold_averaged_cv"
+      },
+      "hyperparams": {
+        "temp": 1.0,
+        "beta": 1,
+        "gamma": 1.25,
+        "lambda_": 1.9,
+        "violation_mode": "exponential",
+        "squash_temp": 0.8,
+        "cutoff_temp": 0.01,
+        "lr": 0.015,
+        "hard_coverage_mean": 0.896904761904762,
+        "hard_coverage_std": 0.04365072150066185,
+        "hard_avg_claims_retained_mean": 2.809166666666667,
+        "hard_avg_claims_retained_std": 0.4092300437529025,
+        "hard_precision_mean": 0.7147747107389966,
+        "hard_precision_std": 0.056444492319742565
+      },
+      "metadata": {
+        "n_folds": 20,
+        "data_source": "held_out_test_sets_per_fold"
+      }
+    }
+  },
+  "metadata": {
+    "timestamp": "2026-01-13T16:24:38.652427",
+    "dataset": "data/felm_no_writing_with_nx_features.json",
+    "source": "hyperparameter_optimization",
+    "n_folds": 20,
+    "alpha_margin": 0.0,
+    "alpha_margin_pct": 0.0,
+    "evaluation_method": "cross_validated_on_held_out_sets"
+  }
+}

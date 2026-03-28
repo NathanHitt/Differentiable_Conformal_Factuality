@@ -545,8 +545,14 @@ def metric3_temperature_convergence(dataset: Reasoning_Graph_Dataset, config: Di
 
 
 def main():
+    import argparse
+    parser = argparse.ArgumentParser(description='Clean calibration validation analysis')
+    parser.add_argument('--config', type=str, default='config/evaluation_config.json',
+                        help='Path to config file')
+    args = parser.parse_args()
+
     # Load config
-    config_path = Path('config/evaluation_config.json')
+    config_path = Path(args.config)
     with open(config_path) as f:
         config = json.load(f)['calibration_validation']
 

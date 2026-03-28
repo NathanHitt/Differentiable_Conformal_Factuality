@@ -450,16 +450,22 @@ def compute_nonconformity_score(
         tau_tilde: scalar nonconformity score (soft threshold)
         cache (optional): dict of intermediate values if return_cache=True
     """
-    ancestors = x['ancestors']
-    device = ancestors.device if torch.is_tensor(ancestors) else torch.device('cpu')
-    ancestors = torch.as_tensor(ancestors, device=device)
+    # Get device from model parameters (not from data tensors which are on CPU)
+    # Handle models with no parameters (like ForwardScorer)
+    try:
+        device = next(scorer.parameters()).device
+    except StopIteration:
+        device = torch.device('cpu')
+
+    ancestors = torch.as_tensor(x['ancestors'], device=device)
     y = y.to(device)
 
     if debugger:
         debugger.nonconformity_score_start(noise_val, C, beta_mix, margin, temp, beta, gamma, lambda_, eps_keep, eps_val, 1e-12)
 
-    # Get scores from model
-    scores = scorer.forward(x['features'])
+    # Get scores from model - ensure features are on correct device
+    features = torch.as_tensor(x['features'], device=device)
+    scores = scorer.forward(features)
     scores = scores.to(device).float()
 
     # Compute risk
@@ -529,11 +535,16 @@ def soft_quantile(
     if values.ndim == 1:
         values = values.unsqueeze(0)
 
+    # Save original device (torchsort doesn't support MPS, need to use CPU)
+    original_device = values.device
+    if original_device.type == 'mps':
+        values = values.cpu()
+
     n = values.size(1)
     # Match hard quantile formula: ceil((n+1)*(1-alpha)) - 1 (0-indexed)
     target_idx = np.ceil((n + 1) * (1 - q)) - 1
 
-    # Differentiable soft sort using torchsort
+    # Differentiable soft sort using torchsort (CPU only for now)
     sorted_vals = torchsort.soft_sort(values, regularization_strength=regularization_strength)
 
     # Soft indexing with Gaussian weights
@@ -543,6 +554,10 @@ def soft_quantile(
     weights = weights / weights.sum()
 
     result = (weights * sorted_vals[0]).sum()
+
+    # Move result back to original device
+    if original_device.type == 'mps':
+        result = result.to(original_device)
 
     if debugger:
         debugger.soft_quantile(values.squeeze(), q, regularization_strength, target_idx, weights, sorted_vals.squeeze(), result)
@@ -670,9 +685,16 @@ def predict(
 
     predictions = []
 
-    # Ensure tau_tilde is a tensor
+    # Ensure tau_tilde is a tensor on the correct device (get device from scorer)
+    # Handle models with no parameters (like ForwardScorer)
+    try:
+        device = next(scorer.parameters()).device
+    except StopIteration:
+        device = torch.device('cpu')
     if not isinstance(tau_tilde, torch.Tensor):
-        tau_tilde = torch.tensor(tau_tilde, dtype=torch.float32)
+        tau_tilde = torch.tensor(tau_tilde, dtype=torch.float32, device=device)
+    else:
+        tau_tilde = tau_tilde.to(device)
     if tau_tilde.ndim == 0:
         tau_tilde = tau_tilde.unsqueeze(0)
 
@@ -680,10 +702,10 @@ def predict(
         if debugger:
             debugger.prediction_example(i+1, len(X))
 
-        # Extract data
-        features = x['features']  # [n_nodes, n_features] tensor
-        adj = x['adj']  # [n_nodes, n_nodes] tensor
-        ancestors = x['ancestors']  # [n_nodes, n_nodes] tensor
+        # Extract data and ensure all tensors are on the correct device
+        features = torch.as_tensor(x['features'], device=device)  # [n_nodes, n_features] tensor
+        adj = torch.as_tensor(x['adj'], device=device)  # [n_nodes, n_nodes] tensor
+        ancestors = torch.as_tensor(x['ancestors'], device=device)  # [n_nodes, n_nodes] tensor
 
         # Get scores from model
         scores = scorer.forward(features)  # [n_nodes] tensor

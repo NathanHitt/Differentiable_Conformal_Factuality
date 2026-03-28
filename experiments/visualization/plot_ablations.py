@@ -43,7 +43,7 @@ def plot_coverage_and_retention(results: Dict[str, Any], output_dir: Path):
     alphas = sorted([float(a) for a in first_variant.keys()])
 
     # Create figure with 2 subplots
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 5))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5))
 
     # Define colors and markers
     baseline_style = {'color': '#ff7f0e', 'marker': 's', 'linestyle': '--', 'linewidth': 2.5}
@@ -104,16 +104,18 @@ def plot_coverage_and_retention(results: Dict[str, Any], output_dir: Path):
     ax1.set_xlabel("Alpha (Miscoverage Level)", fontsize=12)
     ax1.set_ylabel("Coverage", fontsize=12)
     ax1.set_title("Coverage vs Alpha", fontsize=14, fontweight='bold')
-    ax1.legend(fontsize=9, loc='best')
+    ax1.legend(fontsize=11, loc='best')
     ax1.grid(True, alpha=0.3)
     ax1.set_ylim([0.8, 1.0])
+    ax1.set_xticks(np.arange(min(alphas), max(alphas) + 0.005, 0.01))
 
     # Configure retention plot
     ax2.set_xlabel("Alpha (Miscoverage Level)", fontsize=12)
     ax2.set_ylabel("Average Claims Retained", fontsize=12)
     ax2.set_title("Claim Retention vs Alpha", fontsize=14, fontweight='bold')
-    ax2.legend(fontsize=9, loc='best')
+    ax2.legend(fontsize=11, loc='best')
     ax2.grid(True, alpha=0.3)
+    ax2.set_xticks(np.arange(min(alphas), max(alphas) + 0.005, 0.01))
 
     plt.tight_layout()
 

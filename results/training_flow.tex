@@ -1,0 +1,100 @@
+\begin{figure}[!htbp]
+\centering
+\scalebox{0.57}{
+\begin{tikzpicture}[
+    node distance=0.4cm and 1.0cm,
+    box/.style={rectangle, draw, minimum width=2.4cm, minimum height=0.55cm, align=center, font=\normalsize},
+    stage/.style={box, fill=blue!10},
+    data/.style={box, fill=gray!10},
+    loss/.style={box, fill=red!15},
+    arrow/.style={->, >=stealth, thick},
+    backward/.style={->, >=stealth, red!70, dashed, line width=0.8pt}
+]
+
+% Input
+\node[data] (features) {Features $\mathbf{x}_v$};
+
+% Stage 1: Scorer
+\node[stage, below=of features] (scorer) {Scorer $\pi_\theta$};
+
+% Stage 2: Risk
+\node[stage, below=of scorer] (risk) {Risk Computation};
+
+% LEFT BRANCH: Calibration
+\node[stage, below left=1.0cm and 1.2cm of risk] (tau_grid) {Tau Grid $\mathcal{T}$};
+\node[stage, below=of tau_grid] (soft_keep_cal) {Soft Keep};
+\node[stage, below=of soft_keep_cal] (coherence_cal) {Ancestor Coherence};
+\node[stage, below=of coherence_cal] (validity) {Validity on Negatives};
+\node[stage, below=of validity] (violation) {Violation Mapping};
+\node[stage, below=of violation] (supremum) {Soft Supremum};
+\node[stage, below=of supremum] (quantile) {Soft Quantile};
+
+% RIGHT BRANCH: Prediction
+\node[stage, below right=1.0cm and 1.2cm of risk] (tau_grid_pred) {Tau Grid $\mathcal{T}$};
+\node[stage, below=of tau_grid_pred] (soft_keep_pred) {Soft Keep};
+\node[stage, below=of soft_keep_pred] (coherence_pred) {Ancestor Coherence};
+\node[stage, below=of coherence_pred] (argmax) {Soft Argmax};
+\node[data, below=of argmax] (final_probs) {Retention Probs $q_v$};
+
+% Loss - moved closer
+\node[loss, below=0.5cm of quantile, xshift=4cm] (loss_node) {Retention Loss $\mathcal{L}$};
+
+% Forward arrows - Calibration branch
+\draw[arrow] (features) -- (scorer);
+\draw[arrow] (scorer) -- (risk);
+\draw[arrow] (risk) -| (tau_grid);
+\draw[arrow] (tau_grid) -- (soft_keep_cal);
+\draw[arrow] (soft_keep_cal) -- (coherence_cal);
+\draw[arrow] (coherence_cal) -- (validity);
+\draw[arrow] (validity) -- (violation);
+\draw[arrow] (violation) -- (supremum);
+\draw[arrow] (supremum) -- (quantile);
+\draw[arrow] (quantile) -- (loss_node);
+
+% Forward arrows - Prediction branch
+\draw[arrow] (risk) -| (tau_grid_pred);
+\draw[arrow] (tau_grid_pred) -- (soft_keep_pred);
+\draw[arrow] (soft_keep_pred) -- (coherence_pred);
+\draw[arrow] (coherence_pred) -- (argmax);
+\draw[arrow] (argmax) -- (final_probs);
+\draw[arrow] (final_probs) -- (loss_node);
+
+% Cross-branch connection: Soft Quantile -> Soft Argmax
+\draw[arrow] (quantile.east) -- ++(1.5,0) |- (argmax.west) 
+    node[pos=0.2, above, xshift=-8pt, font=\small] {$\hat{\tau}_\alpha$};
+
+% Backward arrows (gradients) - offset to the right
+\draw[backward] ([xshift=3pt]loss_node.north) -- ([xshift=3pt]final_probs.south);
+\draw[backward] ([xshift=3pt]final_probs.north) -- ([xshift=3pt]argmax.south);
+\draw[backward] ([xshift=3pt]argmax.north) -- ([xshift=3pt]coherence_pred.south);
+\draw[backward] ([xshift=3pt]coherence_pred.north) -- ([xshift=3pt]soft_keep_pred.south);
+\draw[backward] ([xshift=3pt]soft_keep_pred.north) -- ([xshift=3pt]tau_grid_pred.south);
+\draw[backward] (tau_grid_pred.north) -| ([xshift=3pt]risk.east);
+
+\draw[backward] ([xshift=-3pt]loss_node.north) -- ([xshift=-3pt]quantile.south);
+\draw[backward] ([xshift=-3pt]quantile.north) -- ([xshift=-3pt]supremum.south);
+\draw[backward] ([xshift=-3pt]supremum.north) -- ([xshift=-3pt]violation.south);
+\draw[backward] ([xshift=-3pt]violation.north) -- ([xshift=-3pt]validity.south);
+\draw[backward] ([xshift=-3pt]validity.north) -- ([xshift=-3pt]coherence_cal.south);
+\draw[backward] ([xshift=-3pt]coherence_cal.north) -- ([xshift=-3pt]soft_keep_cal.south);
+\draw[backward] ([xshift=-3pt]soft_keep_cal.north) -- ([xshift=-3pt]tau_grid.south);
+\draw[backward] (tau_grid.north) -| ([xshift=-3pt]risk.west);
+
+\draw[backward] ([xshift=3pt]risk.north) -- ([xshift=3pt]scorer.south) node[midway, right, font=\small, text=red!70] {$\nabla_\theta$};
+
+% Boxes around branches
+\node[draw, dashed, thick, fit={(tau_grid) (soft_keep_cal) (coherence_cal) (validity) (violation) (supremum) (quantile)}, inner sep=0.15cm, label={[font=\small\bfseries]above:Calibration}] {};
+
+\node[draw, dashed, thick, fit={(tau_grid_pred) (soft_keep_pred) (coherence_pred) (argmax) (final_probs)}, inner sep=0.15cm, label={[font=\small\bfseries]above:Prediction}] {};
+
+% Legend
+\node[below=0.15cm of loss_node, font=\large, align=center] {
+    \textcolor{black}{$\rightarrow$} Forward pass \quad
+    \textcolor{red!70}{$\dashrightarrow$} Gradient flow to $\theta$
+};
+
+\end{tikzpicture}
+}
+\caption{Gradient flow through DCF training.}
+\label{fig:training_flow}
+\end{figure}

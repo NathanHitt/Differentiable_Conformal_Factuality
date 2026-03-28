@@ -1,0 +1,72 @@
+{
+  "alphas": [
+    0.06
+  ],
+  "dataset_path": "data/felm_annotated_with_nx_features.json",
+  "feature_cols": [
+    "frequency-score",
+    "nx_is_sink",
+    "nx_reachability"
+  ],
+  "base_hyperparams": {
+    "C": 6.0,
+    "beta_mix": 0.0
+  },
+  "search_space": {
+    "temp": [
+      0.5,
+      1.0,
+      1.5,
+      2.0
+    ],
+    "beta": [
+      1
+    ],
+    "gamma": [
+      0.5,
+      1.0,
+      2.0,
+      3.0
+    ],
+    "lambda_": [
+      1.0,
+      1.5,
+      2.0,
+      2.5,
+      3.0,
+      4.0,
+      5.0
+    ],
+    "violation_mode": [
+      "exponential"
+    ],
+    "squash_temp": [
+      0.4,
+      0.8,
+      1.5
+    ],
+    "cutoff_temp": [
+      0.01,
+      0.1
+    ],
+    "lr": [
+      0.01,
+      0.015
+    ]
+  },
+  "training_config": {
+    "n_epochs": 100,
+    "seed": 42,
+    "train_ratio": 0.7,
+    "val_ratio": 0.15,
+    "cal_ratio": 0.5
+  },
+  "evaluate_baseline": true,
+  "baseline_n_trials": 50,
+  "n_workers": 6,
+  "save_models": false,
+  "output_dir": "./results/felm_alpha06_freq_plus_graph",
+  "output_filename": "optimization_results_felm_alpha06_freq_plus_graph",
+  "debug_mode": true,
+  "exclude_perfect_coverage": false
+}

@@ -1,0 +1,8 @@
+Plot Generation Metadata
+==================================================
+
+Source: hyperparameter_optimization
+Dataset: data/MATH_generated_annotations_with_nx_features.json
+Method: cross_validated_on_held_out_sets
+Timestamp: 2026-01-14T17:52:14.661216
+N Folds: 20

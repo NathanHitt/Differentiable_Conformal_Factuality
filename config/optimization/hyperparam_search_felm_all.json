@@ -1,0 +1,70 @@
+{
+  "alphas": [
+    0.01,
+    0.02,
+    0.03,
+    0.04,
+    0.05,
+    0.06,
+    0.07,
+    0.08,
+    0.09,
+    0.1
+  ],
+  "dataset_path": "data/felm_annotated_with_nx_features.json",
+  "feature_cols": [
+    "frequency-score",
+    "claim_index",
+    "coherent_to_ancestors",
+    "inference_gap_size",
+    "has_missing_dependencies",
+    "has_unnecessary_dependencies",
+    "problem_relevance",
+    "uses_problem_data",
+    "domain_science",
+    "domain_reasoning",
+    "nx_in_degree",
+    "nx_out_degree",
+    "nx_pagerank",
+    "nx_betweenness",
+    "nx_closeness",
+    "nx_clustering",
+    "nx_is_source",
+    "nx_is_sink",
+    "nx_reachability",
+    "nx_depth_from_sources"
+  ],
+  "base_hyperparams": {
+    "C": 6.0,
+    "beta_mix": 0.0
+  },
+  "exclude_perfect_coverage": false,
+  "debug_mode": true,
+  "search_space": {
+    "temp": [0.1, 0.5, 1.0],
+    "beta": [1, 5],
+    "gamma": [0.5, 1, 1.5],
+    "lambda_": [0.4, 0.6, 0.8, 1, 1.2, 1.5, 3],
+    "violation_mode": ["exponential"],
+    "squash_temp": [0.4, 0.8, 1],
+    "cutoff_temp": [0.01, 0.5],
+    "lr": [0.015]
+  },
+  "training_config": {
+    "n_epochs": 100,
+    "seed": 42,
+    "train_ratio": 0.7,
+    "val_ratio": 0.15,
+    "cal_ratio": 0.5
+  },
+  "n_folds": 20,
+  "base_seed": 42,
+  "alpha_margin": 0.0,
+  "alpha_margin_pct": 0.0,
+  "evaluate_baseline": true,
+  "baseline_n_trials": 50,
+  "n_workers": 6,
+  "save_models": false,
+  "output_dir": "./results/felm",
+  "output_filename": "optimization_results_felm_all"
+}

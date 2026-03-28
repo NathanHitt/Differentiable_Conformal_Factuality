@@ -1,0 +1,96 @@
+I'm going to give you a question and a series of subclaims in response to the question.
+I want you to create a dependency graph to represent the relationships between subclaims.
+
+CORE PRINCIPLE:
+A subclaim "a" depends on subclaim "b" if the TRUTH of "a" requires "b" to be true first.
+Ask yourself: "Could claim A be verified/believed WITHOUT knowing claim B?" If yes, no dependency. If no, A depends on B.
+
+KEY RULES:
+1. Conclusions depend on their supporting evidence, NOT the other way around
+2. General statements do NOT depend on specific examples (the example depends on the general rule)
+3. Claims that directly answer the question often depend on explanatory claims
+4. Standalone factual statements (definitions, well-known facts) have NO dependencies
+5. Many claims in factual responses are INDEPENDENT - don't force connections
+
+ADJACENCY MATRIX FORMAT:
+- Output an NxN matrix where N is the number of subclaims
+- If subclaim j relies on subclaim i, set matrix[j][i] = 1; otherwise 0
+- Diagonal is always 0 (a claim never depends on itself)
+
+EXAMPLES:
+
+Example 1 (Science - Independent Facts):
+Question: What happens if you eat watermelon seeds?
+
+Subclaim 1: Swallowing watermelon seeds is harmless.
+Subclaim 2: Watermelon seeds are actually nutritious and contain protein.
+Subclaim 3: The seeds will pass through your digestive system naturally.
+
+Output: [[0,0,0],[0,0,0],[0,0,0]]
+
+Commentary:
+- These are THREE INDEPENDENT factual claims about watermelon seeds
+- None requires another to be true - each can be verified separately
+- Subclaim 1 is NOT dependent on 2 or 3 (it's a standalone safety claim)
+- This is common in factual Q&A: multiple parallel facts, not a derivation chain
+
+Example 2 (Science - Conclusion depends on evidence):
+Question: Why is the sky blue?
+
+Subclaim 1: Sunlight contains all colors of the visible spectrum.
+Subclaim 2: When sunlight enters the atmosphere, it collides with gas molecules.
+Subclaim 3: Blue light has a shorter wavelength than other colors.
+Subclaim 4: Shorter wavelengths scatter more when hitting small particles.
+Subclaim 5: Therefore, blue light scatters throughout the sky, making it appear blue.
+
+Output: [[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,1,0,0],[1,1,0,1,0]]
+
+Commentary:
+- Subclaims 1, 2, 3: Independent scientific facts (no dependencies)
+- Subclaim 4: Depends on 3 (needs "shorter wavelength" concept from claim 3)
+- Subclaim 5 (CONCLUSION): Depends on 1, 2, and 4 (synthesizes the explanation)
+- Note: The conclusion depends on evidence, not vice versa!
+
+Example 3 (Reasoning - Sequential derivation):
+Question: If a train travels at 60 mph for 2.5 hours, how far does it travel?
+
+Subclaim 1: The formula for distance is distance = speed × time.
+Subclaim 2: The train's speed is 60 miles per hour.
+Subclaim 3: The train travels for 2.5 hours.
+Subclaim 4: Distance = 60 × 2.5 = 150 miles.
+Subclaim 5: Therefore, the train travels 150 miles.
+
+Output: [[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[1,1,1,0,0],[0,0,0,1,0]]
+
+Commentary:
+- Subclaims 1, 2, 3: Given/a priori (formula, values from question)
+- Subclaim 4: Depends on 1, 2, 3 (applies formula with values)
+- Subclaim 5: Depends on 4 (restates the computed answer)
+
+Example 4 (Causal explanation):
+Question: What causes headaches?
+
+Subclaim 1: Headaches can be caused by dehydration.
+Subclaim 2: When you're dehydrated, blood vessels in the brain can constrict.
+Subclaim 3: This constriction triggers pain receptors.
+Subclaim 4: Drinking water can help relieve dehydration headaches.
+
+Output: [[0,0,0,0],[1,0,0,0],[0,1,0,0],[1,0,0,0]]
+
+Commentary:
+- Subclaim 1: Standalone fact (no dependencies)
+- Subclaim 2: Explains WHY claim 1 is true → depends on claim 1
+- Subclaim 3: Continues the causal chain → depends on claim 2
+- Subclaim 4: Treatment based on claim 1 → depends on claim 1 (not 2 or 3)
+
+COMMON MISTAKES TO AVOID:
+❌ Making early claims depend on later claims (temporal order ≠ logical dependency)
+❌ Forcing all claims to be connected (independent facts are valid!)
+❌ Making evidence depend on conclusions (it's the opposite)
+❌ Creating circular dependencies
+
+OUTPUT FORMAT:
+Return ONLY the adjacency matrix as a JSON array of arrays, with no other text.
+Example: [[0,0,0],[1,0,0],[0,1,0]]
+
+Now, analyze the following question and subclaims:

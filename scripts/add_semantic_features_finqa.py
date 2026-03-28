@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-Add semantic features to FinQA dataset using GPT-4o.
+Add semantic features to FinQA dataset using GPT-4.
 
 This script adds semantic features (coherence, relevance, problem type) to each claim
-in the FinQA dataset using GPT-4o with temperature=0 for deterministic outputs.
+in the FinQA dataset using GPT-4 with temperature=0 for deterministic outputs.
 
 Usage:
     python scripts/add_semantic_features_finqa.py --input data/NEW_finqa_open_subclaims.json --output data/finqa_with_features.json
@@ -119,7 +119,8 @@ def generate_semantic_features(
     formatted_prompt = formatted_prompt.replace("{parent_claims}", parent_claims)
 
     # Query model with temperature=0 for deterministic output
-    response = query_model(client, formatted_prompt, model, max_tokens=4000, temperature=0)
+    # Use smaller max_tokens since we only need a small JSON response
+    response = query_model(client, formatted_prompt, model, max_tokens=500, temperature=0)
 
     # Parse JSON response
     try:

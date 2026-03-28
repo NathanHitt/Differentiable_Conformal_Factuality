@@ -23,7 +23,7 @@ from tqdm import tqdm
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 
 from openai import OpenAI
-from hard_conformal_factuality.sayless import (
+from hard.sayless import (
     get_subclaims,
     get_frequency_scores,
     query_model,

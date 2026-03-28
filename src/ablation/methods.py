@@ -5,6 +5,7 @@ Implementations of all factuality methods for ablation study.
 2. HardBaseline: Original hard coherent factuality
 3. HashimotoIndependent: Independent factuality (single feature)
 4. BoostedIndependent: Learned independent factuality (multiple features)
+5. XGBoostAccuracy: XGBoost trained for accuracy with post-hoc conformal calibration
 """
 
 import sys
@@ -21,7 +22,7 @@ from typing import List, Dict, Any, Tuple
 from src.ablation.base_method import BaseMethod
 from src.differentiable_conformal_factuality import calibrate, predict
 from src.models import ForwardScorer, MLPClaimScorer
-from src.utilities import compute_quantile
+from src.utilities import compute_quantile, generate_kfold_splits, split_dataset
 
 
 class DifferentiableCoherent(BaseMethod):
@@ -398,7 +399,7 @@ class BoostedIndependent(BaseMethod):
         """
         Perform cross-validation hyperparameter tuning (similar to hyperparameter_optimization.py).
 
-        Uses n_folds to evaluate each hyperparameter configuration and selects the best.
+        Uses n_folds with generate_kfold_splits to match the learned model's k-fold methodology.
 
         Returns:
             best_beta: Optimal weights trained on all data with best hyperparameters
@@ -415,6 +416,10 @@ class BoostedIndependent(BaseMethod):
         best_retention = -float('inf')
         best_config = None
 
+        # Use the same k-fold splits as the learned model for consistency
+        n_total = len(X_all)
+        fold_assignments = generate_kfold_splits(n_total, n_folds=n_folds, seed=42)
+
         # Try each hyperparameter configuration
         from tqdm import tqdm
         total_configs = len(lr_options) * len(n_iters_options) * len(l2_reg_options)
@@ -430,19 +435,9 @@ class BoostedIndependent(BaseMethod):
                     for fold_idx in tqdm(range(n_folds),
                                         desc=f"  [Alpha {alpha}] Config {config_idx}/{total_configs} (lr={lr}, n_iters={n_iters}, l2={l2_reg})",
                                         leave=False):
-                        # Split into train/val using fold
-                        n_total = len(X_all)
-                        indices = list(range(n_total))
-                        import random
-                        random.seed(42 + fold_idx)
-                        random.shuffle(indices)
-
-                        val_size = n_total // n_folds
-                        val_start = fold_idx * val_size
-                        val_end = val_start + val_size if fold_idx < n_folds - 1 else n_total
-
-                        val_indices = indices[val_start:val_end]
-                        train_indices = indices[:val_start] + indices[val_end:]
+                        # Use generate_kfold_splits for consistent k-fold partitioning
+                        val_indices = fold_assignments[fold_idx]
+                        train_indices = [i for i in range(n_total) if i not in val_indices]
 
                         X_train = [X_all[i] for i in train_indices]
                         Y_train = [Y_all[i] for i in train_indices]
@@ -624,6 +619,142 @@ class BoostedIndependent(BaseMethod):
             # Weighted score
             weighted_score = torch.abs(features @ beta)
             risk = self.C - weighted_score + noise
+
+            # Keep claims with risk <= threshold
+            keep_probs = (risk <= threshold).float()
+            predictions.append(keep_probs)
+
+        return predictions
+
+
+class XGBoostAccuracy(BaseMethod):
+    """
+    XGBoost trained for accuracy with post-hoc conformal calibration.
+
+    This baseline trains XGBoost to predict claim accuracy (binary classification),
+    then uses the predicted probabilities as nonconformity scores for conformal prediction.
+    This represents what a reviewer might expect: "why not just use XGBoost?"
+    """
+
+    def __init__(self, config: Dict[str, Any]):
+        super().__init__(config)
+        self.C = config.get('C', 6.0)
+        self.n_features = len(config['feature_cols'])
+        self.learning_config = config.get('learning_config', {})
+        self.dataset = config.get('dataset', None)
+
+        # Cache trained models per alpha (though XGBoost doesn't depend on alpha for training)
+        self.model = None
+        self.is_trained = False
+
+    def _prepare_training_data(self, X_data, Y_data):
+        """Prepare flat training data for XGBoost (one row per claim)."""
+        X_flat = []
+        y_flat = []
+
+        for x, y in zip(X_data, Y_data):
+            features = x['features']
+            if isinstance(features, torch.Tensor):
+                features = features.numpy()
+
+            labels = y
+            if isinstance(labels, torch.Tensor):
+                labels = labels.numpy()
+
+            # Each claim becomes a row
+            for i in range(len(features)):
+                X_flat.append(features[i])
+                y_flat.append(labels[i])
+
+        return np.array(X_flat), np.array(y_flat)
+
+    def _train_xgboost(self, X_train, Y_train):
+        """Train XGBoost classifier for binary accuracy prediction."""
+        try:
+            import xgboost as xgb
+        except ImportError:
+            raise ImportError("XGBoost not installed. Please run: pip install xgboost")
+
+        # Prepare flat training data
+        X_flat, y_flat = self._prepare_training_data(X_train, Y_train)
+
+        # XGBoost hyperparameters
+        xgb_params = self.learning_config.get('xgb_params', {
+            'max_depth': 4,
+            'learning_rate': 0.1,
+            'n_estimators': 100,
+            'objective': 'binary:logistic',
+            'eval_metric': 'logloss',
+            'random_state': 42,
+            'n_jobs': -1
+        })
+
+        # Train XGBoost
+        self.model = xgb.XGBClassifier(**xgb_params)
+        self.model.fit(X_flat, y_flat)
+        self.is_trained = True
+
+        # Report training accuracy
+        train_preds = self.model.predict(X_flat)
+        train_acc = np.mean(train_preds == y_flat)
+        print(f"    XGBoost training accuracy: {train_acc:.4f} ({len(y_flat)} claims)")
+
+    def _get_scores(self, X_data):
+        """Get XGBoost predicted probabilities as scores."""
+        all_scores = []
+
+        for x in X_data:
+            features = x['features']
+            if isinstance(features, torch.Tensor):
+                features = features.numpy()
+
+            # Get predicted probability of being correct (class 1)
+            probs = self.model.predict_proba(features)[:, 1]
+            all_scores.append(torch.tensor(probs, dtype=torch.float32))
+
+        return all_scores
+
+    def calibrate(self, X_cal, Y_cal, noise_cal, alpha, X_train=None, Y_train=None, noise_train=None, cal_indices=None, noise_dict=None):
+        """
+        Train XGBoost on training data, then calibrate threshold on calibration data.
+        """
+        # Train XGBoost if not already trained
+        if not self.is_trained:
+            if X_train is not None and len(X_train) > 0:
+                print(f"\n  [XGBoostAccuracy] Training XGBoost on {len(X_train)} examples")
+                self._train_xgboost(X_train, Y_train)
+            else:
+                # If no training data, train on calibration data (less ideal)
+                print(f"\n  [XGBoostAccuracy] Training XGBoost on calibration data ({len(X_cal)} examples)")
+                self._train_xgboost(X_cal, Y_cal)
+
+        # Get XGBoost scores on calibration data
+        cal_scores = self._get_scores(X_cal)
+
+        # Compute nonconformity scores: lower probability = higher risk
+        # risk = C - score + noise (same formula as other methods)
+        risks = []
+        for scores, noise in zip(cal_scores, noise_cal):
+            risk = self.C - scores + noise
+            risks.append(risk)
+
+        all_risks = torch.cat([r.flatten() for r in risks])
+        threshold = compute_quantile(all_risks.tolist(), alpha)
+
+        return threshold
+
+    def predict(self, X_test, noise_test, threshold, alpha=None, test_indices=None):
+        """Predict using XGBoost scores and calibrated threshold."""
+        if not self.is_trained:
+            raise ValueError("XGBoost model not trained. Must call calibrate first.")
+
+        # Get XGBoost scores on test data
+        test_scores = self._get_scores(X_test)
+
+        predictions = []
+        for scores, noise in zip(test_scores, noise_test):
+            # Compute risk
+            risk = self.C - scores + noise
 
             # Keep claims with risk <= threshold
             keep_probs = (risk <= threshold).float()

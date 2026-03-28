@@ -1,0 +1,22 @@
+[
+  {
+    "model_name": "Hard Baseline",
+    "alpha": 0.01,
+    "coverage": 0.9922772277227722,
+    "coverage_std": 0.013028739920472075,
+    "avg_claims_retained": 0.10831683168316833,
+    "set_size_std": 0.17757209752279562,
+    "precision": 0.010749174917491748,
+    "precision_std": 0.020361939997554427
+  },
+  {
+    "model_name": "Hard Baseline",
+    "alpha": 0.02,
+    "coverage": 0.9823762376237624,
+    "coverage_std": 0.019431181806302194,
+    "avg_claims_retained": 0.4005940594059406,
+    "set_size_std": 0.3696569360469394,
+    "precision": 0.04863366336633664,
+    "precision_std": 0.044762921909303234
+  }
+]

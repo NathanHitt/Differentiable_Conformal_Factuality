@@ -1,0 +1,18 @@
+{
+  "0.06": {
+    "temp": 2.0,
+    "beta": 1,
+    "gamma": 2.0,
+    "lambda_": 3.0,
+    "violation_mode": "exponential",
+    "squash_temp": 0.4,
+    "cutoff_temp": 0.01,
+    "lr": 0.01,
+    "hard_coverage_mean": 0.9371323529411765,
+    "hard_coverage_std": 0.06054355684204973,
+    "hard_avg_claims_retained_mean": 1.778860294117647,
+    "hard_avg_claims_retained_std": 1.3960340063771748,
+    "hard_precision_mean": 0.3467616421568628,
+    "hard_precision_std": 0.2854689854586345
+  }
+}

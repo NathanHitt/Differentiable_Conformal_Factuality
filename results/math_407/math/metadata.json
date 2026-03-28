@@ -1,0 +1,9 @@
+{
+  "timestamp": "2026-03-27T12:16:41.855591",
+  "dataset": "data/MATH_annotated_final.json",
+  "source": "hyperparameter_optimization",
+  "n_folds": 20,
+  "alpha_margin": 0.0,
+  "alpha_margin_pct": 0.0,
+  "evaluation_method": "cross_validated_on_held_out_sets"
+}

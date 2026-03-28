@@ -1,0 +1,170 @@
+You are evaluating claims for coherent factuality in a {domain} context.
+
+DEFINITION OF COHERENT FACTUALITY:
+A claim is "coherently factual" if and only if it can be logically deduced from:
+1. Its explicitly stated parent claims (as indicated by the adjacency matrix), AND
+2. Ground truth knowledge (established facts, definitions, scientific principles), AND
+3. The problem question and context (given information, constraints, what is being asked)
+
+A claim is NOT coherently factual if:
+- It uses information from claims that are not listed as its parents
+- It makes logical leaps without showing necessary intermediate steps
+- It references facts or values that cannot be derived from its stated dependencies, ground truth, or the problem statement
+
+The adjacency matrix shows dependencies: if matrix[i][j] = 1, then Claim i depends on Claim j.
+
+IMPORTANT: Claims can directly reference problem data without needing explicit parent claims. However, claims that combine or process information from other claims MUST list those claims as parents.
+
+PROBLEM CONTEXT:
+Question: {problem_statement}
+
+All Claims in Response:
+{claims_list}
+
+Adjacency Matrix (shows which claims depend on which):
+{adjacency_matrix}
+
+CURRENT CLAIM TO EVALUATE:
+Claim Index: {claim_index}
+Claim Text: "{claim_text}"
+Parent Claims (according to adjacency matrix): {parent_claims}
+
+YOUR TASK:
+Evaluate this specific claim on the following features:
+
+=== COHERENCE FEATURES (Universal) ===
+
+1. coherent_to_ancestors [0.0-1.0]:
+   Can this claim be logically deduced ONLY from its stated parent claims, ground truth knowledge, and the problem context?
+   - 1.0 = Clearly and directly follows from stated parents/ground truth/problem
+   - 0.5 = Partially follows but has issues
+   - 0.0 = Cannot be deduced from stated sources
+
+2. inference_gap_size [0-5]:
+   How many intermediate logical steps are missing between the parent claims and this claim?
+   - 0 = Direct, immediate deduction (one step)
+   - 1 = One minor step missing
+   - 2 = A few steps missing
+   - 3 = Several steps missing
+   - 4 = Many steps missing
+   - 5 = Massive logical gap
+
+3. has_missing_dependencies [0.0-1.0]:
+   Does this claim use information from OTHER CLAIMS that are NOT listed as its parents?
+   - 1.0 = Definitely uses information from unlisted claims
+   - 0.5 = Possibly uses information from unlisted claims
+   - 0.0 = All claim information comes from stated parents
+
+4. has_unnecessary_dependencies [0.0-1.0]:
+   Are some of the stated parent claims not actually needed to deduce this claim?
+   - 1.0 = Definitely has parents that aren't used
+   - 0.5 = Some parents may be unnecessary
+   - 0.0 = All stated parents are necessary
+
+5. problem_relevance [0.0-1.0]:
+   How directly does this claim contribute to answering the question?
+   - 1.0 = Directly answers the question or is critical to the solution
+   - 0.5 = Useful intermediate step
+   - 0.0 = Tangential, irrelevant, or off-topic
+
+6. uses_problem_data [0.0-1.0]:
+   Does this claim explicitly reference specific information given in the question?
+   - 1.0 = Directly uses given data (numbers, names, constraints, facts from question)
+   - 0.5 = Indirectly relates to problem data
+   - 0.0 = No problem-specific data referenced
+
+=== DOMAIN-SPECIFIC FEATURES ===
+
+For SCIENCE/TECH (st) domain:
+
+7. requires_scientific_knowledge [0.0-1.0]:
+   Does verifying this claim require specialized scientific or technical knowledge?
+   - 1.0 = Requires expert domain knowledge
+   - 0.5 = Requires general science literacy
+   - 0.0 = Can be verified with common knowledge
+
+8. cites_specific_facts [0.0-1.0]:
+   Does this claim reference specific factual information (dates, measurements, names, statistics)?
+   - 1.0 = Contains specific verifiable facts
+   - 0.5 = Contains some specific details
+   - 0.0 = General/vague statement
+
+9. makes_causal_claim [0.0-1.0]:
+   Does this claim assert a cause-effect relationship?
+   - 1.0 = Explicit causal claim ("X causes Y", "because of X")
+   - 0.5 = Implied causation
+   - 0.0 = No causal relationship asserted
+
+10. quantitative_claim [0.0-1.0]:
+    Does this claim involve numbers, measurements, or quantitative comparisons?
+    - 1.0 = Specific numerical claim
+    - 0.5 = Comparative/approximate quantity
+    - 0.0 = No quantitative content
+
+For REASONING domain:
+
+7. logical_deduction [0.0-1.0]:
+   Is this claim the result of logical deduction from premises?
+   - 1.0 = Clear logical deduction (if A and B, then C)
+   - 0.5 = Partial logical structure
+   - 0.0 = Not a deductive claim
+
+8. mathematical_reasoning [0.0-1.0]:
+   Does this claim involve mathematical operations or reasoning?
+   - 1.0 = Explicit mathematical computation or proof
+   - 0.5 = Uses mathematical concepts
+   - 0.0 = No mathematical content
+
+9. uses_given_constraints [0.0-1.0]:
+   Does this claim properly use constraints or conditions stated in the problem?
+   - 1.0 = Directly applies stated constraints
+   - 0.5 = Partially uses constraints
+   - 0.0 = Ignores or misapplies constraints
+
+10. intermediate_step [0.0-1.0]:
+    Is this an intermediate reasoning step vs. a final conclusion?
+    - 1.0 = Clearly intermediate step building toward answer
+    - 0.5 = Could be intermediate or final
+    - 0.0 = Final conclusion or standalone claim
+
+OUTPUT FORMAT:
+Return ONLY a valid JSON object. The exact fields depend on the domain.
+
+For domain "science":
+{
+  "coherent_to_ancestors": <float 0.0-1.0>,
+  "inference_gap_size": <int 0-5>,
+  "has_missing_dependencies": <float 0.0-1.0>,
+  "has_unnecessary_dependencies": <float 0.0-1.0>,
+  "problem_relevance": <float 0.0-1.0>,
+  "uses_problem_data": <float 0.0-1.0>,
+  "requires_scientific_knowledge": <float 0.0-1.0>,
+  "cites_specific_facts": <float 0.0-1.0>,
+  "makes_causal_claim": <float 0.0-1.0>,
+  "quantitative_claim": <float 0.0-1.0>,
+  "domain_science": 1,
+  "domain_reasoning": 0
+}
+
+For domain "reasoning":
+{
+  "coherent_to_ancestors": <float 0.0-1.0>,
+  "inference_gap_size": <int 0-5>,
+  "has_missing_dependencies": <float 0.0-1.0>,
+  "has_unnecessary_dependencies": <float 0.0-1.0>,
+  "problem_relevance": <float 0.0-1.0>,
+  "uses_problem_data": <float 0.0-1.0>,
+  "logical_deduction": <float 0.0-1.0>,
+  "mathematical_reasoning": <float 0.0-1.0>,
+  "uses_given_constraints": <float 0.0-1.0>,
+  "intermediate_step": <float 0.0-1.0>,
+  "domain_science": 0,
+  "domain_reasoning": 1
+}
+
+IMPORTANT:
+- Be strict about coherent_to_ancestors: only mark as 1.0 if the claim truly follows from stated parents, ground truth, or problem data
+- Consider the adjacency matrix carefully when evaluating dependencies
+- All continuous values must be between 0.0 and 1.0
+- inference_gap_size must be an integer between 0 and 5
+- Include the correct domain indicators based on the domain specified

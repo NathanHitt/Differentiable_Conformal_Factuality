@@ -42,6 +42,8 @@ class Metrics:
     def from_soft(probs: List, labels: List, dataset, indices: List[int]) -> 'Metrics':
         """Compute metrics from soft predictions."""
         probs = [list(p)[0] if isinstance(p, set) else p for p in probs]
+        # Move probs to CPU if needed to match labels (which are on CPU from dataset)
+        probs = [p.cpu() if hasattr(p, 'cpu') and p.device.type != 'cpu' else p for p in probs]
         retention = sum((p * y).sum().item() for p, y in zip(probs, labels)) / len(labels)
 
         coverage_count = marginal_sum = valid_count = 0
@@ -82,9 +84,11 @@ class HardEvaluator:
             return score_type
 
         model.eval()
+        device = next(model.parameters()).device  # Get model's device
         with torch.no_grad():
             for idx in indices:
-                scores = model(self.dataset.x[idx]['features']).squeeze(-1).cpu().numpy()
+                features = torch.as_tensor(self.dataset.x[idx]['features'], device=device)
+                scores = model(features).squeeze(-1).cpu().numpy()
                 scores_list = np.atleast_1d(scores).tolist()
                 for claim_idx, claim in enumerate(self.dataset.raw_data['data'][idx]['claims']):
                     claim['learned_scores'] = scores_list[claim_idx]
@@ -184,6 +188,10 @@ class Trainer:
                        cutoff_temp=self.hp.get('cutoff_temp', 0.01))
         return probs, tau_quantile
 
+    def _compute_loss(self, probs, labels):
+        """Compute loss based on configured loss type."""
+        return compute_soft_retention_loss(probs, labels, reduction='mean')
+
     def train_epoch(self, dataset, indices, noise_dict, alpha, cal_ratio, device):
         """Train one epoch."""
         self.model.train()
@@ -192,7 +200,7 @@ class Trainer:
         X_pred, Y_pred, noise_pred = get_data_batch(dataset, pred_idx, noise_dict)
 
         probs, _ = self._cal_pred(X_cal, Y_cal, noise_cal, X_pred, noise_pred, alpha)
-        loss = compute_soft_retention_loss(probs, Y_pred, reduction='mean')
+        loss = self._compute_loss(probs, Y_pred)
 
         self.optimizer.zero_grad()
         loss.backward()
@@ -210,7 +218,7 @@ class Trainer:
             X_pred, Y_pred, noise_pred = get_data_batch(dataset, pred_idx, noise_dict)
 
             probs, _ = self._cal_pred(X_cal, Y_cal, noise_cal, X_pred, noise_pred, alpha)
-            loss = compute_soft_retention_loss(probs, Y_pred, reduction='mean')
+            loss = self._compute_loss(probs, Y_pred)
             metrics = Metrics.from_soft(probs, Y_pred, dataset, pred_idx)
             metrics.loss = loss.item()
 
@@ -290,11 +298,15 @@ def train_conformal_scorer(
     if env_device is not None:
         device = torch.device(env_device)
     elif device == 'auto':
-        # Default to CPU (MPS disabled due to compatibility issues)
+        # Auto-detect: MPS (Apple Silicon) > CUDA > CPU
         if torch.cuda.is_available():
             device = torch.device('cuda')
             if verbose:
                 print("Using CUDA GPU")
+        elif hasattr(torch.backends, 'mps') and torch.backends.mps.is_available():
+            device = torch.device('mps')
+            if verbose:
+                print("Using MPS (Apple Silicon GPU)")
         else:
             device = torch.device('cpu')
             if verbose:
@@ -316,7 +328,29 @@ def train_conformal_scorer(
 
     # Model
     feature_dim = dataset.x[0]['features'].shape[1]
-    model = (model_class or LogisticClaimScorer)(feature_dim).to(device)
+
+    # Support model configuration via hyperparams
+    # hyperparams can contain:
+    #   - model_class: string name of model class (e.g., "WarmStartLogisticClaimScorer")
+    #   - model_kwargs: dict of kwargs to pass to model constructor
+    if hyperparams and hyperparams.get('model_class'):
+        model_class_name = hyperparams['model_class']
+        model_kwargs = hyperparams.get('model_kwargs', {})
+
+        # Get model class from models module
+        from src import models as models_module
+        ModelClass = getattr(models_module, model_class_name, None)
+        if ModelClass is None:
+            raise ValueError(f"Unknown model class: {model_class_name}")
+
+        model = ModelClass(feature_dim, **model_kwargs).to(device)
+        if verbose:
+            print(f"Using {model_class_name}({model_kwargs})")
+    elif model_class is not None:
+        model = model_class(feature_dim).to(device)
+    else:
+        model = LogisticClaimScorer(feature_dim).to(device)
+
     optimizer = optim.Adam(model.parameters(), lr=lr)
     scheduler = optim.lr_scheduler.ReduceLROnPlateau(optimizer, mode='min', factor=0.5, patience=5)
 

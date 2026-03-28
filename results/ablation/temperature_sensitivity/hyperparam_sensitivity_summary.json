@@ -1,0 +1,249 @@
+{
+  "Tp": {
+    "column": "temp",
+    "latex": "$T_p$",
+    "description": "sigmoid temp.",
+    "results": [
+      {
+        "value": 0.01,
+        "retention_mean": 3.3,
+        "retention_std": 1.7,
+        "coverage_mean": 0.937,
+        "coverage_std": 0.03
+      },
+      {
+        "value": 0.1,
+        "retention_mean": 3.66,
+        "retention_std": 1.36,
+        "coverage_mean": 0.934,
+        "coverage_std": 0.021
+      },
+      {
+        "value": 0.5,
+        "retention_mean": 3.35,
+        "retention_std": 1.36,
+        "coverage_mean": 0.924,
+        "coverage_std": 0.028
+      },
+      {
+        "value": 1.0,
+        "retention_mean": 3.28,
+        "retention_std": 1.41,
+        "coverage_mean": 0.932,
+        "coverage_std": 0.031
+      },
+      {
+        "value": 2.0,
+        "retention_mean": 3.0,
+        "retention_std": 1.7,
+        "coverage_mean": 0.923,
+        "coverage_std": 0.041
+      }
+    ],
+    "degenerate_values": []
+  },
+  "Ts": {
+    "column": "squash_temp",
+    "latex": "$\\tau_s$",
+    "description": "squash temp.",
+    "results": [
+      {
+        "value": 0.1,
+        "retention_mean": 3.59,
+        "retention_std": 1.44,
+        "coverage_mean": 0.937,
+        "coverage_std": 0.023
+      },
+      {
+        "value": 0.4,
+        "retention_mean": 3.59,
+        "retention_std": 1.44,
+        "coverage_mean": 0.937,
+        "coverage_std": 0.023
+      },
+      {
+        "value": 1.0,
+        "retention_mean": 3.59,
+        "retention_std": 1.44,
+        "coverage_mean": 0.937,
+        "coverage_std": 0.023
+      },
+      {
+        "value": 2.0,
+        "retention_mean": 3.59,
+        "retention_std": 1.44,
+        "coverage_mean": 0.937,
+        "coverage_std": 0.023
+      },
+      {
+        "value": 5.0,
+        "retention_mean": 3.59,
+        "retention_std": 1.44,
+        "coverage_mean": 0.937,
+        "coverage_std": 0.023
+      }
+    ],
+    "degenerate_values": []
+  },
+  "B": {
+    "column": "beta",
+    "latex": "$\\beta$",
+    "description": "softmax sharpness",
+    "results": [
+      {
+        "value": 0.5,
+        "retention_mean": 3.21,
+        "retention_std": 1.63,
+        "coverage_mean": 0.922,
+        "coverage_std": 0.027
+      },
+      {
+        "value": 1.0,
+        "retention_mean": 3.59,
+        "retention_std": 1.44,
+        "coverage_mean": 0.937,
+        "coverage_std": 0.023
+      }
+    ],
+    "degenerate_values": [
+      5.0,
+      10.0,
+      20.0
+    ]
+  },
+  "lambda": {
+    "column": "lambda_",
+    "latex": "$\\lambda$",
+    "description": "coverage penalty",
+    "results": [
+      {
+        "value": 0.5,
+        "retention_mean": 3.03,
+        "retention_std": 1.72,
+        "coverage_mean": 0.902,
+        "coverage_std": 0.037
+      },
+      {
+        "value": 0.8,
+        "retention_mean": 2.98,
+        "retention_std": 1.71,
+        "coverage_mean": 0.908,
+        "coverage_std": 0.037
+      },
+      {
+        "value": 1.0,
+        "retention_mean": 2.98,
+        "retention_std": 1.7,
+        "coverage_mean": 0.912,
+        "coverage_std": 0.037
+      },
+      {
+        "value": 1.2,
+        "retention_mean": 3.11,
+        "retention_std": 1.61,
+        "coverage_mean": 0.921,
+        "coverage_std": 0.035
+      },
+      {
+        "value": 1.35,
+        "retention_mean": 3.31,
+        "retention_std": 1.47,
+        "coverage_mean": 0.925,
+        "coverage_std": 0.034
+      },
+      {
+        "value": 1.5,
+        "retention_mean": 3.51,
+        "retention_std": 1.43,
+        "coverage_mean": 0.917,
+        "coverage_std": 0.027
+      },
+      {
+        "value": 1.7,
+        "retention_mean": 3.29,
+        "retention_std": 1.54,
+        "coverage_mean": 0.935,
+        "coverage_std": 0.019
+      },
+      {
+        "value": 1.9,
+        "retention_mean": 3.0,
+        "retention_std": 1.75,
+        "coverage_mean": 0.907,
+        "coverage_std": 0.027
+      },
+      {
+        "value": 2.5,
+        "retention_mean": 2.95,
+        "retention_std": 1.71,
+        "coverage_mean": 0.899,
+        "coverage_std": 0.037
+      }
+    ],
+    "degenerate_values": []
+  },
+  "gamma": {
+    "column": "gamma",
+    "latex": "$\\gamma$",
+    "description": "violation exponent",
+    "results": [
+      {
+        "value": 0.5,
+        "retention_mean": 3.43,
+        "retention_std": 1.44,
+        "coverage_mean": 0.929,
+        "coverage_std": 0.023
+      },
+      {
+        "value": 1.0,
+        "retention_mean": 3.47,
+        "retention_std": 1.45,
+        "coverage_mean": 0.929,
+        "coverage_std": 0.026
+      },
+      {
+        "value": 1.5,
+        "retention_mean": 3.49,
+        "retention_std": 1.4,
+        "coverage_mean": 0.928,
+        "coverage_std": 0.022
+      },
+      {
+        "value": 2.0,
+        "retention_mean": 3.52,
+        "retention_std": 1.4,
+        "coverage_mean": 0.935,
+        "coverage_std": 0.024
+      },
+      {
+        "value": 4.0,
+        "retention_mean": 3.49,
+        "retention_std": 1.4,
+        "coverage_mean": 0.935,
+        "coverage_std": 0.023
+      },
+      {
+        "value": 5.0,
+        "retention_mean": 3.53,
+        "retention_std": 1.44,
+        "coverage_mean": 0.937,
+        "coverage_std": 0.023
+      },
+      {
+        "value": 6.0,
+        "retention_mean": 3.55,
+        "retention_std": 1.38,
+        "coverage_mean": 0.937,
+        "coverage_std": 0.022
+      },
+      {
+        "value": 8.0,
+        "retention_mean": 3.56,
+        "retention_std": 1.44,
+        "coverage_mean": 0.938,
+        "coverage_std": 0.023
+      }
+    ],
+    "degenerate_values": []
+  }
+}

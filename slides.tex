@@ -1,0 +1,1815 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% DCF Presentation Slides
+% Differentiable Conformal Training for LLM Reasoning Factuality
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[aspectratio=169]{beamer}
+
+% Theme and colors
+\usetheme{Madrid}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+
+% Packages
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{positioning,fit,arrows.meta,shapes,calc}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{booktabs}
+\usepackage{subcaption}
+\usepackage[normalem]{ulem} % for \sout strikethrough
+
+% Custom commands
+\newcommand{\indicator}{\mathbb{1}}
+\DeclareMathOperator*{\argmax}{\arg\max}
+
+% Colors
+\definecolor{keepgreen}{RGB}{76,175,80}
+\definecolor{removered}{RGB}{244,67,54}
+\definecolor{alertblue}{RGB}{33,150,243}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\title{Differentiable Conformal Training for LLM Reasoning Factuality}
+\author{Nathan Hittesdorf, Marco Salzetta}
+\institute{University of Illinois at Chicago}
+\date{}
+
+\begin{document}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% TITLE SLIDE
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+\titlepage
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% SLIDE 1: Conformal Prediction - Goal & Setup
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Conformal Prediction: Goal \& Setup}
+
+\textbf{Goal:} Obtain statistical guarantees on predictions from \textbf{any} model
+
+\vspace{0.5cm}
+
+\textbf{Setup:}
+\begin{itemize}
+    \item Model $f: \mathcal{X} \to \mathcal{Y}$ (any predictor)
+    \item Calibration data: $\{(x_i, y_i)\}_{i=1}^{n}$ with known ground truth $y_i$
+    \item Target error rate: $\alpha \in (0,1)$ (e.g., $\alpha = 0.1$ for 90\% coverage)
+\end{itemize}
+
+\vspace{0.5cm}
+
+\textbf{Key Concept --- Nonconformity Score:}
+
+A function $\nu: \mathcal{X} \times \mathcal{Y} \to \mathbb{R}$ measuring how ``unusual'' a prediction is
+
+\vspace{0.3cm}
+
+\begin{center}
+\textit{Example (regression):} \quad $\nu_i = |y_i - f(x_i)|$ \quad (absolute residual)
+\end{center}
+
+\vspace{0.5cm}
+
+\textbf{Intuition:} Use calibration data to learn how wrong the model typically is, then apply this knowledge at test time.
+
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% SLIDE 2: Conformal Prediction - Calibration Example
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Conformal Prediction: Calibration}
+
+\textbf{Example:} $n = 10$ calibration points, $\alpha = 0.1$
+
+\vspace{0.4cm}
+
+\centering
+\renewcommand{\arraystretch}{1.3}
+
+% Step 1: Calibration data
+\textbf{Step 1:} Compute nonconformity scores on calibration data
+
+\vspace{0.3cm}
+
+\begin{tabular}{c|cccccccccc}
+$y_i$ (true) & 3 & 7 & 2 & 9 & 5 & 8 & 4 & 6 & 1 & 10 \\
+\hline
+$f(x_i)$ (pred) & 4 & 5 & 3 & 8 & 6 & 7 & 3 & 8 & 2 & 9 \\
+\hline
+$\nu_i = |y_i - f(x_i)|$ & \textcolor{alertblue}{1} & \textcolor{alertblue}{2} & \textcolor{alertblue}{1} & \textcolor{alertblue}{1} & \textcolor{alertblue}{1} & \textcolor{alertblue}{1} & \textcolor{alertblue}{1} & \textcolor{alertblue}{2} & \textcolor{alertblue}{1} & \textcolor{alertblue}{1} \\
+\end{tabular}
+
+\vspace{0.6cm}
+
+% Step 2: Sort and take quantile
+\textbf{Step 2:} Sort scores, find threshold at $\lceil(1-\alpha)(n+1)\rceil$-th position
+
+\vspace{0.3cm}
+
+Sorted: \quad $1, 1, 1, 1, 1, 1, 1, 1, \textcolor{removered}{\mathbf{2}}, 2$
+
+\vspace{0.3cm}
+
+$$\hat{\tau}_\alpha = \nu_{(\lceil 0.9 \times 11 \rceil)} = \nu_{(10)} = \textcolor{removered}{\mathbf{2}}$$
+
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% SLIDE 3: Conformal Prediction - Test Time
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Conformal Prediction: Test Time}
+
+\textbf{At test time:} New input $x_{n+1}$, true label $y_{n+1}$ unknown
+
+\vspace{0.5cm}
+
+\textbf{Step 3:} Form prediction interval using calibrated threshold
+
+\vspace{0.3cm}
+
+\begin{center}
+Model predicts: $f(x_{n+1})$
+
+\vspace{0.3cm}
+
+Prediction interval: \quad $\boxed{C(x_{n+1}) = \big[\,f(x_{n+1}) - \hat{\tau}_\alpha, \;\; f(x_{n+1}) + \hat{\tau}_\alpha\,\big]}$
+\end{center}
+
+\vspace{0.5cm}
+
+\textbf{Continuing example:} If $f(x_{n+1}) = 5$ and $\hat{\tau}_\alpha = 2$:
+
+$$C(x_{n+1}) = [5 - 2, \; 5 + 2] = \textcolor{keepgreen}{\mathbf{[3, 7]}}$$
+
+\vspace{0.5cm}
+
+\begin{block}{Guarantee (Coverage)}
+$$\mathbb{P}\big(y_{n+1} \in C(x_{n+1})\big) \geq 1 - \alpha$$
+
+\vspace{0.1cm}
+\centering
+{\small The true value falls in the interval with probability $\geq 90\%$}
+\end{block}
+
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% SLIDE 4: LLM Conformal Factuality
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Conformal Prediction for LLM Factuality}
+
+\textbf{Idea:} Decompose LLM output into claims, score each, filter risky ones
+
+\vspace{0.4cm}
+
+\centering
+\begin{tikzpicture}[scale=0.85, every node/.style={scale=0.85},
+    box/.style={draw, rounded corners=4pt, minimum height=0.6cm, font=\small, inner sep=4pt},
+    kept/.style={box, fill=keepgreen!20, draw=keepgreen!60},
+    removed/.style={box, fill=removered!20, draw=removered!60},
+    neutral/.style={box, fill=blue!8, draw=blue!40},
+    stage/.style={font=\small\bfseries, text=gray!70},
+    arrow/.style={->, thick, >=stealth, gray}
+]
+
+% Stage 1: LLM Output
+\node[stage] (s1) at (-4.5, 1.8) {1. LLM Output};
+\node[below=0.15cm of s1, draw, rounded corners=5pt, fill=gray!10, text width=4cm, align=left, font=\scriptsize, inner sep=5pt] (output) {
+    ``The Eiffel Tower is \textbf{330m tall}, located in \textbf{Berlin}, and completed in \textbf{1889}.''
+};
+
+% Arrow 1
+\draw[arrow] (-2.1, 0.7) -- (-0.9, 0.7) node[midway, above, font=\scriptsize] {decompose};
+
+% Stage 2: Scored Claims
+\node[stage] at (1.5, 1.8) (s2) {2. Score Claims};
+
+\node[neutral, minimum width=2.6cm] at (1.5, 1) (c1) {Height is 330m};
+\node[right=0.1cm of c1, font=\small] {$r\!=\!0.2$};
+
+\node[neutral, minimum width=2.6cm, below=0.12cm of c1] (c2) {Located in Berlin};
+\node[right=0.1cm of c2, font=\small, removered] {$r\!=\!0.9$};
+
+\node[neutral, minimum width=2.6cm, below=0.12cm of c2] (c3) {Completed 1889};
+\node[right=0.1cm of c3, font=\small] {$r\!=\!0.1$};
+
+% Arrow 2
+\draw[arrow] (4.3, 0.3) -- (5.5, 0.3) node[midway, above, font=\scriptsize] {filter};
+\node[below=0.05cm, font=\scriptsize] at (4.9, 0.3) {$r_v \leq \hat{\tau}_\alpha$};
+
+% Stage 3: Filtered Output
+\node[stage] at (7.5, 1.8) (s3) {3. Filtered};
+
+\node[kept, minimum width=2.6cm] at (7.5, 1) (f1) {Height is 330m};
+\node[removed, minimum width=2.6cm, below=0.12cm of f1] (f2) {\sout{Located in Berlin}};
+\node[kept, minimum width=2.6cm, below=0.12cm of f2] (f3) {Completed 1889};
+
+\end{tikzpicture}
+
+\vspace{0.5cm}
+
+\begin{columns}
+\begin{column}{0.5\textwidth}
+\textbf{Risk score} $r_v$: e.g., self-consistency
+
+{\small (Low frequency across generations $\to$ high risk)}
+\end{column}
+\begin{column}{0.5\textwidth}
+\textbf{Threshold} $\hat{\tau}_\alpha$: calibrated via CP
+
+{\small Keep claim iff $r_v \leq \hat{\tau}_\alpha$}
+\end{column}
+\end{columns}
+
+\vspace{0.3cm}
+
+\begin{block}{Guarantee}
+\centering
+With probability $\geq 1 - \alpha$, retained claims are factually correct
+\end{block}
+
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% SLIDE 5: Problem with Independent Claims
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{The Problem: Reasoning Claims Are Not Independent}
+
+\textbf{Independent filtering fails for multi-step reasoning!}
+
+\vspace{0.3cm}
+
+\begin{columns}
+\begin{column}{0.5\textwidth}
+\textbf{Example: Mathematical Reasoning}
+
+\vspace{0.2cm}
+
+\begin{enumerate}
+    \item Claim 1: $5 + y = 7$
+    \item Claim 2: Therefore $y = 2$
+    \item Claim 3: Therefore $2 + y = 4$
+\end{enumerate}
+
+\vspace{0.3cm}
+
+\textbf{Problem:} Claim 3 is only valid \textbf{if Claims 1 \& 2 are correct}
+
+\vspace{0.2cm}
+
+{\small If Claim 1 is wrong, Claim 3 is meaningless --- even if it ``looks correct'' in isolation!}
+
+\end{column}
+
+\begin{column}{0.5\textwidth}
+\centering
+\begin{tikzpicture}[
+    node distance=0.8cm,
+    claim/.style={circle, draw, minimum size=0.8cm, font=\small, fill=blue!10},
+    arrow/.style={->, >=stealth, thick}
+]
+
+\node[claim] (c1) {1};
+\node[claim, below=of c1] (c2) {2};
+\node[claim, below=of c2] (c3) {3};
+
+\draw[arrow] (c1) -- (c2);
+\draw[arrow] (c2) -- (c3);
+
+\node[right=0.5cm of c1, text width=3.5cm, font=\small, align=left] {$5 + y = 7$};
+\node[right=0.5cm of c2, text width=3.5cm, font=\small, align=left] {$y = 2$};
+\node[right=0.5cm of c3, text width=3.5cm, font=\small, align=left] {$2 + y = 4$};
+
+\end{tikzpicture}
+
+\vspace{0.2cm}
+
+{\small Claims form a \textbf{dependency chain}}
+\end{column}
+\end{columns}
+
+\vspace{0.3cm}
+
+\begin{alertblock}{Key Insight}
+We need to model \textbf{logical dependencies} between claims, not treat them independently.
+\end{alertblock}
+
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% SLIDE 6: Coherent Factuality - ADGs
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Coherent Factuality: Approximate Deducibility Graphs}
+
+\textbf{Solution:} Represent LLM outputs as \textbf{Approximate Deducibility Graphs (ADGs)}
+
+\vspace{0.15cm}
+
+\begin{columns}
+\begin{column}{0.55\textwidth}
+
+\begin{tikzpicture}
+\node[draw, rounded corners=4pt, fill=gray!10, text width=6.8cm, align=left, font=\scriptsize, inner sep=4pt] (problem) {
+    \textbf{Problem:} The endpoints of a segment are $(1,4)$ and $(1,10)$. What is the sum of the coordinates of the midpoint?
+};
+\end{tikzpicture}
+
+\vspace{0.15cm}
+
+{\small \textbf{Claims:}}
+\begin{tabular}{rl}
+\textbf{0:} & {\small Midpoint formula: $\left(\frac{x_1+x_2}{2}, \frac{y_1+y_2}{2}\right)$} \\[1pt]
+\textbf{1:} & {\small $x$-coordinate: $\frac{1+1}{2} = 1$} \\[1pt]
+\textbf{2:} & {\small $y$-coordinate: $\frac{4+10}{2} = 7$} \\[1pt]
+\textbf{3:} & {\small Midpoint is $(1, 7)$} \\[1pt]
+\textbf{4:} & {\small Sum: $1 + 7 = 8$} \\
+\end{tabular}
+
+\end{column}
+
+\begin{column}{0.45\textwidth}
+\centering
+
+% ADG Example - Midpoint problem
+\begin{tikzpicture}[
+    node distance=0.5cm and 0.7cm,
+    claim/.style={circle, draw, minimum size=0.7cm, font=\small, fill=blue!10},
+    arrow/.style={->, >=stealth, thick}
+]
+
+% Graph nodes
+\node[claim] (c0) at (0, 0) {0};
+\node[claim, below left=of c0] (c1) {1};
+\node[claim, below right=of c0] (c2) {2};
+\node[claim, below=1cm of c0] (c3) {3};
+\node[claim, below=of c3] (c4) {4};
+
+% Edges
+\draw[arrow] (c0) -- (c1);
+\draw[arrow] (c0) -- (c2);
+\draw[arrow] (c1) -- (c3);
+\draw[arrow] (c2) -- (c3);
+\draw[arrow] (c3) -- (c4);
+
+\end{tikzpicture}
+
+\vspace{0.15cm}
+
+{\small Nodes = claims, Edges = dependencies}
+
+\end{column}
+\end{columns}
+
+\vspace{0.2cm}
+
+\begin{block}{Coherently Factual}
+A claim is \textcolor{keepgreen}{\textbf{Coherently Factual}} iff it \textbf{AND all its ancestors} are correct.
+\centering
+{\small To validate Claim 4, must also validate Claims 0, 1, 2, and 3.}
+\end{block}
+
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% SLIDE 6a: Example - SQL Query Generation
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Example: Natural Language to SQL}
+
+\textbf{Query:} ``Show total Q4 volume by product category, excluding test accounts''
+
+\vspace{0.3cm}
+
+\begin{columns}
+\begin{column}{0.55\textwidth}
+\centering
+\begin{tikzpicture}[
+    node distance=0.8cm and 1.2cm,
+    claim/.style={rounded corners=3pt, draw, minimum height=0.55cm, font=\scriptsize, fill=blue!10, inner sep=3pt},
+    claimerr/.style={rounded corners=3pt, draw, minimum height=0.55cm, font=\scriptsize, fill=removered!20, draw=removered!60, inner sep=3pt},
+    arrow/.style={->, >=stealth, thick}
+]
+
+% Root node
+\node[claim] (c0) at (0, 0) {0: FROM trades};
+
+% Two branches - wider spacing
+\node[claim] (c1) at (-1.8, -1.0) {1: JOIN products};
+\node[claimerr] (c2) at (1.8, -1.0) {2: JOIN accounts};
+
+% Second level - filters
+\node[claim] (c3) at (-1.8, -2.0) {3: WHERE Q4};
+\node[claimerr] (c4) at (1.8, -2.0) {4: WHERE !test};
+
+% Merge node - below both branches
+\node[claimerr] (c5) at (0, -3.2) {5: GROUP BY category};
+
+% Final
+\node[claimerr] (c6) at (0, -4.2) {6: SELECT SUM(vol)};
+
+% Edges
+\draw[arrow] (c0) -- (c1);
+\draw[arrow] (c0) -- (c2);
+\draw[arrow] (c1) -- (c3);
+\draw[arrow] (c2) -- (c4);
+\draw[arrow] (c3) -- (c5);
+\draw[arrow] (c4) -- (c5);
+\draw[arrow] (c5) -- (c6);
+
+\end{tikzpicture}
+\end{column}
+
+\begin{column}{0.45\textwidth}
+
+\textbf{The Problem:}
+
+\vspace{0.2cm}
+
+\begin{itemize}\setlength{\itemsep}{4pt}
+    \item {\small Claim 2: \textcolor{removered}{wrong join key}}
+    \item {\small Claim 4: \textcolor{removered}{wrong column ref}}
+    \item {\small Query executes without error}
+    \item {\small Returns plausible numbers...}
+    \item {\small \textbf{But silently wrong results}}
+\end{itemize}
+
+\vspace{0.3cm}
+
+\begin{block}{Key Insight}
+{\small Two paths merge at aggregation. \textbf{Both} must be correct for valid output.}
+\end{block}
+
+\end{column}
+\end{columns}
+
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% SLIDE 6b: Example - Market Anomaly Investigation
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Example: Investigating a Price Spike}
+
+\textbf{Query:} ``Why did crude oil futures spike 4\% at 10:15 AM?''
+
+\vspace{0.3cm}
+
+\begin{columns}
+\begin{column}{0.5\textwidth}
+\centering
+\begin{tikzpicture}[
+    node distance=0.7cm,
+    claim/.style={rounded corners=3pt, draw, minimum height=0.55cm, minimum width=3.2cm, font=\scriptsize, fill=blue!10, inner sep=3pt, align=center},
+    claimerr/.style={rounded corners=3pt, draw, minimum height=0.55cm, minimum width=3.2cm, font=\scriptsize, fill=removered!20, draw=removered!60, inner sep=3pt, align=center},
+    arrow/.style={->, >=stealth, thick}
+]
+
+\node[claim] (c0) at (0, 0) {0: Price spiked 4\%\\at 10:15 AM};
+\node[claim, below=of c0] (c1) {1: Large buy order\\(8,000 contracts)};
+\node[claimerr, below=of c1] (c2) {2: Order from\\Participant X};
+\node[claimerr, below=of c2] (c3) {3: Participant X\\is an airline};
+\node[claimerr, below=of c3] (c4) {4: Likely hedging\\activity};
+
+\draw[arrow] (c0) -- (c1);
+\draw[arrow] (c1) -- (c2);
+\draw[arrow] (c2) -- (c3);
+\draw[arrow] (c3) -- (c4);
+
+% Error annotation
+\node[right=0.3cm of c2, font=\scriptsize, text=removered] {$\leftarrow$ \textbf{Wrong!}};
+
+\end{tikzpicture}
+\end{column}
+
+\begin{column}{0.5\textwidth}
+
+\textbf{The Problem:}
+
+\vspace{0.2cm}
+
+\begin{itemize}\setlength{\itemsep}{4pt}
+    \item {\small Claim 2: LLM \textcolor{removered}{misidentifies participant}}
+    \item {\small Claim 3: Builds narrative on wrong entity}
+    \item {\small Claim 4: Conclusion seems reasonable...}
+    \item {\small \textbf{But entire explanation is unfounded}}
+\end{itemize}
+
+\vspace{0.3cm}
+
+\begin{block}{Key Insight}
+{\small Sequential reasoning chain. One hallucinated fact $\rightarrow$ plausible but \textbf{wrong} conclusion.}
+\end{block}
+
+\vspace{0.2cm}
+
+{\small \textcolor{gray}{(Linear chains are a special case of DAGs)}}
+
+\end{column}
+\end{columns}
+
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% SLIDE 6c: Example - Regulatory Compliance Check
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Example: Position Limit Validation}
+
+\textbf{Query:} ``Can Trader Y add 2,000 contracts to their December corn position?''
+
+\vspace{0.2cm}
+
+\begin{columns}
+\begin{column}{0.6\textwidth}
+\centering
+\begin{tikzpicture}[
+    node distance=0.5cm and 0.6cm,
+    claim/.style={rounded corners=3pt, draw, minimum height=0.5cm, font=\scriptsize, fill=blue!10, inner sep=3pt, align=center},
+    claimerr/.style={rounded corners=3pt, draw, minimum height=0.5cm, font=\scriptsize, fill=removered!20, draw=removered!60, inner sep=3pt, align=center},
+    arrow/.style={->, >=stealth, thick}
+]
+
+% Three root nodes - wider spacing
+\node[claim] (c0) at (-2.8, 0) {0: Current pos.\\4,500 contracts};
+\node[claimerr] (c1) at (0, 0) {1: Limit lookup\\\textcolor{removered}{6,000} contracts};
+\node[claim] (c2) at (2.8, 0) {2: Requested\\+2,000 contracts};
+
+% Merge node
+\node[claimerr, below=1.2cm of c1] (c3) {3: Headroom = 6,000 $-$ 4,500 = \textcolor{removered}{1,500}};
+
+% Comparison
+\node[claimerr, below=0.7cm of c3] (c4) {4: 2,000 $>$ 1,500?  Yes};
+
+% Decision
+\node[claimerr, below=0.7cm of c4, minimum width=2.5cm] (c5) {5: \textbf{REJECT}};
+
+% Edges
+\draw[arrow] (c0) -- (c3);
+\draw[arrow] (c1) -- (c3);
+\draw[arrow] (c2.south) -- ++(0, -0.5) -| (c4);
+\draw[arrow] (c3) -- (c4);
+\draw[arrow] (c4) -- (c5);
+
+% Error annotation - positioned below node 1
+\node[below=0.15cm of c1, font=\scriptsize, text=removered] {\textbf{Should be 7,000!}};
+
+\end{tikzpicture}
+\end{column}
+
+\begin{column}{0.4\textwidth}
+
+\textbf{The Problem:}
+
+\vspace{0.15cm}
+
+\begin{itemize}\setlength{\itemsep}{3pt}
+    \item {\small Claim 1: \textcolor{removered}{Wrong limit} fetched}
+    \item {\scriptsize (spot month limit, not all-months)}
+    \item {\small Real headroom: 7,000 $-$ 4,500 = 2,500}
+    \item {\small Trade \textbf{should be approved!}}
+    \item {\small Claims 0, 2 correct; math correct}
+    \item {\small \textbf{But decision is wrong}}
+\end{itemize}
+
+\vspace{0.2cm}
+
+\begin{block}{Key Insight}
+{\small Multiple lookups feed one decision. \textbf{Any} wrong input $\rightarrow$ wrong output.}
+\end{block}
+
+\end{column}
+\end{columns}
+
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% SLIDE 7a: CF Algorithm - Subgraph Filtering
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Coherent Factuality: Determining Correct Subgraphs}
+
+\textbf{Goal:} Filter claims while respecting dependencies
+
+\vspace{0.2cm}
+
+\begin{columns}
+\begin{column}{0.35\textwidth}
+\textbf{Setup:} ADG with risk scores
+
+\vspace{0.2cm}
+
+\centering
+\begin{tikzpicture}[
+    node distance=0.5cm and 0.6cm,
+    claim/.style={circle, draw, minimum size=0.7cm, font=\scriptsize, fill=blue!10},
+    arrow/.style={->, >=stealth, thick}
+]
+\node[claim] (c0) at (0, 0) {0};
+\node[claim, below left=of c0] (c1) {1};
+\node[claim, below right=of c0] (c2) {2};
+\node[claim, below=0.9cm of c0] (c3) {3};
+\node[claim, below=of c3] (c4) {4};
+
+\draw[arrow] (c0) -- (c1);
+\draw[arrow] (c0) -- (c2);
+\draw[arrow] (c1) -- (c3);
+\draw[arrow] (c2) -- (c3);
+\draw[arrow] (c3) -- (c4);
+
+% Risk scores
+\node[right=0.15cm of c0, font=\scriptsize, alertblue] {$r\!=\!0.2$};
+\node[left=0.15cm of c1, font=\scriptsize, alertblue] {$r\!=\!0.3$};
+\node[right=0.15cm of c2, font=\scriptsize, alertblue] {$r\!=\!0.7$};
+\node[right=0.15cm of c3, font=\scriptsize, alertblue] {$r\!=\!0.4$};
+\node[right=0.15cm of c4, font=\scriptsize, alertblue] {$r\!=\!0.1$};
+\end{tikzpicture}
+
+\end{column}
+
+\begin{column}{0.65\textwidth}
+\textbf{Filtering at different thresholds $\tau$:}
+
+\vspace{0.15cm}
+
+\centering
+\begin{tikzpicture}[
+    node distance=0.4cm and 0.5cm,
+    kept/.style={circle, draw, minimum size=0.55cm, font=\scriptsize, fill=keepgreen!30, draw=keepgreen!70},
+    removed/.style={circle, draw, minimum size=0.55cm, font=\scriptsize, fill=gray!20, draw=gray!50, text=gray!50},
+    arrow/.style={->, >=stealth, thick},
+    arrowgray/.style={->, >=stealth, thick, gray!40}
+]
+
+% tau = 0.25
+\node[font=\small\bfseries] (t1) at (0, 1.2) {$\tau = 0.25$};
+\node[kept] (a0) at (0, 0.4) {0};
+\node[removed, below left=of a0] (a1) {1};
+\node[removed, below right=of a0] (a2) {2};
+\node[removed, below=0.7cm of a0] (a3) {3};
+\node[removed, below=of a3] (a4) {4};
+\draw[arrow] (a0) -- (a1);
+\draw[arrowgray] (a0) -- (a2);
+\draw[arrowgray] (a1) -- (a3);
+\draw[arrowgray] (a2) -- (a3);
+\draw[arrowgray] (a3) -- (a4);
+
+% tau = 0.5
+\node[font=\small\bfseries] (t2) at (3.2, 1.2) {$\tau = 0.5$};
+\node[kept] (b0) at (3.2, 0.4) {0};
+\node[kept, below left=of b0] (b1) {1};
+\node[removed, below right=of b0] (b2) {2};
+\node[removed, below=0.7cm of b0] (b3) {3};
+\node[removed, below=of b3] (b4) {4};
+\draw[arrow] (b0) -- (b1);
+\draw[arrowgray] (b0) -- (b2);
+\draw[arrowgray] (b1) -- (b3);
+\draw[arrowgray] (b2) -- (b3);
+\draw[arrowgray] (b3) -- (b4);
+
+% tau = 0.8
+\node[font=\small\bfseries] (t3) at (6.4, 1.2) {$\tau = 0.8$};
+\node[kept] (d0) at (6.4, 0.4) {0};
+\node[kept, below left=of d0] (d1) {1};
+\node[kept, below right=of d0] (d2) {2};
+\node[kept, below=0.7cm of d0] (d3) {3};
+\node[kept, below=of d3] (d4) {4};
+\draw[arrow] (d0) -- (d1);
+\draw[arrow] (d0) -- (d2);
+\draw[arrow] (d1) -- (d3);
+\draw[arrow] (d2) -- (d3);
+\draw[arrow] (d3) -- (d4);
+
+\end{tikzpicture}
+
+\vspace{0.2cm}
+
+{\small \textcolor{gray}{Gray nodes: removed (risk $> \tau$ OR ancestor removed)}}
+
+\end{column}
+\end{columns}
+
+\vspace{0.2cm}
+
+\begin{block}{Filtering Rule}
+Keep node $v$ iff: \quad $r_v \leq \tau$ \quad \textbf{AND} \quad all ancestors of $v$ are kept
+\end{block}
+
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% SLIDE 7b: CF Algorithm - Nonconformity Score
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Coherent Factuality: Nonconformity Score}
+
+\textbf{Key idea:} Find the \textbf{largest threshold} $\tau$ where all subgraphs are CF
+
+\vspace{0.1cm}
+
+$$\nu_i = \sup \big\{ \tau : \text{all } U_{\tau'} \text{ with } \tau' \leq \tau \text{ are CF} \big\}$$
+
+\vspace{0.1cm}
+
+\begin{columns}
+\begin{column}{0.5\textwidth}
+\centering
+\textbf{Example:} Claim 2 is \textcolor{removered}{false} with $r_2 = 0.7$
+
+\vspace{0.1cm}
+
+\begin{tikzpicture}[
+    node distance=0.35cm and 0.45cm,
+    kept/.style={circle, draw, minimum size=0.45cm, font=\scriptsize, fill=keepgreen!30},
+    false/.style={circle, draw, minimum size=0.45cm, font=\scriptsize, fill=removered!30, draw=removered!70},
+    removed/.style={circle, draw, minimum size=0.45cm, font=\scriptsize, fill=gray!20, text=gray!50},
+    arrow/.style={->, >=stealth}
+]
+% At tau = 0.8, claim 2 is kept (bad!)
+\node[font=\scriptsize\bfseries] at (0, 0.9) {$\tau = 0.8$};
+\node[kept] (d0) at (0, 0.25) {0};
+\node[kept, below left=of d0] (d1) {1};
+\node[false, below right=of d0] (d2) {2};
+\node[kept, below=0.5cm of d0] (d3) {3};
+\node[kept, below=of d3] (d4) {4};
+\draw[arrow] (d0) -- (d1);
+\draw[arrow] (d0) -- (d2);
+\draw[arrow] (d1) -- (d3);
+\draw[arrow] (d2) -- (d3);
+\draw[arrow] (d3) -- (d4);
+
+% At tau = 0.5, claim 2 removed (good!)
+\node[font=\scriptsize\bfseries] at (2.5, 0.9) {$\tau = 0.5$};
+\node[kept] (e0) at (2.5, 0.25) {0};
+\node[kept, below left=of e0] (e1) {1};
+\node[removed, below right=of e0] (e2) {2};
+\node[removed, below=0.5cm of e0] (e3) {3};
+\node[removed, below=of e3] (e4) {4};
+\draw[arrow] (e0) -- (e1);
+\draw[arrow, gray!40] (e0) -- (e2);
+\draw[arrow, gray!40] (e1) -- (e3);
+\draw[arrow, gray!40] (e2) -- (e3);
+\draw[arrow, gray!40] (e3) -- (e4);
+
+% Labels below graphs on same line
+\node[font=\scriptsize, removered] at (0, -2.5) {Contains false!};
+\node[font=\scriptsize, keepgreen] at (2.5, -2.5) {CF satisfied!};
+\end{tikzpicture}
+
+\vspace{0.1cm}
+
+$\Rightarrow \nu_i = 0.5$
+
+\end{column}
+
+\begin{column}{0.5\textwidth}
+\textbf{Calibration (same as standard CP):}
+
+\vspace{0.15cm}
+
+\begin{enumerate}
+    \item Compute $\nu_i$ for each calibration graph
+    \item Sort: $\nu_{(1)} \leq \nu_{(2)} \leq \cdots \leq \nu_{(n)}$
+    \item Threshold: $\hat{\tau}_\alpha = \nu_{(\lceil(1-\alpha)(n+1)\rceil)}$
+\end{enumerate}
+
+\vspace{0.2cm}
+
+\textbf{Test time:} Filter test graph at $\hat{\tau}_\alpha$
+
+\vspace{0.2cm}
+
+\begin{block}{Guarantee}
+\centering
+{\small $\mathbb{P}(\text{kept claims are CF}) \geq 1-\alpha$}
+\end{block}
+
+\end{column}
+\end{columns}
+
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% SLIDE 8: CF Algorithms - Pseudocode
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Coherent Factuality: Algorithms}
+
+\begin{columns}
+\begin{column}{0.48\textwidth}
+
+\begin{algorithm}[H]
+\caption*{\textbf{Calibration}}
+\begin{algorithmic}[1]
+\scriptsize
+\REQUIRE ADGs $\{G_i\}$, labels $\{y_i\}$, scorer $r$, level $\alpha$
+\FOR{$i = 1$ to $n$}
+    \STATE Compute risk scores $r_v$ for all $v \in G_i$
+    \FOR{each threshold $\tau$ in sorted $\{r_v\}$}
+        \FOR{each node $v$ in topological order}
+            \STATE keep $v$ if $r_v \leq \tau$ AND ancestors kept
+        \ENDFOR
+    \ENDFOR
+    \STATE $\nu_i \gets \sup\{\tau : G_i^{\tau} \text{ is CF}\}$
+\ENDFOR
+\STATE Sort $\nu_{(1)} \leq \cdots \leq \nu_{(n)}$
+\STATE $\hat{\tau}_\alpha \gets$ quantile at $(1-\alpha)$
+\RETURN $\hat{\tau}_\alpha$
+\end{algorithmic}
+\end{algorithm}
+
+\end{column}
+
+\begin{column}{0.48\textwidth}
+
+\begin{algorithm}[H]
+\caption*{\textbf{Prediction}}
+\begin{algorithmic}[1]
+\scriptsize
+\REQUIRE Test ADG $G$, threshold $\hat{\tau}_\alpha$, scorer $r$
+\STATE Compute risk scores $r_v$ for all $v \in G$
+\FOR{each node $v$ in topological order}
+    \IF{$r_v \leq \hat{\tau}_\alpha$ \AND all ancestors kept}
+        \STATE Keep node $v$
+    \ELSE
+        \STATE Remove node $v$
+    \ENDIF
+\ENDFOR
+\RETURN Filtered subgraph $G^{\hat{\tau}_\alpha}$
+\end{algorithmic}
+\end{algorithm}
+
+\end{column}
+\end{columns}
+
+\vspace{0.15cm}
+
+\begin{block}{Key Operations (will relax for DCF)}
+\centering
+{\small \textbf{Threshold:} keep if $r_v \leq \tau$ \quad | \quad \textbf{Coherence:} keep if node AND all ancestors kept}
+\end{block}
+
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% SLIDE 9: Retention-Guarantee Tradeoff
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{The Retention-Guarantee Tradeoff}
+
+\textbf{Problem:} Stronger guarantees $\Rightarrow$ fewer claims retained
+
+\vspace{0.2cm}
+
+\begin{columns}
+\begin{column}{0.55\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.85]
+% Axes
+\draw[thick, ->] (0, 0) -- (5.2, 0);
+\draw[thick, ->] (0, 0) -- (0, 3.8) node[above] {Retention};
+
+% X-axis label below
+\node[font=\small] at (2.6, -0.5) {Coverage ($1-\alpha$)};
+
+% Curve showing tradeoff
+\draw[very thick, alertblue] plot[smooth, tension=0.7] coordinates {(0.5, 3.5) (1.5, 3.2) (2.5, 2.5) (3.5, 1.5) (4.5, 0.5)};
+
+% Points
+\node[circle, fill=keepgreen, minimum size=6pt, inner sep=0] (p1) at (1.5, 3.2) {};
+\node[circle, fill=orange, minimum size=6pt, inner sep=0] (p2) at (2.5, 2.5) {};
+\node[circle, fill=removered, minimum size=6pt, inner sep=0] (p3) at (4, 1) {};
+
+% Labels
+\node[above right, font=\scriptsize] at (p1) {$\alpha = 0.3$};
+\node[above right, font=\scriptsize] at (p2) {$\alpha = 0.1$};
+\node[above right, font=\scriptsize] at (p3) {$\alpha = 0.01$};
+
+% Annotations
+\node[font=\scriptsize, text width=2cm, align=center] at (1.2, 0.8) {Lower\\guarantee};
+\node[font=\scriptsize, text width=2cm, align=center] at (4.8, 3.0) {Higher\\guarantee};
+
+\end{tikzpicture}
+
+\end{column}
+
+\begin{column}{0.45\textwidth}
+
+\textbf{Why does this happen?}
+
+\vspace{0.1cm}
+
+\begin{itemize}\setlength{\itemsep}{0pt}
+    \item {\small Higher coverage ($1-\alpha$) requires lower threshold $\hat{\tau}_\alpha$}
+    \item {\small Lower $\hat{\tau}_\alpha$ means more claims filtered out}
+    \item {\small At $\alpha \to 0$: almost everything removed!}
+\end{itemize}
+
+\vspace{0.15cm}
+
+\textbf{Intuition:}
+
+{\small To guarantee 99\% correctness, we must be very conservative $\to$ remove many claims}
+
+\end{column}
+\end{columns}
+
+\vspace{0.1cm}
+
+\begin{alertblock}{Fundamental CP Limitation}
+{\small The tradeoff curve is determined by the \textbf{quality of the risk scorer} --- CP just calibrates on top of it.}
+\end{alertblock}
+
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% SLIDE 10: Solution - Better Risk Scorers
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Solution: Learning Better Risk Scorers}
+
+\textbf{Key insight:} Better risk scores $\Rightarrow$ better tradeoff curve!
+
+\vspace{0.1cm}
+
+\begin{columns}
+\begin{column}{0.48\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.85]
+% Axes
+\draw[thick, ->] (0, 0) -- (5.2, 0);
+\draw[thick, ->] (0, 0) -- (0, 3.8) node[above, font=\small] {Retention};
+
+% X-axis label below
+\node[font=\small] at (2.6, -0.5) {Coverage ($1-\alpha$)};
+
+% Bad scorer curve (lower) - same shape as good scorer, shifted down
+\draw[very thick, gray!60, dashed] plot[smooth, tension=0.7] coordinates {(0.5, 2.5) (1.5, 2.3) (2.5, 2.0) (3.5, 1.5) (4.5, 0.8)};
+
+% Good scorer curve (higher) - same shape, shifted up by 1.0
+\draw[very thick, keepgreen] plot[smooth, tension=0.7] coordinates {(0.5, 3.5) (1.5, 3.3) (2.5, 3.0) (3.5, 2.5) (4.5, 1.8)};
+
+% Labels
+\node[font=\scriptsize, gray!70] at (1.3, 1.7) {Naive scorer};
+\node[font=\scriptsize, keepgreen!80!black] at (1.3, 3.7) {Better scorer};
+
+% Single arrow showing improvement
+\draw[thick, ->, orange] (3.5, 1.7) -- (3.5, 2.3);
+
+\end{tikzpicture}
+
+{\small Same guarantee, \textbf{more claims retained!}}
+
+\end{column}
+
+\begin{column}{0.52\textwidth}
+
+\textbf{Why does this work?}
+
+\vspace{0.1cm}
+
+{\scriptsize A better risk scorer means:}
+\begin{itemize}\setlength{\itemsep}{0pt}
+    \item {\scriptsize False claims get \textbf{higher} risk scores}
+    \item {\scriptsize True claims get \textbf{lower} risk scores}
+    \item {\scriptsize Better separation $\to$ higher $\hat{\tau}_\alpha$}
+\end{itemize}
+
+\vspace{0.15cm}
+
+\textbf{Risk scorer $r: v \to [0,1]$}
+
+{\scriptsize Can be \textbf{any function} of claim features:}
+\begin{itemize}\setlength{\itemsep}{0pt}
+    \item {\scriptsize Self-consistency frequency}
+    \item {\scriptsize Embedding similarity}
+    \item {\scriptsize Graph position features}
+    \item {\scriptsize \textbf{Learned combinations!}}
+\end{itemize}
+
+\end{column}
+\end{columns}
+
+\vspace{0.1cm}
+
+\begin{block}{Our Goal}
+\centering
+{\small Train a risk scorer to \textbf{maximize claim retention} while maintaining coverage guarantees}
+\end{block}
+
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% SLIDE 11: Conformal Training - The Challenge
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Conformal Training: The Challenge}
+
+\textbf{Goal:} Train a risk scorer by backpropagating through conformal prediction
+ 
+\vspace{0.2cm}
+
+\begin{columns}
+\begin{column}{0.5\textwidth}
+\centering
+\begin{tikzpicture}[
+    box/.style={draw, rounded corners=4pt, minimum height=0.7cm, minimum width=1.6cm, font=\small, fill=blue!8},
+    arrow/.style={->, thick, >=stealth},
+    scale=0.85
+]
+
+% Pipeline - horizontal
+\node[box] (scorer) at (0, 0) {Risk Scorer};
+\node[box] (calib) at (2.8, 0) {Calibration};
+\node[box] (pred) at (5.6, 0) {Prediction};
+\node[box, fill=keepgreen!20] (loss) at (5.6, -1.3) {Loss};
+
+\draw[arrow] (scorer) -- (calib);
+\draw[arrow] (calib) -- (pred);
+\draw[arrow] (pred) -- (loss);
+
+% Backprop arrow - goes below
+\draw[arrow, removered, dashed, thick] (loss.west) -- ++(-0.3, 0) -- ++(0, -0.5) -- ++(-5, 0) -- (scorer.south |- 0,-1.8) -- (scorer.south);
+\node[font=\scriptsize, text=removered] at (2.8, -2.1) {backprop?};
+
+% Non-differentiable labels
+\node[font=\scriptsize, gray] at (2.8, -0.6) {sort, quantile};
+\node[font=\scriptsize, gray] at (5.6, -0.6) {threshold};
+
+\end{tikzpicture}
+
+\vspace{0.2cm}
+
+{\small Optimize $\theta$ to maximize retention}
+
+\end{column}
+
+\begin{column}{0.5\textwidth}
+
+\textbf{Problem: Non-differentiable operations}
+
+\vspace{0.1cm}
+
+\begin{itemize}\setlength{\itemsep}{1pt}
+    \item {\small \textbf{Indicator} $\mathbb{1}[r_v \leq \tau]$ {\scriptsize (keep/remove node)}}
+    \item {\small \textbf{Ancestor AND} {\scriptsize (keep only if all ancestors kept)}}
+    \item {\small \textbf{Supremum} over $\tau$ {\scriptsize (nonconformity score)}}
+    \item {\small \textbf{Sorting} $\nu_i$ {\scriptsize (calibration quantile)}}
+    \item {\small \textbf{Quantile selection} {\scriptsize (threshold $\hat{\tau}_\alpha$)}}
+\end{itemize}
+
+\vspace{0.15cm}
+
+{\small These have \textbf{zero or undefined gradients}!}
+
+\end{column}
+\end{columns}
+
+\vspace{0.1cm}
+
+\begin{block}{Solution: Differentiable Relaxations}
+\centering
+{\small Replace discrete operations with smooth approximations that preserve semantics}
+\end{block}
+
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% SLIDE 12: Differentiable Approximation - Key Idea
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Key Idea: Smooth Approximations}
+
+\textbf{Replace hard decisions with soft probabilities}
+
+\vspace{0.2cm}
+
+\begin{columns}
+\begin{column}{0.5\textwidth}
+\centering
+\textbf{Hard Indicator} $\mathbb{1}[r_v \leq \tau]$
+
+\vspace{0.1cm}
+
+\begin{tikzpicture}[scale=0.8]
+% Axes
+\draw[thick, ->] (-2.5, 0) -- (2.5, 0) node[right, font=\small] {$r_v - \tau$};
+\draw[thick, ->] (0, -0.3) -- (0, 1.5) node[above, font=\small] {};
+
+% Step function
+\draw[very thick, alertblue] (-2.5, 1) -- (0, 1);
+\draw[very thick, alertblue] (0, 0) -- (2.5, 0);
+\node[circle, fill=alertblue, minimum size=5pt, inner sep=0] at (0, 1) {};
+\node[circle, draw=alertblue, fill=white, minimum size=5pt, inner sep=0] at (0, 0) {};
+
+% Labels
+\node[font=\scriptsize, keepgreen!80!black] at (-1.5, 1.3) {keep ($r_v < \tau$)};
+\node[font=\scriptsize, removered] at (1.5, 0.3) {remove ($r_v > \tau$)};
+\end{tikzpicture}
+
+\vspace{0.15cm}
+
+{\small Gradient = 0 everywhere}
+
+{\small $\Rightarrow$ \textcolor{removered}{Cannot backpropagate!}}
+
+\end{column}
+
+\begin{column}{0.5\textwidth}
+\centering
+\textbf{Soft Sigmoid} $\sigma\big(\beta(\tau - r_v)\big)$
+
+\vspace{0.1cm}
+
+\begin{tikzpicture}[scale=0.8]
+% Axes
+\draw[thick, ->] (-2.5, 0) -- (2.5, 0) node[right, font=\small] {$r_v - \tau$};
+\draw[thick, ->] (0, -0.3) -- (0, 1.5) node[above, font=\small] {};
+
+% Sigmoid curves for different beta
+\draw[thick, gray!50, dashed] plot[domain=-2.5:2.5, samples=50] (\x, {1/(1+exp(2*\x))});
+\draw[very thick, keepgreen] plot[domain=-2.5:2.5, samples=50] (\x, {1/(1+exp(5*\x))});
+
+% Labels
+\node[font=\scriptsize, gray] at (1.8, 0.7) {$\beta = 2$};
+\node[font=\scriptsize, keepgreen!80!black] at (-1.8, 0.3) {$\beta = 5$};
+\end{tikzpicture}
+
+\vspace{0.15cm}
+
+{\small Smooth $\Rightarrow$ gradients flow}
+
+{\small $\beta$ = temperature (sharpness)}
+
+\end{column}
+\end{columns}
+
+\vspace{0.2cm}
+
+\begin{block}{Familiar Analogy: Neural Network Classification}
+\centering
+{\small Just like softmax relaxes argmax for classification, we relax CP operations for training}
+\end{block}
+
+\vspace{0.1cm}
+
+{\small \textbf{Key property:} As $\beta \to \infty$, sigmoid $\to$ step function (recovers exact semantics)}
+
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% SLIDE 13: DCF Overview - Operations Table
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{DCF: Overview of Relaxations}
+
+\textbf{Every discrete CF operation gets a differentiable counterpart:}
+
+\vspace{0.15cm}
+
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{l|c|c}
+\toprule
+\textbf{Operation} & \textbf{CF (Discrete)} & \textbf{DCF (Differentiable)} \\
+\midrule
+Threshold filtering & $\mathbb{1}\{r_v \leq \tau\}$ & $\sigma\!\left(\frac{\tau - r_v}{T_p}\right)$ \\[3pt]
+Ancestor coherence & all ancestors must be kept & $\text{GeomMean}(\{p_u\}_{u \in \text{Anc}(v)})$ \\[3pt]
+\midrule
+Violation detection & $U_\tau$ is CF or not & $V_\tau = 1 - Q_\tau^{1/\tau_s}$ \\[3pt]
+Nonconformity score & $\sup\{\tau : U_\tau \text{ is CF}\}$ & $\sum_\tau w_\tau \cdot \tau$, \; $w_\tau \propto e^{\beta(\lambda\tau - V_\tau)}$ \\[3pt]
+Quantile selection & $\lceil(1{-}\alpha)(n{+}1)\rceil$-th stat. & Soft quantile \\[3pt]
+\midrule
+Prediction & $\arg\max_{\tau < \hat{\tau}_\alpha} \tau$ & $\sum_\tau w_\tau \cdot q_{v,\tau}$ \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.25cm}
+
+\begin{columns}
+\begin{column}{0.5\textwidth}
+\textbf{Key intuitions:}
+\begin{itemize}\setlength{\itemsep}{1pt}
+    \item {\scriptsize \textbf{Sigmoid} $\to$ soft keep/remove probability}
+    \item {\scriptsize \textbf{GeomMean} $\to$ soft AND (all ancestors)}
+    \item {\scriptsize \textbf{Weighted sum} $\to$ soft argmax/sup}
+\end{itemize}
+\end{column}
+\begin{column}{0.5\textwidth}
+\textbf{Key property:}
+
+{\small All relaxations recover exact CF in the limit}
+
+{\scriptsize (e.g., $T_p \to 0$, $\beta \to \infty$)}
+
+\vspace{0.1cm}
+
+$\Rightarrow$ {\small Valid gradient-based optimization!}
+\end{column}
+\end{columns}
+
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% SLIDE 14: Soft Node Membership
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{DCF Relaxation: Soft Node Membership}
+
+\textbf{Idea:} Instead of binary keep/remove, compute \textbf{probability} of each node being kept
+
+\vspace{0.15cm}
+
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+
+\textbf{1. Threshold Filtering}
+
+\vspace{0.1cm}
+
+{\small Hard:} $\mathbb{1}[r_v \leq \tau] \in \{0, 1\}$
+
+\vspace{0.05cm}
+
+{\small Soft:} $p_{v,\tau} = \sigma\!\left(\frac{\tau - r_v}{T_p}\right) \in [0,1]$
+
+\vspace{0.8cm}
+
+\centering
+\begin{tikzpicture}[scale=0.6]
+% Single node with probability
+\node[circle, draw, minimum size=0.85cm, fill=blue!15] (v) at (0,0) {$v$};
+\node[below=0.08cm of v, font=\scriptsize] {$r_v = 0.4$};
+
+% Arrow showing threshold
+\draw[->, thick] (1.2, 0) -- (2.5, 0);
+\node[above, font=\scriptsize] at (1.85, 0.05) {$\tau = 0.5$};
+
+% Result
+\node[circle, draw, minimum size=0.85cm, fill=keepgreen!40] (vout) at (3.7, 0) {$v$};
+\node[below=0.08cm of vout, font=\scriptsize] {$p_{v,\tau} = 0.73$};
+\end{tikzpicture}
+
+\vspace{0.15cm}
+
+{\scriptsize Soft probability of passing threshold}
+
+\end{column}
+
+\begin{column}{0.5\textwidth}
+
+\textbf{2. Ancestor Coherence}
+
+\vspace{0.1cm}
+
+{\small Hard:} Keep iff ALL ancestors kept (AND)
+
+\vspace{0.05cm}
+
+{\small Soft:} $q_{v,\tau} = \text{GeomMean}(\{p_{u,\tau}\}_{u \in \text{Anc}(v) \cup \{v\}})$
+
+\vspace{0.1cm}
+
+\centering
+\begin{tikzpicture}[
+    scale=0.6,
+    node distance=0.5cm and 0.45cm,
+    claim/.style={circle, draw, minimum size=0.6cm, font=\scriptsize},
+    arrow/.style={->, >=stealth}
+]
+% ADG with probabilities - more spread out
+\node[claim, fill=keepgreen!50] (a) at (0, 0) {0};
+\node[above right=-0.1cm and 0.1cm of a, font=\scriptsize] {.9};
+
+\node[claim, fill=keepgreen!30, below left=0.55cm and 0.4cm of a] (b) {1};
+\node[left=0.08cm of b, font=\scriptsize] {.7};
+
+\node[claim, fill=keepgreen!40, below right=0.55cm and 0.4cm of a] (c) {2};
+\node[right=0.08cm of c, font=\scriptsize] {.8};
+
+\node[claim, fill=yellow!50, below=1.1cm of a] (d) {3};
+\node[right=0.08cm of d, font=\scriptsize] {?};
+
+\draw[arrow] (a) -- (b);
+\draw[arrow] (a) -- (c);
+\draw[arrow] (b) -- (d);
+\draw[arrow] (c) -- (d);
+
+\end{tikzpicture}
+
+\vspace{0.15cm}
+
+{\scriptsize $q_3 = (.9 \cdot .7 \cdot .8 \cdot p_3)^{1/4}$}
+
+{\scriptsize Soft AND: low ancestor $\Rightarrow$ low $q_v$}
+
+\end{column}
+\end{columns}
+
+\vspace{0.15cm}
+
+\begin{block}{Result: Soft Membership per Node}
+\centering
+{\small For each node $v$ and threshold $\tau$: \quad $q_{v,\tau} \in [0,1]$ = ``probability of being coherently kept''}
+\end{block}
+
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% SLIDE 15: Soft Nonconformity Score
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{DCF Relaxation: Soft Nonconformity Score}
+
+\textbf{Goal:} Differentiably approximate $\nu = \sup\{\tau : U_\tau \text{ is CF}\}$
+
+\vspace{0.2cm}
+
+\begin{columns}
+\begin{column}{0.52\textwidth}
+
+\textbf{The Supremum as Constrained Maximum:}
+
+\vspace{0.15cm}
+
+{\small Two competing objectives:}
+\begin{itemize}\setlength{\itemsep}{4pt}
+    \item {\small \textcolor{keepgreen}{\textbf{Maximize $\tau$}} — want highest threshold}
+    \item {\small \textcolor{removered}{\textbf{Minimize violation}} — no false claims kept}
+\end{itemize}
+
+\vspace{0.25cm}
+
+\textbf{Step 1: Violation Measure}
+
+\vspace{0.1cm}
+
+{\small $V_\tau$ = likelihood of keeping a false claim at $\tau$}
+
+$$V_\tau = 1 - Q_\tau^{1/\tau_s}$$
+
+{\small where $Q_\tau$ aggregates true-claim soft memberships}
+
+\vspace{0.15cm}
+
+{\small Higher $\tau$ $\to$ more nodes kept $\to$ higher $V_\tau$}
+
+\end{column}
+
+\begin{column}{0.48\textwidth}
+
+\textbf{Step 2: Soft Supremum}
+
+\vspace{0.15cm}
+
+{\small Combine objectives with tradeoff $\lambda$:}
+
+$$w_\tau \propto \exp\!\big(\beta(\textcolor{keepgreen}{\lambda\tau} - \textcolor{removered}{V_\tau})\big)$$
+
+\vspace{0.15cm}
+
+{\small Soft nonconformity score:}
+
+$$\tilde{\nu} = \sum_\tau w_\tau \cdot \tau$$
+
+\vspace{0.25cm}
+
+\centering
+\begin{tikzpicture}[scale=0.65]
+% Axes
+\draw[thick, ->] (0, 0) -- (4.5, 0) node[right, font=\scriptsize] {$\tau$};
+\draw[thick, ->] (0, 0) -- (0, 2.5);
+
+% Weight distribution
+\draw[very thick, alertblue, fill=alertblue!20] plot[smooth, tension=0.8] coordinates {(0.3, 0.1) (1.2, 0.3) (2.2, 1.8) (2.8, 0.4) (3.5, 0.1)} -- (3.5, 0) -- (0.3, 0) -- cycle;
+
+% Peak annotation
+\draw[dashed, gray] (2.2, 0) -- (2.2, 1.8);
+\node[below, font=\scriptsize] at (2.2, 0) {$\tilde{\nu}$};
+\node[above, font=\scriptsize] at (2.2, 1.8) {weights $w_\tau$};
+\end{tikzpicture}
+
+\vspace{0.1cm}
+
+{\small Weights concentrate on ``sweet spot''}
+
+\end{column}
+\end{columns}
+
+\vspace{0.2cm}
+
+\begin{block}{Intuition}
+\centering
+{\small Softmax-style weighting finds the highest $\tau$ with acceptable violation — recovers sup as $\beta \to \infty$}
+\end{block}
+
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% SLIDE 16: Soft Prediction
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{DCF Relaxation: Soft Prediction}
+
+\textbf{At test time:} Use calibrated threshold $\hat{\tau}_\alpha$ to filter test graph
+
+\vspace{0.3cm}
+
+\begin{columns}
+\begin{column}{0.5\textwidth}
+
+\textbf{Calibration} (via soft quantile)
+
+\vspace{0.15cm}
+
+{\small Gives us soft threshold $\hat{\tau}_\alpha$ from}
+
+{\small sorted nonconformity scores $\{\tilde{\nu}_i\}$}
+
+\vspace{0.4cm}
+
+\textbf{Prediction}
+
+\vspace{0.15cm}
+
+{\small For each node, weight $\tau$ values:}
+
+$$w_\tau \propto \exp(\beta\tau) \cdot \sigma\!\left(\frac{\hat{\tau}_\alpha - \tau}{\tau_z}\right)$$
+
+\vspace{0.2cm}
+
+{\small Soft membership:}
+
+$$\tilde{q}_v = \sum_\tau w_\tau \cdot q_{v,\tau}$$
+
+\end{column}
+
+\begin{column}{0.5\textwidth}
+\centering
+
+\begin{tikzpicture}[scale=0.8]
+% Axes
+\draw[thick, ->] (0, 0) -- (5, 0) node[right, font=\small] {$\tau$};
+\draw[thick, ->] (0, 0) -- (0, 2.8) node[above, font=\small] {$w_\tau$};
+
+% Threshold line
+\draw[very thick, removered, dashed] (3.2, 0) -- (3.2, 2.6);
+\node[above, font=\small, removered] at (3.2, 2.6) {$\hat{\tau}_\alpha$};
+
+% Weight distribution - peaks just below threshold
+\draw[very thick, alertblue, fill=alertblue!20] plot[smooth, tension=0.8] coordinates {(0.3, 0.05) (1, 0.15) (2, 0.5) (2.8, 1.8) (3.1, 0.3) (3.5, 0.02)} -- (3.5, 0) -- (0.3, 0) -- cycle;
+
+% Annotations
+\node[font=\scriptsize, text width=2cm, align=center] at (2, -0.5) {prefer high $\tau$};
+\node[font=\scriptsize, text width=2.5cm, align=center] at (4.2, 1.2) {but $< \hat{\tau}_\alpha$};
+
+\end{tikzpicture}
+
+\vspace{0.3cm}
+
+{\small \textbf{Intuition:} Prefer highest $\tau$ that's}
+
+{\small still below calibrated threshold}
+
+\end{column}
+\end{columns}
+
+\vspace{0.25cm}
+
+\begin{block}{End-to-End Training}
+\centering
+{\small Calibration $\to$ Prediction $\to$ Loss (retention) $\to$ Backprop to risk scorer $\pi_\theta$}
+\end{block}
+
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% SLIDE 17: Putting It All Together
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{DCF: Putting It All Together}
+
+\begin{columns}
+\begin{column}{0.48\textwidth}
+
+\textbf{Soft Calibration}
+
+\vspace{0.15cm}
+
+\begin{enumerate}\setlength{\itemsep}{6pt}
+    \item {\small \textbf{Soft membership:} For each graph $G_i$, compute $q_{v,\tau}$ for all nodes and thresholds}
+
+    \item {\small \textbf{Soft nonconformity:} Compute $\tilde{\nu}_i$ via weighted sum over $\tau$}
+
+    \item {\small \textbf{Soft quantile:} Select $\hat{\tau}_\alpha$ from $\{\tilde{\nu}_i\}$ using differentiable sorting}
+\end{enumerate}
+
+\vspace{0.3cm}
+
+\textbf{Soft Prediction}
+
+\vspace{0.15cm}
+
+{\small For test graph, compute soft kept probability $\tilde{q}_v$ for each node using $\hat{\tau}_\alpha$}
+
+\end{column}
+
+\begin{column}{0.52\textwidth}
+\centering
+
+\begin{tikzpicture}[
+    box/.style={draw, rounded corners=4pt, minimum height=0.8cm, minimum width=2.2cm, font=\small, fill=blue!8},
+    arrow/.style={->, thick, >=stealth},
+    scale=0.85
+]
+
+% Pipeline
+\node[box] (scorer) at (0, 2) {Risk Scorer $\pi_\theta$};
+\node[box, fill=alertblue!15] (calib) at (0, 0.5) {Soft Calibration};
+\node[box, fill=alertblue!15] (pred) at (0, -1) {Soft Prediction};
+\node[box, fill=keepgreen!25] (loss) at (0, -2.5) {Loss};
+
+\draw[arrow] (scorer) -- (calib) node[midway, right, font=\scriptsize] {scores $r_v$};
+\draw[arrow] (calib) -- (pred) node[midway, right, font=\scriptsize] {$\hat{\tau}_\alpha$};
+\draw[arrow] (pred) -- (loss) node[midway, right, font=\scriptsize] {$q_v$};
+
+% Backprop - arrow further left to avoid overlap
+\draw[arrow, removered, dashed, thick] (loss.west) -- ++(-1.8, 0) -- ++(0, 4.5) -- (scorer.west);
+\node[font=\scriptsize, text=removered, rotate=90, anchor=south] at (-1.8, 0.75) {backprop $\nabla_\theta$};
+
+\end{tikzpicture}
+
+\vspace{0.15cm}
+
+\textbf{Loss:} $\mathcal{L} = -\sum_{v} y_v \cdot q_v$ \quad {\small (maximize \textbf{true} claim retention)}
+
+\end{column}
+\end{columns}
+
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% SLIDE 18: Scorer and Data
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Risk Scorer: Architecture \& Features}
+
+\begin{columns}
+\begin{column}{0.5\textwidth}
+
+\textbf{Scorer Architecture}
+
+\vspace{0.15cm}
+
+{\small Logistic regression over claim features:}
+
+$$r_v = \sigma\!\left(\sum_j \theta_j \cdot x_{v,j}\right)$$
+
+{\small Simple, interpretable, avoids overfitting}
+
+\vspace{0.3cm}
+
+\textbf{Datasets}
+
+\vspace{0.1cm}
+
+\begin{itemize}\setlength{\itemsep}{3pt}
+    \item {\small \textbf{MATH}: 202 problems, 7.3 claims/problem}
+
+    {\scriptsize Competition math, manually annotated ADGs}
+
+    \item {\small \textbf{FELM}: 710 problems, 4.0 claims/problem}
+
+    {\scriptsize Multi-domain (reasoning, math, science)}
+\end{itemize}
+
+\end{column}
+
+\begin{column}{0.5\textwidth}
+\centering
+
+\textbf{Feature Types $\to$ Risk Score}
+
+\vspace{0.3cm}
+
+\begin{tikzpicture}[
+    featbox/.style={draw, rounded corners=3pt, minimum height=0.7cm, minimum width=2.2cm, font=\scriptsize, align=center},
+    arrow/.style={->, thick, >=stealth},
+    scale=0.9
+]
+
+% Feature boxes (left side, stacked)
+\node[featbox, fill=alertblue!25] (freq) at (-2.5, 1.2) {Frequency\\{\tiny self-consistency}};
+\node[featbox, fill=keepgreen!25] (sem) at (-2.5, 0) {Semantic\\{\tiny coherence, gaps}};
+\node[featbox, fill=orange!25] (graph) at (-2.5, -1.2) {Graph\\{\tiny reachability, depth}};
+
+% Scorer (middle)
+\node[draw, rounded corners=4pt, minimum height=1.2cm, minimum width=1.8cm, fill=gray!15, font=\small, align=center] (scorer) at (1, 0) {Scorer\\$\sum_j \theta_j x_j$};
+
+% Output (right)
+\node[draw, circle, minimum size=1cm, fill=removered!25, font=\small] (out) at (3.5, 0) {$r_v$};
+
+% Arrows from features to scorer
+\draw[arrow] (freq.east) -- (scorer.west);
+\draw[arrow] (sem.east) -- (scorer.west);
+\draw[arrow] (graph.east) -- (scorer.west);
+
+% Arrow from scorer to output
+\draw[arrow] (scorer.east) -- (out.west);
+
+\end{tikzpicture}
+
+\vspace{0.2cm}
+
+{\scriptsize DCF learns weights $\theta_j$ to combine 30 features}
+
+\end{column}
+\end{columns}
+
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% SLIDE 19: Results
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Results: Improved Retention with Coverage Guarantees}
+
+\begin{columns}
+\begin{column}{0.5\textwidth}
+\centering
+\textbf{MATH Dataset}
+
+\vspace{0.2cm}
+
+% MATH retention plot
+\includegraphics[width=0.85\textwidth]{retention_vs_alpha_math_condensed.pdf}
+
+\vspace{0.1cm}
+
+{\scriptsize \textcolor{keepgreen}{\textbf{+141\%}} retention vs.\ frequency baseline}
+
+\end{column}
+
+\begin{column}{0.5\textwidth}
+\centering
+\textbf{FELM Dataset}
+
+\vspace{0.2cm}
+
+% FELM retention plot
+\includegraphics[width=0.85\textwidth]{felm_retention_vs_alpha.pdf}
+
+\vspace{0.1cm}
+
+{\scriptsize \textcolor{keepgreen}{\textbf{+61\%}} retention vs.\ frequency baseline}
+
+\end{column}
+\end{columns}
+
+\vspace{0.3cm}
+
+\begin{block}{Key Findings}
+\centering
+{\small DCF consistently \textbf{maintains coverage guarantees} while substantially improving claim retention}
+
+\vspace{0.1cm}
+
+{\scriptsize Coverage $\geq 1-\alpha$ across all $\alpha$ values | Outperforms all single-feature baselines}
+\end{block}
+
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% SLIDE 20: Case Study
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Case Study: Combining Features Enables Retention}
+
+\begin{columns}
+\begin{column}{0.55\textwidth}
+
+% ADG Visualization
+\centering
+\scalebox{0.58}{
+\begin{tikzpicture}[
+    node distance=0.3cm and 0.5cm,
+    claim/.style={circle, draw, minimum size=0.65cm, font=\small, fill=keepgreen!30, line width=1.5pt, draw=keepgreen!70},
+    notretained/.style={circle, draw, minimum size=0.65cm, font=\small, fill=gray!30, line width=1.5pt, draw=gray!70},
+    highlight/.style={circle, draw, minimum size=0.65cm, font=\small, fill=yellow!40, line width=2.5pt, draw=orange},
+    arrow/.style={->, >=stealth, thick}
+]
+
+% Problem box
+\node[text width=7cm, font=\normalsize, align=justify, draw, fill=blue!5, anchor=north west] (problem) at (-5,0) {
+    \textbf{Problem:} The difference of the roots of the quadratic equation $x^2 + bx + c = 0$ is $|b - 2c|$. If $c \neq 0$, find $c$ in terms of $b$.
+};
+
+% Claims legend
+\node[below=0.3cm of problem.south west, anchor=north west, text width=7cm, font=\small, align=left, draw, fill=white] (claims) {
+    \textbf{Claims (all TRUE):}\\
+    0: Let roots be $r_1, r_2$\\
+    1: By Vieta, $r_1 + r_2 = -b$\\
+    2: By Vieta, $r_1 r_2 = c$\\
+    3: $(r_1 - r_2)^2 = (r_1 + r_2)^2 - 4r_1r_2$\\
+    4: Using above: $(r_1-r_2)^2 = b^2-4c$\\
+    5: Given $|r_1-r_2| = |b-2c|$\\
+    6: Squaring: $b^2-4c = (b-2c)^2$\\
+    7: $(b-2c)^2 = b^2-4bc+4c^2$\\
+    8: Rearranging: $0=-4bc+4c^2+4c$ \textcolor{orange}{$\leftarrow$ freq=0}\\
+    9: $0 = 4c(c+1-b)$\\
+    10: From above: $c=0$ or $c=b-1$\\
+    11: Since $c \neq 0$, $c=b-1$
+};
+
+% Performance summary
+\node[below=0.3cm of claims.south west, anchor=north west, text width=7cm, font=\normalsize, align=left, draw, fill=green!5] (summary) {
+    \textcolor{keepgreen!70!black}{\textbf{DCF: 9/12 retained}} \quad \textcolor{gray}{Baseline: 0/12}
+};
+
+% Graph nodes
+\node[claim] (c0) at (4.0, 0) {0};
+\node[claim, below left=0.25cm and 0.2cm of c0] (c1) {1};
+\node[claim, below right=0.25cm and 0.2cm of c0] (c2) {2};
+\node[claim, below=0.5cm of c0] (c3) {3};
+\node[claim, below=0.3cm of c3] (c4) {4};
+\node[claim, below=0.3cm of c4] (c5) {5};
+\node[claim, below=0.3cm of c5] (c6) {6};
+\node[claim, below left=0.25cm and 0.2cm of c6] (c7) {7};
+\node[highlight, below right=0.25cm and 0.2cm of c6] (c8) {8};
+\node[notretained, below=0.5cm of c6] (c9) {9};
+\node[notretained, below=0.3cm of c9] (c10) {10};
+\node[notretained, below=0.3cm of c10] (c11) {11};
+
+% Edges
+\draw[arrow] (c0) -- (c1);
+\draw[arrow] (c0) -- (c2);
+\draw[arrow] (c1) -- (c4);
+\draw[arrow] (c2) -- (c4);
+\draw[arrow] (c3) -- (c4);
+\draw[arrow] (c4) to[bend right=25] (c6);
+\draw[arrow] (c5) to[bend left=12] (c6);
+\draw[arrow] (c6) -- (c8);
+\draw[arrow] (c7) -- (c8);
+\draw[arrow] (c8) -- (c9);
+\draw[arrow] (c9) -- (c10);
+\draw[arrow] (c10) -- (c11);
+
+\end{tikzpicture}
+}
+
+\end{column}
+
+\begin{column}{0.45\textwidth}
+
+{\small \textbf{Feature Contributions (Claim 8, freq=0)}}
+
+\vspace{0.15cm}
+
+\scriptsize
+\renewcommand{\arraystretch}{0.95}
+\begin{tabular}{lrr}
+\toprule
+Feature & Val & Contrib. \\
+\midrule
+\texttt{nx\_reachability} & 3.0 & \textcolor{keepgreen}{+0.82} \\
+\texttt{claim\_index} & 8.0 & \textcolor{keepgreen}{+0.78} \\
+\texttt{nx\_in\_degree} & 2.0 & \textcolor{keepgreen}{+0.27} \\
+\texttt{quadratic\_eqns} & 1.0 & \textcolor{keepgreen}{+0.23} \\
+\texttt{nx\_out\_degree} & 1.0 & \textcolor{keepgreen}{+0.18} \\
+\texttt{problem\_relevance} & 1.0 & \textcolor{keepgreen}{+0.14} \\
+\texttt{coherent\_ancestors} & 1.0 & \textcolor{keepgreen}{+0.11} \\
+\midrule
+\textbf{Total} & & \textbf{+2.66} \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.25cm}
+
+{\scriptsize \textbf{Why baseline fails:} Vieta's formulas = rare technique $\to$ frequency $= 0$ $\Rightarrow$ chain rejected}
+
+\vspace{0.15cm}
+
+{\scriptsize \textbf{Why DCF succeeds:} Graph structure (\texttt{reachability}, \texttt{in\_degree}) compensates}
+
+\end{column}
+\end{columns}
+
+\vspace{0.1cm}
+
+\begin{block}{Takeaway}
+\centering
+{\small DCF learns \textbf{which features to trust}: when frequency is unreliable, graph structure compensates}
+\end{block}
+
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% SLIDE 21: Questions
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Questions?}
+
+\centering
+\vspace{1cm}
+
+{\Large Thank you!}
+
+\vspace{1cm}
+
+\textbf{Summary:}
+\begin{itemize}
+    \item Differentiable relaxation of Coherent Factuality
+    \item Train risk scorers end-to-end through conformal prediction
+    \item Significant retention improvements with preserved guarantees
+\end{itemize}
+
+\end{frame}
+
+\end{document}

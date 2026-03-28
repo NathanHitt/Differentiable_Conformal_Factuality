@@ -53,6 +53,41 @@ class LogisticClaimScorer(nn.Module):
         return self.linear(features).squeeze(-1)
 
 
+class WarmStartLogisticClaimScorer(nn.Module):
+    """
+    Logistic claim scorer with warm-start initialization.
+
+    Instead of random initialization, this model initializes weights to exactly
+    replicate a specified baseline feature (e.g., frequency-score). This helps
+    prevent collapse at strict alpha levels (≤0.02) by starting in a "safe"
+    region of parameter space where the baseline doesn't collapse.
+
+    The model output at initialization is exactly: feature[align_dim]
+
+    Args:
+        input_dim: Number of input features
+        align_dim: Feature index to align to at initialization (default: 0 for frequency-score)
+        init_scale: Scale factor for initial weight (default: 1.0)
+    """
+    def __init__(self, input_dim: int, align_dim: int = 0, init_scale: float = 1.0):
+        super().__init__()
+        self.linear = nn.Linear(input_dim, 1)
+        self.align_dim = align_dim
+
+        # Initialize to replicate the baseline feature
+        # All weights = 0, except weight[align_dim] = init_scale
+        # Bias = 0
+        with torch.no_grad():
+            self.linear.weight.data.zero_()
+            self.linear.bias.data.zero_()
+            self.linear.weight.data[0, align_dim] = init_scale
+
+    def forward(self, features: torch.Tensor) -> torch.Tensor:
+        if features.ndim == 3:
+            features = features.squeeze(-1)
+        return self.linear(features).squeeze(-1)
+
+
 class MLPClaimScorer(nn.Module):
     """2-layer MLP with normalization and dropout."""
     def __init__(self, input_dim: int, hidden_dim: int = 64, dropout: float = 0.2):
@@ -68,7 +103,7 @@ class MLPClaimScorer(nn.Module):
             nn.Dropout(dropout),
             nn.Linear(hidden_dim, 1)
         )
-        
+
     def forward(self, features: torch.Tensor) -> torch.Tensor:
         if features.ndim == 3:
             features = features.squeeze(-1)

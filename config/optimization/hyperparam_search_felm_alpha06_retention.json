@@ -1,0 +1,51 @@
+{
+  "alphas": [
+    0.06
+  ],
+  "dataset_path": "data/felm_annotated_with_nx_features.json",
+  "feature_cols": [
+    "frequency-score",
+    "coherent_to_ancestors",
+    "inference_gap_size",
+    "has_missing_dependencies",
+    "nx_pagerank",
+    "nx_is_sink",
+    "has_unnecessary_dependencies",
+    "uses_problem_data",
+    "nx_closeness",
+    "nx_reachability"
+  ],
+  "base_hyperparams": {
+    "C": 6.0,
+    "beta_mix": 0.0
+  },
+  "exclude_perfect_coverage": false,
+  "debug_mode": true,
+  "search_space": {
+    "temp": [0.5, 1.0, 1.5, 2.0],
+    "beta": [1],
+    "gamma": [0.5, 1.0, 2.0, 3.0],
+    "lambda_": [1.0, 1.5, 2.0, 2.25, 2.5, 2.75, 3.0, 3.5, 4.0, 4.5],
+    "violation_mode": ["exponential"],
+    "squash_temp": [0.4, 0.8],
+    "cutoff_temp": [0.01, 0.1],
+    "lr": [0.01, 0.015]
+  },
+  "training_config": {
+    "n_epochs": 100,
+    "seed": 42,
+    "train_ratio": 0.7,
+    "val_ratio": 0.15,
+    "cal_ratio": 0.5
+  },
+  "n_folds": 20,
+  "base_seed": 42,
+  "alpha_margin": 0.0,
+  "alpha_margin_pct": 0.0,
+  "evaluate_baseline": true,
+  "baseline_n_trials": 50,
+  "n_workers": 6,
+  "save_models": false,
+  "output_dir": "./results/felm_alpha06_retention",
+  "output_filename": "optimization_results_felm_alpha06_retention"
+}

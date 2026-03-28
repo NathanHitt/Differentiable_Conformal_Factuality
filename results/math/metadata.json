@@ -1,8 +1,8 @@
 {
-  "timestamp": "2025-11-22T15:55:22.857762",
+  "timestamp": "2025-11-28T14:56:39.264608",
   "dataset": "data/MATH_generated_annotations_with_nx_features.json",
   "source": "hyperparameter_optimization",
-  "n_folds": 10,
+  "n_folds": 20,
   "alpha_margin": 0.0,
   "alpha_margin_pct": 0.0,
   "evaluation_method": "cross_validated_on_held_out_sets"

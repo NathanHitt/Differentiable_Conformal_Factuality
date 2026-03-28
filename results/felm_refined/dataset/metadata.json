@@ -1,0 +1,9 @@
+{
+  "timestamp": "2025-12-13T03:52:13.943026",
+  "dataset": "data/felm_annotated_with_nx_features.json",
+  "source": "hyperparameter_optimization",
+  "n_folds": 20,
+  "alpha_margin": 0.0,
+  "alpha_margin_pct": 0.0,
+  "evaluation_method": "cross_validated_on_held_out_sets"
+}

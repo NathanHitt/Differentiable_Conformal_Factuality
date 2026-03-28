@@ -1,0 +1,192 @@
+{
+  "results": {
+    "0.01": {
+      "alpha": 0.01,
+      "target_coverage": 0.99,
+      "baseline": {
+        "coverage": 0.995049504950495,
+        "avg_claims_retained": 0.04950495049504951,
+        "precision": 0.006809484249662931,
+        "marginal_coverage": 0.0,
+        "method": "fold_averaged_cv"
+      },
+      "hyperparams": {
+        "beta_mix": 0.0
+      },
+      "metadata": {
+        "n_folds": 20,
+        "data_source": "ablation_frequency_score_optimized"
+      }
+    },
+    "0.02": {
+      "alpha": 0.02,
+      "target_coverage": 0.98,
+      "baseline": {
+        "coverage": 0.9801980198019802,
+        "avg_claims_retained": 0.3415841584158416,
+        "precision": 0.04698544132267423,
+        "marginal_coverage": 0.0,
+        "method": "fold_averaged_cv"
+      },
+      "hyperparams": {
+        "beta_mix": 0.0
+      },
+      "metadata": {
+        "n_folds": 20,
+        "data_source": "ablation_frequency_score_optimized"
+      }
+    },
+    "0.03": {
+      "alpha": 0.03,
+      "target_coverage": 0.97,
+      "baseline": {
+        "coverage": 0.9801980198019802,
+        "avg_claims_retained": 0.47029702970297027,
+        "precision": 0.06469010037179784,
+        "marginal_coverage": 0.0,
+        "method": "fold_averaged_cv"
+      },
+      "hyperparams": {
+        "beta_mix": 0.0
+      },
+      "metadata": {
+        "n_folds": 20,
+        "data_source": "ablation_frequency_score_optimized"
+      }
+    },
+    "0.04": {
+      "alpha": 0.04,
+      "target_coverage": 0.96,
+      "baseline": {
+        "coverage": 0.9653465346534653,
+        "avg_claims_retained": 0.8366336633663366,
+        "precision": 0.11508028381930353,
+        "marginal_coverage": 0.0,
+        "method": "fold_averaged_cv"
+      },
+      "hyperparams": {
+        "beta_mix": 0.0
+      },
+      "metadata": {
+        "n_folds": 20,
+        "data_source": "ablation_frequency_score_optimized"
+      }
+    },
+    "0.05": {
+      "alpha": 0.05,
+      "target_coverage": 0.95,
+      "baseline": {
+        "coverage": 0.9653465346534653,
+        "avg_claims_retained": 1.0396039603960396,
+        "precision": 0.14299916924292155,
+        "marginal_coverage": 0.0,
+        "method": "fold_averaged_cv"
+      },
+      "hyperparams": {
+        "beta_mix": 1.0
+      },
+      "metadata": {
+        "n_folds": 20,
+        "data_source": "ablation_frequency_score_optimized"
+      }
+    },
+    "0.06": {
+      "alpha": 0.06,
+      "target_coverage": 0.94,
+      "baseline": {
+        "coverage": 0.9504950495049505,
+        "avg_claims_retained": 1.49009900990099,
+        "precision": 0.20496547591485423,
+        "marginal_coverage": 0.0,
+        "method": "fold_averaged_cv"
+      },
+      "hyperparams": {
+        "beta_mix": 0.4
+      },
+      "metadata": {
+        "n_folds": 20,
+        "data_source": "ablation_frequency_score_optimized"
+      }
+    },
+    "0.07": {
+      "alpha": 0.07,
+      "target_coverage": 0.9299999999999999,
+      "baseline": {
+        "coverage": 0.9405940594059405,
+        "avg_claims_retained": 1.811881188118812,
+        "precision": 0.24922712353766327,
+        "marginal_coverage": 0.0,
+        "method": "fold_averaged_cv"
+      },
+      "hyperparams": {
+        "beta_mix": 0.3
+      },
+      "metadata": {
+        "n_folds": 20,
+        "data_source": "ablation_frequency_score_optimized"
+      }
+    },
+    "0.08": {
+      "alpha": 0.08,
+      "target_coverage": 0.92,
+      "baseline": {
+        "coverage": 0.9306930693069307,
+        "avg_claims_retained": 1.9356435643564356,
+        "precision": 0.2662508341618206,
+        "marginal_coverage": 0.0,
+        "method": "fold_averaged_cv"
+      },
+      "hyperparams": {
+        "beta_mix": 0.1
+      },
+      "metadata": {
+        "n_folds": 20,
+        "data_source": "ablation_frequency_score_optimized"
+      }
+    },
+    "0.09": {
+      "alpha": 0.09,
+      "target_coverage": 0.91,
+      "baseline": {
+        "coverage": 0.9257425742574258,
+        "avg_claims_retained": 2.202970297029703,
+        "precision": 0.30302204911000047,
+        "marginal_coverage": 0.0,
+        "method": "fold_averaged_cv"
+      },
+      "hyperparams": {
+        "beta_mix": 1.0
+      },
+      "metadata": {
+        "n_folds": 20,
+        "data_source": "ablation_frequency_score_optimized"
+      }
+    },
+    "0.1": {
+      "alpha": 0.1,
+      "target_coverage": 0.9,
+      "baseline": {
+        "coverage": 0.9158415841584159,
+        "avg_claims_retained": 2.212871287128713,
+        "precision": 0.304383945959933,
+        "marginal_coverage": 0.0,
+        "method": "fold_averaged_cv"
+      },
+      "hyperparams": {
+        "beta_mix": 0.9
+      },
+      "metadata": {
+        "n_folds": 20,
+        "data_source": "ablation_frequency_score_optimized"
+      }
+    }
+  },
+  "metadata": {
+    "timestamp": "2025-11-28T15:30:00.000000",
+    "dataset": "data/MATH_generated_annotations_with_nx_features.json",
+    "source": "ablation_frequency_score",
+    "n_folds": 20,
+    "evaluation_method": "cross_validated_on_held_out_sets",
+    "note": "Optimized Frequency Score from ablation study with beta_mix sweep"
+  }
+}

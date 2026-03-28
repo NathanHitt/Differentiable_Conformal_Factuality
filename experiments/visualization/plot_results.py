@@ -22,8 +22,8 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 
-# Add parent directory for src imports
-sys.path.append(str(Path(__file__).parent.parent))
+# Add project root for src imports
+sys.path.append(str(Path(__file__).parent.parent.parent))
 
 from src.optimization.results_manager import ResultsManager, StandardResults
 
@@ -36,7 +36,7 @@ def plot_coverage_vs_alpha(results: StandardResults, output_dir: Path):
     baseline_coverage = [results.results_by_alpha[a].baseline.coverage for a in alphas]
     target_coverage = [results.results_by_alpha[a].target_coverage for a in alphas]
 
-    plt.figure(figsize=(10, 6))
+    plt.figure(figsize=(7, 5))
     plt.plot(alphas, learned_coverage, 'o-', label='Learned Model', linewidth=2, markersize=8)
     plt.plot(alphas, baseline_coverage, 's--', label='Baseline', linewidth=2, markersize=8)
     plt.plot(alphas, target_coverage, 'k--', label='Target Coverage (1-α)', linewidth=1)
@@ -44,8 +44,9 @@ def plot_coverage_vs_alpha(results: StandardResults, output_dir: Path):
     plt.xlabel('Alpha (Miscoverage Level)', fontsize=12)
     plt.ylabel('Coverage', fontsize=12)
     plt.title('Training: Coverage Validation', fontsize=14)
-    plt.legend(fontsize=11)
+    plt.legend(fontsize=12)
     plt.grid(True, alpha=0.3)
+    plt.xticks(np.arange(min(alphas), max(alphas) + 0.005, 0.01))
     plt.tight_layout()
 
     output_path = output_dir / 'coverage_vs_alpha.png'
@@ -61,15 +62,16 @@ def plot_claims_vs_alpha(results: StandardResults, output_dir: Path):
     learned_claims = [results.results_by_alpha[a].learned.avg_claims_retained for a in alphas]
     baseline_claims = [results.results_by_alpha[a].baseline.avg_claims_retained for a in alphas]
 
-    plt.figure(figsize=(10, 6))
+    plt.figure(figsize=(7, 5))
     plt.plot(alphas, learned_claims, 'o-', label='Learned Model', linewidth=2, markersize=8)
     plt.plot(alphas, baseline_claims, 's--', label='Baseline', linewidth=2, markersize=8)
 
     plt.xlabel('Alpha (Miscoverage Level)', fontsize=12)
     plt.ylabel('Avg Claims Retained', fontsize=12)
     plt.title('Training: Learned vs Baseline', fontsize=14)
-    plt.legend(fontsize=11)
+    plt.legend(fontsize=12)
     plt.grid(True, alpha=0.3)
+    plt.xticks(np.arange(min(alphas), max(alphas) + 0.005, 0.01))
     plt.tight_layout()
 
     output_path = output_dir / 'claims_vs_alpha.png'

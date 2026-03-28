@@ -1,0 +1,102 @@
+[
+  {
+    "model_name": "Hard Baseline",
+    "alpha": 0.01,
+    "coverage": 0.9911764705882353,
+    "coverage_std": 0.008433652222590814,
+    "avg_claims_retained": 0.1874509803921569,
+    "set_size_std": 0.15092805306196894,
+    "precision": 0.020503267973856206,
+    "precision_std": 0.015479548752414177
+  },
+  {
+    "model_name": "Hard Baseline",
+    "alpha": 0.02,
+    "coverage": 0.9818627450980393,
+    "coverage_std": 0.010972073179215397,
+    "avg_claims_retained": 0.481764705882353,
+    "set_size_std": 0.2718658386366492,
+    "precision": 0.05490767973856209,
+    "precision_std": 0.03336121960256077
+  },
+  {
+    "model_name": "Hard Baseline",
+    "alpha": 0.03,
+    "coverage": 0.9726470588235294,
+    "coverage_std": 0.014244055533152302,
+    "avg_claims_retained": 0.8963725490196078,
+    "set_size_std": 0.37013148790544736,
+    "precision": 0.1092467320261438,
+    "precision_std": 0.04609583899734778
+  },
+  {
+    "model_name": "Hard Baseline",
+    "alpha": 0.04,
+    "coverage": 0.9659803921568628,
+    "coverage_std": 0.01488162957760488,
+    "avg_claims_retained": 1.2714705882352941,
+    "set_size_std": 0.32602850890644763,
+    "precision": 0.15879388422035481,
+    "precision_std": 0.037488859990938296
+  },
+  {
+    "model_name": "Hard Baseline",
+    "alpha": 0.05,
+    "coverage": 0.9547058823529412,
+    "coverage_std": 0.01851254549321125,
+    "avg_claims_retained": 1.630294117647059,
+    "set_size_std": 0.3473177969193361,
+    "precision": 0.203468253968254,
+    "precision_std": 0.04071358805862972
+  },
+  {
+    "model_name": "Hard Baseline",
+    "alpha": 0.06,
+    "coverage": 0.9449019607843138,
+    "coverage_std": 0.021108278002496563,
+    "avg_claims_retained": 1.9917647058823527,
+    "set_size_std": 0.46759612498554715,
+    "precision": 0.25007539682539687,
+    "precision_std": 0.057353356142000836
+  },
+  {
+    "model_name": "Hard Baseline",
+    "alpha": 0.07,
+    "coverage": 0.933921568627451,
+    "coverage_std": 0.025456991948419577,
+    "avg_claims_retained": 2.487450980392157,
+    "set_size_std": 0.6631765331997591,
+    "precision": 0.31479761904761905,
+    "precision_std": 0.08406702259093833
+  },
+  {
+    "model_name": "Hard Baseline",
+    "alpha": 0.08,
+    "coverage": 0.9226470588235294,
+    "coverage_std": 0.02890561208212634,
+    "avg_claims_retained": 3.0063725490196083,
+    "set_size_std": 0.7502352892492525,
+    "precision": 0.3827705415499533,
+    "precision_std": 0.0986917158369998
+  },
+  {
+    "model_name": "Hard Baseline",
+    "alpha": 0.09,
+    "coverage": 0.9122549019607843,
+    "coverage_std": 0.03047506086739128,
+    "avg_claims_retained": 3.423235294117647,
+    "set_size_std": 0.7542680111226017,
+    "precision": 0.4381736694677872,
+    "precision_std": 0.10029665763084791
+  },
+  {
+    "model_name": "Hard Baseline",
+    "alpha": 0.1,
+    "coverage": 0.9029411764705882,
+    "coverage_std": 0.03504816261121466,
+    "avg_claims_retained": 3.8426470588235286,
+    "set_size_std": 0.7031095116624683,
+    "precision": 0.4946197691197691,
+    "precision_std": 0.08987748773318346
+  }
+]

@@ -1,0 +1,8 @@
+Plot Generation Metadata
+==================================================
+
+Source: hyperparameter_optimization
+Dataset: data/felm_no_writing_with_nx_features.json
+Method: cross_validated_on_held_out_sets
+Timestamp: 2026-01-11T22:23:53.176534
+N Folds: 20

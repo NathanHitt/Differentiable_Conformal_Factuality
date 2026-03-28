@@ -24,10 +24,11 @@ from src.ablation.methods import (
     DifferentiableCoherent,
     HardBaseline,
     HashimotoIndependent,
-    BoostedIndependent
+    BoostedIndependent,
+    XGBoostAccuracy
 )
 from src.reasonining_graph_dataset import Reasoning_Graph_Dataset
-from src.utilities import set_seed
+from src.utilities import set_seed, generate_kfold_splits, split_dataset
 
 
 class ComparisonRunner:
@@ -43,7 +44,8 @@ class ComparisonRunner:
             'differentiable_coherent': [],
             'hard_baseline': [],
             'hashimoto_independent': [],
-            'boosted_independent': []
+            'boosted_independent': [],
+            'xgboost_accuracy': []
         }
 
     def load_dataset(self):
@@ -87,6 +89,11 @@ class ComparisonRunner:
             config['hyperparams'] = method_config['hyperparams']
             config['learning_config'] = method_config.get('learning_config', {})
             return BoostedIndependent(config)
+
+        elif method_name == 'xgboost_accuracy':
+            config['hyperparams'] = method_config['hyperparams']
+            config['learning_config'] = method_config.get('learning_config', {})
+            return XGBoostAccuracy(config)
 
         else:
             raise ValueError(f"Unknown method: {method_name}")
@@ -162,6 +169,82 @@ class ComparisonRunner:
 
         except Exception as e:
             print(f"ERROR in {method_name} (alpha={alpha}, seed={seed}): {e}")
+            import traceback
+            traceback.print_exc()
+            return None
+
+    def run_kfold_trial(self, method_name: str, method, alpha: float, fold_idx: int, n_folds: int):
+        """
+        Run single k-fold trial for one method and alpha.
+
+        Uses the same generate_kfold_splits and split_dataset functions as the learned model
+        for 100% consistency in the evaluation methodology.
+        """
+        protocol = self.config['evaluation_protocol']
+        train_ratio = protocol['train_ratio']
+        cal_ratio = protocol.get('cal_ratio', 0.5)  # cal_ratio within (train+val)
+
+        # Use the same split_dataset function as the learned model
+        train_idx, val_idx, test_idx = split_dataset(
+            self.dataset,
+            train_ratio=train_ratio,
+            val_ratio=1.0 - train_ratio,  # val_ratio is the remaining after train
+            seed=42,  # Fixed seed for reproducibility across all methods
+            fold_idx=fold_idx,
+            n_folds=n_folds
+        )
+
+        # For boosted_independent and xgboost_accuracy: combine train + val since no early stopping needed
+        # This gives it more training data, same as if we didn't hold out validation
+        if method_name in ('boosted_independent', 'xgboost_accuracy'):
+            # Combine train + val for training, use test for evaluation
+            combined_train_idx = list(train_idx) + list(val_idx)
+            X_train, Y_train, noise_train = self.prepare_data_split(combined_train_idx)
+            # For calibration, we still need a held-out set - use val portion
+            X_cal, Y_cal, noise_cal = self.prepare_data_split(val_idx)
+            cal_idx = val_idx
+        else:
+            # Standard split for other methods
+            X_train, Y_train, noise_train = self.prepare_data_split(train_idx)
+            X_cal, Y_cal, noise_cal = self.prepare_data_split(val_idx)
+            cal_idx = val_idx
+
+        X_test, Y_test, noise_test = self.prepare_data_split(test_idx)
+
+        # Create global noise dict for hard conformal evaluation
+        noise_dict = {}
+        if method_name in ('boosted_independent', 'xgboost_accuracy'):
+            # For boosted_independent and xgboost_accuracy, use combined_train_idx for noise mapping
+            for i, idx in enumerate(combined_train_idx):
+                noise_dict[idx] = noise_train[i]
+        else:
+            for i, idx in enumerate(train_idx):
+                noise_dict[idx] = noise_train[i]
+        for i, idx in enumerate(val_idx):
+            noise_dict[idx] = noise_cal[i]
+        for i, idx in enumerate(test_idx):
+            noise_dict[idx] = noise_test[i]
+
+        try:
+            # Calibrate (pass training data, indices, and noise_dict for hard evaluation)
+            threshold = method.calibrate(
+                X_cal, Y_cal, noise_cal, alpha,
+                X_train=X_train, Y_train=Y_train, noise_train=noise_train,
+                cal_indices=list(cal_idx), noise_dict=noise_dict
+            )
+
+            # Predict (pass alpha and test_indices for hard evaluation)
+            predictions = method.predict(X_test, noise_test, threshold, alpha=alpha, test_indices=list(test_idx))
+
+            # Evaluate (pass test indices and dataset for coverage calculation)
+            metrics = method.evaluate(predictions, Y_test, test_indices=test_idx, dataset=self.dataset)
+            metrics['alpha'] = alpha
+            metrics['fold_idx'] = fold_idx
+
+            return metrics
+
+        except Exception as e:
+            print(f"ERROR in {method_name} (alpha={alpha}, fold={fold_idx}): {e}")
             import traceback
             traceback.print_exc()
             return None
@@ -255,23 +338,39 @@ class ComparisonRunner:
                 print(f"  ✓ Loaded {len(precomputed)} precomputed alpha results")
                 continue
 
-            # Otherwise run trials normally
-            # Get method-specific n_trials or use default
-            n_trials = method_config.get('n_trials', default_n_trials)
+            # Check if we should use k-fold CV (same as learned model)
+            use_kfold = method_config.get('use_kfold_cv', False)
 
             # Create method
             method = self.create_method(method_name)
 
-            for alpha in alphas:
-                print(f"\n  Alpha: {alpha}")
+            if use_kfold:
+                # Use k-fold CV - same methodology as learned model
+                n_folds = method_config.get('n_folds', default_n_trials)
+                print(f"  Using {n_folds}-fold CV (same as learned model)")
 
-                for trial in tqdm(range(n_trials), desc=f"  Trials ({n_trials})"):
-                    seed = base_seed + trial
+                for alpha in alphas:
+                    print(f"\n  Alpha: {alpha}")
 
-                    metrics = self.run_single_trial(method_name, method, alpha, seed)
+                    for fold_idx in tqdm(range(n_folds), desc=f"  Folds ({n_folds})"):
+                        metrics = self.run_kfold_trial(method_name, method, alpha, fold_idx, n_folds)
 
-                    if metrics is not None:
-                        self.results[method_name].append(metrics)
+                        if metrics is not None:
+                            self.results[method_name].append(metrics)
+            else:
+                # Use random trial-based evaluation (original behavior)
+                n_trials = method_config.get('n_trials', default_n_trials)
+
+                for alpha in alphas:
+                    print(f"\n  Alpha: {alpha}")
+
+                    for trial in tqdm(range(n_trials), desc=f"  Trials ({n_trials})"):
+                        seed = base_seed + trial
+
+                        metrics = self.run_single_trial(method_name, method, alpha, seed)
+
+                        if metrics is not None:
+                            self.results[method_name].append(metrics)
 
     def analyze_results(self):
         """Analyze and print results."""
@@ -344,18 +443,22 @@ class ComparisonRunner:
                 'color': '#d62728', 'marker': '^', 'linestyle': ':', 'linewidth': 1.5,
                 'label': 'Boosted Independent', 'zorder': 2
             },
+            'xgboost_accuracy': {
+                'color': '#9467bd', 'marker': 'v', 'linestyle': '-.', 'linewidth': 2,
+                'label': 'XGBoost + Conformal', 'zorder': 2
+            },
         }
 
         # ========================================
         # 1. Combined plot (PNG) - for quick viewing
         # ========================================
-        fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 5))
+        fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10, 4))
 
         for method_name, df in method_data.items():
             style = styles.get(method_name, {'color': '#7f7f7f', 'marker': '*', 'linestyle': ':', 'linewidth': 1.5, 'label': method_name, 'zorder': 1})
             alphas = df['alpha'].values
             coverage = df['coverage'].values
-            retention = df['true_retention'].values
+            retention = df['avg_retention'].values
 
             ax1.plot(alphas, coverage, **style)
             ax2.plot(alphas, retention, **style)
@@ -372,13 +475,15 @@ class ComparisonRunner:
         ax1.legend(fontsize=9, loc='best')
         ax1.grid(True, alpha=0.3)
         ax1.set_ylim([0.7, 1.0])
+        ax1.set_xticks(np.arange(min(alphas), max(alphas) + 0.005, 0.02))
 
         # Configure retention plot
         ax2.set_xlabel("Alpha (Miscoverage Level)", fontsize=12)
-        ax2.set_ylabel("Avg Claims (%)", fontsize=12)
-        ax2.set_title("True Claim Retention vs Alpha", fontsize=14, fontweight='bold')
+        ax2.set_ylabel("Avg Claims Retained (%)", fontsize=12)
+        ax2.set_title("Claims Retained vs Alpha", fontsize=14, fontweight='bold')
         ax2.legend(fontsize=9, loc='best')
         ax2.grid(True, alpha=0.3)
+        ax2.set_xticks(np.arange(min(alphas), max(alphas) + 0.005, 0.02))
 
         plt.tight_layout()
         plt.savefig(output_dir / 'ablation_comparison.png', dpi=300, bbox_inches='tight')
@@ -386,26 +491,78 @@ class ComparisonRunner:
         plt.close()
 
         # ========================================
-        # 2. Separate coverage plot (PDF for LaTeX/ICML)
+        # 2. Combined side-by-side plot (PDF for LaTeX/ICML)
+        #    Retention on left, Coverage on right, vertical legend on right
         # ========================================
-        fig, ax = plt.subplots(1, 1, figsize=(6, 4))
+        fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10, 4), sharey=False)
+
+        # Plot all methods on both axes (ax1=retention, ax2=coverage)
+        lines = []
+        labels = []
+        for method_name, df in method_data.items():
+            style = styles.get(method_name, {'color': '#7f7f7f', 'marker': '*', 'linestyle': ':', 'linewidth': 1.5, 'label': method_name, 'zorder': 1})
+            alphas_data = df['alpha'].values
+            coverage = df['coverage'].values
+            retention = df['avg_retention'].values
+
+            ax1.plot(alphas_data, retention, **style)
+            line, = ax2.plot(alphas_data, coverage, **style)
+            lines.append(line)
+            labels.append(style['label'])
+
+        # Target coverage line (only on coverage plot)
+        alphas = sorted(self.config['alphas'])
+        target_coverage = [1 - alpha for alpha in alphas]
+        target_line, = ax2.plot(alphas, target_coverage, 'k--', linewidth=2, zorder=1)
+        lines.append(target_line)
+        labels.append('Target (1-α)')
+
+        # Configure retention plot (left)
+        ax1.set_xlabel("Miscoverage Level (α)", fontsize=14, fontweight='bold')
+        ax1.set_ylabel("Claims Retained (%)", fontsize=14, fontweight='bold')
+        ax1.tick_params(axis='both', which='major', labelsize=12)
+        ax1.set_xticks(np.arange(0.02, max(alphas) + 0.005, 0.02))
+        ax1.grid(True, alpha=0.3, linestyle='--')
+
+        # Configure coverage plot (right)
+        ax2.set_xlabel("Miscoverage Level (α)", fontsize=14, fontweight='bold')
+        ax2.set_ylabel("Coverage", fontsize=14, fontweight='bold')
+        ax2.tick_params(axis='both', which='major', labelsize=12)
+        ax2.set_xticks(np.arange(0.02, max(alphas) + 0.005, 0.02))
+        ax2.grid(True, alpha=0.3, linestyle='--')
+        ax2.set_ylim([0.7, 1.0])
+
+        # Legend in coverage subplot (bottom left)
+        ax2.legend(lines, labels, loc='lower left', fontsize=10,
+                   framealpha=0.95, edgecolor='black')
+
+        plt.tight_layout()
+        plt.savefig(output_dir / 'math_combined.pdf', bbox_inches='tight', pad_inches=0.05)
+        print(f"✓ Saved: {output_dir / 'math_combined.pdf'}")
+        plt.close()
+
+        # ========================================
+        # 3. Separate coverage plot (PDF for LaTeX/ICML)
+        # ========================================
+        fig, ax = plt.subplots(1, 1, figsize=(5, 4))
 
         for method_name, df in method_data.items():
             style = styles.get(method_name, {'color': '#7f7f7f', 'marker': '*', 'linestyle': ':', 'linewidth': 1.5, 'label': method_name, 'zorder': 1})
-            alphas = df['alpha'].values
+            alphas_data = df['alpha'].values
             coverage = df['coverage'].values
-            ax.plot(alphas, coverage, **style)
+            ax.plot(alphas_data, coverage, **style)
 
         # Target coverage line
         alphas = sorted(self.config['alphas'])
         target_coverage = [1 - alpha for alpha in alphas]
-        ax.plot(alphas, target_coverage, 'k--', label='Target Coverage (1-α)', linewidth=2, zorder=1)
+        ax.plot(alphas, target_coverage, 'k--', label='Target (1-α)', linewidth=2, zorder=1)
 
         # Configure (NO TITLE for LaTeX) - ICML 2-column format
         ax.set_xlabel("Miscoverage Level (α)", fontsize=14, fontweight='bold')
         ax.set_ylabel("Coverage", fontsize=14, fontweight='bold')
         ax.tick_params(axis='both', which='major', labelsize=12)
-        ax.legend(fontsize=11, loc='best', framealpha=0.95, edgecolor='black')
+        ax.set_xticks(np.arange(0.02, max(alphas) + 0.005, 0.02))
+        ax.legend(fontsize=10, loc='best', framealpha=0.95, edgecolor='black')
         ax.grid(True, alpha=0.3, linestyle='--')
         ax.set_ylim([0.7, 1.0])
 
@@ -415,21 +572,22 @@ class ComparisonRunner:
         plt.close()
 
         # ========================================
-        # 3. Separate retention plot (PDF for LaTeX/ICML)
+        # 4. Separate retention plot (PDF for LaTeX/ICML)
         # ========================================
-        fig, ax = plt.subplots(1, 1, figsize=(6, 4))
+        fig, ax = plt.subplots(1, 1, figsize=(5, 4))
 
         for method_name, df in method_data.items():
             style = styles.get(method_name, {'color': '#7f7f7f', 'marker': '*', 'linestyle': ':', 'linewidth': 1.5, 'label': method_name, 'zorder': 1})
-            alphas = df['alpha'].values
-            retention = df['true_retention'].values
-            ax.plot(alphas, retention, **style)
+            alphas_data = df['alpha'].values
+            retention = df['avg_retention'].values
+            ax.plot(alphas_data, retention, **style)
 
         # Configure (NO TITLE for LaTeX) - ICML 2-column format
         ax.set_xlabel("Miscoverage Level (α)", fontsize=14, fontweight='bold')
-        ax.set_ylabel("Avg Claims (%)", fontsize=14, fontweight='bold')
+        ax.set_ylabel("Claims Retained (%)", fontsize=14, fontweight='bold')
         ax.tick_params(axis='both', which='major', labelsize=12)
-        ax.legend(fontsize=11, loc='best', framealpha=0.95, edgecolor='black')
+        ax.set_xticks(np.arange(0.02, max(alphas) + 0.005, 0.02))
+        ax.legend(fontsize=10, loc='best', framealpha=0.95, edgecolor='black')
         ax.grid(True, alpha=0.3, linestyle='--')
 
         plt.tight_layout()

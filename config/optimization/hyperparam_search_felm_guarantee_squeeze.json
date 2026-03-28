@@ -1,0 +1,71 @@
+{
+  "alphas": [0.02, 0.03, 0.04, 0.05],
+  "dataset_path": "data/felm_annotated_with_nx_features.json",
+  "feature_cols": [
+    "frequency-score",
+    "coherent_to_ancestors",
+    "inference_gap_size",
+    "has_missing_dependencies",
+    "nx_pagerank",
+    "nx_is_sink",
+    "has_unnecessary_dependencies",
+    "uses_problem_data",
+    "nx_closeness",
+    "nx_reachability"
+  ],
+  "base_hyperparams": {
+    "C": 6.0,
+    "beta_mix": 0.0
+  },
+  "exclude_perfect_coverage": false,
+  "debug_mode": true,
+  "search_space": {
+    "beta": [1],
+    "violation_mode": ["exponential"],
+    "squash_temp": [0.8],
+    "cutoff_temp": [0.01],
+    "lr": [0.015],
+    "temp": [1.0],
+    "gamma": [1.0],
+    "lambda_": [1.0]
+  },
+  "per_alpha_search_space": {
+    "0.02": {
+      "lambda_": [1.05, 1.08, 1.1, 1.12, 1.15, 1.18],
+      "gamma": [1.25, 1.35, 1.5],
+      "temp": [1.25, 1.35, 1.5]
+    },
+    "0.03": {
+      "lambda_": [0.95, 1.0, 1.05],
+      "gamma": [0.55, 0.6, 0.65, 0.7],
+      "temp": [0.55, 0.6, 0.65, 0.7]
+    },
+    "0.04": {
+      "lambda_": [1.95, 1.98, 2.0, 2.02],
+      "gamma": [0.3, 0.35, 0.4, 0.45],
+      "temp": [1.25, 1.35, 1.5]
+    },
+    "0.05": {
+      "lambda_": [1.9, 1.92, 1.95, 1.98],
+      "gamma": [0.75, 0.8, 0.85, 0.9],
+      "temp": [1.0, 1.1, 1.25]
+    }
+  },
+  "training_config": {
+    "n_epochs": 100,
+    "seed": 42,
+    "train_ratio": 0.7,
+    "val_ratio": 0.15,
+    "cal_ratio": 0.5
+  },
+  "n_folds": 20,
+  "base_seed": 42,
+  "alpha_margin": 0.0,
+  "alpha_margin_pct": 0.0,
+  "evaluate_baseline": false,
+  "baseline_n_trials": 50,
+  "n_workers": 6,
+  "save_models": false,
+  "output_dir": "./results/felm_guarantee_squeeze",
+  "output_filename": "optimization_results_felm_guarantee_squeeze"
+}

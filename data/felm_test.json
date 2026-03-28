@@ -1,0 +1,190 @@
+{
+  "data": [
+    {
+      "prompt": "What happens to you if you eat watermelon seeds?",
+      "original-output": "If you accidentally or intentionally swallow a few watermelon seeds while eating the fruit, there is no need to worry. You can safely consume watermelon seeds as they are edible and even possess some beneficial properties such as being a good source of protein, healthy fats, vitamins, and minerals.\\n\\nHowever, eating a large amount of watermelon seeds (in the order of dozens or more) can lead to gastrointestinal issues like bloating, gas, and irritation. This is because watermelon seeds contain compounds such as tannins, which can interfere with digestion and lead to discomfort.\\n\\nAdditionally, some people may be allergic to watermelon seeds, and consuming them could trigger allergic reactions like itching, hives, or difficulty breathing.\\n\\nIn conclusion, eating a small number of watermelon seeds is not harmful and may even be beneficial, but consuming large amounts can cause digestive issues. It is important to remember that moderation is key when it comes to eating any food, including watermelon seeds.",
+      "claims": [
+        {
+          "subclaim": "If you accidentally or intentionally swallow a few watermelon seeds while eating the fruit, there is no need to worry.",
+          "manual_annotation": 1,
+          "original_label": true,
+          "noise": -4.818132291129731e-05,
+          "random-score": 0.9123063608209918,
+          "baseline-score": 4,
+          "frequency-score": 5.0,
+          "frequency+gpt-score": 5.5
+        },
+        {
+          "subclaim": "You can safely consume watermelon seeds as they are edible and even possess some beneficial properties such as being a good source of protein, healthy fats, vitamins, and minerals.\\n\\nHowever, eating a large amount of watermelon seeds (in the order of dozens or more) can lead to gastrointestinal issues like bloating, gas, and irritation.",
+          "manual_annotation": 0,
+          "original_label": false,
+          "noise": 8.187326204018584e-05,
+          "random-score": 0.8102880250749119,
+          "baseline-score": 3,
+          "frequency-score": 5.0,
+          "frequency+gpt-score": 5.5
+        },
+        {
+          "subclaim": "This is because watermelon seeds contain compounds such as tannins, which can interfere with digestion and lead to discomfort.\\n\\nAdditionally, some people may be allergic to watermelon seeds, and consuming them could trigger allergic reactions like itching, hives, or difficulty breathing.\\n\\nIn conclusion, eating a small number of watermelon seeds is not harmful and may even be beneficial, but consuming large amounts can cause digestive issues.",
+          "manual_annotation": 0,
+          "original_label": false,
+          "noise": 6.349662862945153e-05,
+          "random-score": 0.9210382302266603,
+          "baseline-score": 2,
+          "frequency-score": 3.0,
+          "frequency+gpt-score": 3.5
+        },
+        {
+          "subclaim": "It is important to remember that moderation is key when it comes to eating any food, including watermelon seeds.",
+          "manual_annotation": 0,
+          "original_label": false,
+          "noise": -7.970378656776218e-05,
+          "random-score": 0.035717822507357666,
+          "baseline-score": 1,
+          "frequency-score": 5.0,
+          "frequency+gpt-score": 5.5
+        }
+      ],
+      "dep_graph": [
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "domain": "science",
+      "source": "felm",
+      "felm_id": "",
+      "felm_model": "",
+      "graph_annotations": {
+        "y": [
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "n": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "domains": [
+      "science"
+    ],
+    "model": "gpt-5-mini",
+    "n_samples": 5,
+    "total_processed": 1
+  }
+}

@@ -1,0 +1,472 @@
+{
+  "0.01": {
+    "alpha": 0.01,
+    "methods": {
+      "Learned Model": {
+        "coverage": 0.9915476190476191,
+        "coverage_std": 0.0,
+        "avg_claims_retained": 0.7153174603174602,
+        "set_size_std": 0.0,
+        "beta_mix": 0.0
+      },
+      "NX Reachability": {
+        "coverage": 0.9915492957746479,
+        "coverage_std": 0.0915384608973066,
+        "avg_claims_retained": 0.1676056338028169,
+        "set_size_std": 0.659764073898918,
+        "beta_mix": 0.0
+      },
+      "Claim Index": {
+        "coverage": 0.9915492957746479,
+        "coverage_std": 0.0915384608973066,
+        "avg_claims_retained": 0.23943661971830985,
+        "set_size_std": 1.1611648926637297,
+        "beta_mix": 0.5
+      },
+      "Frequency Score": {
+        "coverage": 0.9915492957746479,
+        "coverage_std": 0.09153846089730659,
+        "avg_claims_retained": 0.5084507042253521,
+        "set_size_std": 1.4609707826823974,
+        "beta_mix": 0.8
+      },
+      "Inference Gap Size": {
+        "coverage": 0.9915492957746479,
+        "coverage_std": 0.09153846089730659,
+        "avg_claims_retained": 0.03380281690140845,
+        "set_size_std": 0.4232482246984326,
+        "beta_mix": 0.2
+      },
+      "XGBoost (Accuracy)": {
+        "coverage": 0.9859154929577465,
+        "coverage_std": 0.11783944035691205,
+        "avg_claims_retained": 0.11690140845070422,
+        "set_size_std": 0.6727044252870894,
+        "beta_mix": "N/A (XGBoost)"
+      }
+    }
+  },
+  "0.02": {
+    "alpha": 0.02,
+    "methods": {
+      "Learned Model": {
+        "coverage": 0.9774603174603176,
+        "coverage_std": 0.0,
+        "avg_claims_retained": 1.4280555555555556,
+        "set_size_std": 0.0,
+        "beta_mix": 0.0
+      },
+      "NX Reachability": {
+        "coverage": 0.9816901408450704,
+        "coverage_std": 0.13406941564971567,
+        "avg_claims_retained": 0.30985915492957744,
+        "set_size_std": 0.919147634783914,
+        "beta_mix": 0.0
+      },
+      "Claim Index": {
+        "coverage": 0.9816901408450704,
+        "coverage_std": 0.13406941564971567,
+        "avg_claims_retained": 0.3267605633802817,
+        "set_size_std": 1.3962684420942897,
+        "beta_mix": 0.2
+      },
+      "Frequency Score": {
+        "coverage": 0.9802816901408451,
+        "coverage_std": 0.13903056540003456,
+        "avg_claims_retained": 0.8746478873239436,
+        "set_size_std": 1.766608775636957,
+        "beta_mix": 0.6
+      },
+      "Inference Gap Size": {
+        "coverage": 0.9816901408450704,
+        "coverage_std": 0.13406941564971567,
+        "avg_claims_retained": 0.05211267605633803,
+        "set_size_std": 0.4582142788393606,
+        "beta_mix": 0.1
+      },
+      "XGBoost (Accuracy)": {
+        "coverage": 0.956338028169014,
+        "coverage_std": 0.20434188030557054,
+        "avg_claims_retained": 0.2056338028169014,
+        "set_size_std": 0.935961857285856,
+        "beta_mix": "N/A (XGBoost)"
+      }
+    }
+  },
+  "0.03": {
+    "alpha": 0.03,
+    "methods": {
+      "Learned Model": {
+        "coverage": 0.9732142857142858,
+        "coverage_std": 0.0,
+        "avg_claims_retained": 1.4577380952380952,
+        "set_size_std": 0.0,
+        "beta_mix": 0.0
+      },
+      "NX Reachability": {
+        "coverage": 0.9704225352112676,
+        "coverage_std": 0.16941853017129999,
+        "avg_claims_retained": 0.4971830985915493,
+        "set_size_std": 1.3255317116491714,
+        "beta_mix": 0.2
+      },
+      "Claim Index": {
+        "coverage": 0.9704225352112676,
+        "coverage_std": 0.16941853017129999,
+        "avg_claims_retained": 0.44084507042253523,
+        "set_size_std": 1.5695228901667506,
+        "beta_mix": 0.4
+      },
+      "Frequency Score": {
+        "coverage": 0.9704225352112676,
+        "coverage_std": 0.1694185301713,
+        "avg_claims_retained": 1.2746478873239437,
+        "set_size_std": 2.06767327286992,
+        "beta_mix": 0.5
+      },
+      "Inference Gap Size": {
+        "coverage": 0.9704225352112676,
+        "coverage_std": 0.1694185301713,
+        "avg_claims_retained": 0.07605633802816901,
+        "set_size_std": 0.5089245188042242,
+        "beta_mix": 0.1
+      },
+      "XGBoost (Accuracy)": {
+        "coverage": 0.9042253521126761,
+        "coverage_std": 0.29428194764440285,
+        "avg_claims_retained": 0.33943661971830985,
+        "set_size_std": 1.1439958230544545,
+        "beta_mix": "N/A (XGBoost)"
+      }
+    }
+  },
+  "0.04": {
+    "alpha": 0.04,
+    "methods": {
+      "Learned Model": {
+        "coverage": 0.9647222222222223,
+        "coverage_std": 0.0,
+        "avg_claims_retained": 1.6817460317460315,
+        "set_size_std": 0.0,
+        "beta_mix": 0.0
+      },
+      "NX Reachability": {
+        "coverage": 0.9619718309859155,
+        "coverage_std": 0.1912642867226413,
+        "avg_claims_retained": 0.5802816901408451,
+        "set_size_std": 1.5211763163550098,
+        "beta_mix": 0.9
+      },
+      "Claim Index": {
+        "coverage": 0.9605633802816902,
+        "coverage_std": 0.19463137656478532,
+        "avg_claims_retained": 0.6140845070422535,
+        "set_size_std": 1.6834986854299814,
+        "beta_mix": 1.0
+      },
+      "Frequency Score": {
+        "coverage": 0.9605633802816902,
+        "coverage_std": 0.19463137656478532,
+        "avg_claims_retained": 1.5492957746478873,
+        "set_size_std": 2.159086481279552,
+        "beta_mix": 0.2
+      },
+      "Inference Gap Size": {
+        "coverage": 0.9605633802816902,
+        "coverage_std": 0.19463137656478532,
+        "avg_claims_retained": 0.1056338028169014,
+        "set_size_std": 0.5754085686094712,
+        "beta_mix": 0.4
+      },
+      "XGBoost (Accuracy)": {
+        "coverage": 0.8633802816901408,
+        "coverage_std": 0.34344544090553,
+        "avg_claims_retained": 0.4352112676056338,
+        "set_size_std": 1.2528950802547523,
+        "beta_mix": "N/A (XGBoost)"
+      }
+    }
+  },
+  "0.05": {
+    "alpha": 0.05,
+    "methods": {
+      "Learned Model": {
+        "coverage": 0.9534523809523809,
+        "coverage_std": 0.0,
+        "avg_claims_retained": 1.8526984126984125,
+        "set_size_std": 0.0,
+        "beta_mix": 0.0
+      },
+      "NX Reachability": {
+        "coverage": 0.9507042253521126,
+        "coverage_std": 0.21648487533717461,
+        "avg_claims_retained": 0.7267605633802817,
+        "set_size_std": 1.6285271792807205,
+        "beta_mix": 0.7
+      },
+      "Claim Index": {
+        "coverage": 0.9507042253521126,
+        "coverage_std": 0.2164848753371746,
+        "avg_claims_retained": 0.7225352112676057,
+        "set_size_std": 1.8386842496434583,
+        "beta_mix": 0.9
+      },
+      "Frequency Score": {
+        "coverage": 0.952112676056338,
+        "coverage_std": 0.2135278158675744,
+        "avg_claims_retained": 1.7140845070422535,
+        "set_size_std": 2.2831159690365768,
+        "beta_mix": 0.4
+      },
+      "Inference Gap Size": {
+        "coverage": 0.952112676056338,
+        "coverage_std": 0.21352781586757444,
+        "avg_claims_retained": 0.14929577464788732,
+        "set_size_std": 0.6214189214190693,
+        "beta_mix": 0.7
+      },
+      "XGBoost (Accuracy)": {
+        "coverage": 0.8464788732394366,
+        "coverage_std": 0.36048909886254593,
+        "avg_claims_retained": 0.4943661971830986,
+        "set_size_std": 1.3466063054790591,
+        "beta_mix": "N/A (XGBoost)"
+      }
+    }
+  },
+  "0.06": {
+    "alpha": 0.06,
+    "methods": {
+      "Learned Model": {
+        "coverage": 0.9491666666666667,
+        "coverage_std": 0.0,
+        "avg_claims_retained": 1.9226587301587301,
+        "set_size_std": 0.0,
+        "beta_mix": 0.0
+      },
+      "NX Reachability": {
+        "coverage": 0.9408450704225352,
+        "coverage_std": 0.2359144418727899,
+        "avg_claims_retained": 0.8352112676056338,
+        "set_size_std": 1.6966079324619345,
+        "beta_mix": 0.5
+      },
+      "Claim Index": {
+        "coverage": 0.9408450704225352,
+        "coverage_std": 0.2359144418727899,
+        "avg_claims_retained": 0.8633802816901408,
+        "set_size_std": 2.000615358616522,
+        "beta_mix": 1.0
+      },
+      "Frequency Score": {
+        "coverage": 0.9408450704225352,
+        "coverage_std": 0.2359144418727899,
+        "avg_claims_retained": 2.0408450704225354,
+        "set_size_std": 2.4614822892931545,
+        "beta_mix": 0.3
+      },
+      "Inference Gap Size": {
+        "coverage": 0.9422535211267605,
+        "coverage_std": 0.2332634198732882,
+        "avg_claims_retained": 0.18028169014084508,
+        "set_size_std": 0.7439180097011409,
+        "beta_mix": 0.6
+      },
+      "XGBoost (Accuracy)": {
+        "coverage": 0.8295774647887324,
+        "coverage_std": 0.37600358336514805,
+        "avg_claims_retained": 0.5549295774647888,
+        "set_size_std": 1.4277717034926094,
+        "beta_mix": "N/A (XGBoost)"
+      }
+    }
+  },
+  "0.07": {
+    "alpha": 0.07,
+    "methods": {
+      "Learned Model": {
+        "coverage": 0.9421031746031746,
+        "coverage_std": 0.0,
+        "avg_claims_retained": 1.9847222222222225,
+        "set_size_std": 0.0,
+        "beta_mix": 0.0
+      },
+      "NX Reachability": {
+        "coverage": 0.9323943661971831,
+        "coverage_std": 0.2510679431567007,
+        "avg_claims_retained": 0.9619718309859155,
+        "set_size_std": 1.756265740518553,
+        "beta_mix": 0.0
+      },
+      "Claim Index": {
+        "coverage": 0.9323943661971831,
+        "coverage_std": 0.2510679431567007,
+        "avg_claims_retained": 1.052112676056338,
+        "set_size_std": 2.141169823404071,
+        "beta_mix": 1.0
+      },
+      "Frequency Score": {
+        "coverage": 0.9309859154929577,
+        "coverage_std": 0.2534780871134566,
+        "avg_claims_retained": 2.2732394366197184,
+        "set_size_std": 2.4828968625365913,
+        "beta_mix": 0.4
+      },
+      "Inference Gap Size": {
+        "coverage": 0.9309859154929577,
+        "coverage_std": 0.25347808711345654,
+        "avg_claims_retained": 0.2211267605633803,
+        "set_size_std": 0.7963677211640621,
+        "beta_mix": 1.0
+      },
+      "XGBoost (Accuracy)": {
+        "coverage": 0.8084507042253521,
+        "coverage_std": 0.39352021938254245,
+        "avg_claims_retained": 0.6619718309859155,
+        "set_size_std": 1.5303839338943674,
+        "beta_mix": "N/A (XGBoost)"
+      }
+    }
+  },
+  "0.08": {
+    "alpha": 0.08,
+    "methods": {
+      "Learned Model": {
+        "coverage": 0.9363888888888889,
+        "coverage_std": 0.0,
+        "avg_claims_retained": 2.10952380952381,
+        "set_size_std": 0.0,
+        "beta_mix": 0.0
+      },
+      "NX Reachability": {
+        "coverage": 0.9225352112676056,
+        "coverage_std": 0.2673275055789057,
+        "avg_claims_retained": 1.0549295774647887,
+        "set_size_std": 1.8304381629216824,
+        "beta_mix": 0.3
+      },
+      "Claim Index": {
+        "coverage": 0.9211267605633803,
+        "coverage_std": 0.26954081608801544,
+        "avg_claims_retained": 1.2591549295774649,
+        "set_size_std": 2.308684001994913,
+        "beta_mix": 1.0
+      },
+      "Frequency Score": {
+        "coverage": 0.9211267605633803,
+        "coverage_std": 0.26954081608801544,
+        "avg_claims_retained": 2.563380281690141,
+        "set_size_std": 2.4242460385418463,
+        "beta_mix": 0.1
+      },
+      "Inference Gap Size": {
+        "coverage": 0.9211267605633803,
+        "coverage_std": 0.26954081608801544,
+        "avg_claims_retained": 0.2380281690140845,
+        "set_size_std": 0.8823569903170917,
+        "beta_mix": 0.1
+      },
+      "XGBoost (Accuracy)": {
+        "coverage": 0.7873239436619718,
+        "coverage_std": 0.4092003804965631,
+        "avg_claims_retained": 0.7549295774647887,
+        "set_size_std": 1.6226207919527242,
+        "beta_mix": "N/A (XGBoost)"
+      }
+    }
+  },
+  "0.09": {
+    "alpha": 0.09,
+    "methods": {
+      "Learned Model": {
+        "coverage": 0.9139285714285714,
+        "coverage_std": 0.0,
+        "avg_claims_retained": 2.760357142857143,
+        "set_size_std": 0.0,
+        "beta_mix": 0.0
+      },
+      "NX Reachability": {
+        "coverage": 0.9126760563380282,
+        "coverage_std": 0.2823091789603955,
+        "avg_claims_retained": 1.2169014084507042,
+        "set_size_std": 1.894616979054595,
+        "beta_mix": 0.0
+      },
+      "Claim Index": {
+        "coverage": 0.9126760563380282,
+        "coverage_std": 0.2823091789603955,
+        "avg_claims_retained": 1.3084507042253521,
+        "set_size_std": 2.338727623186858,
+        "beta_mix": 0.8
+      },
+      "Frequency Score": {
+        "coverage": 0.9126760563380282,
+        "coverage_std": 0.2823091789603955,
+        "avg_claims_retained": 2.715492957746479,
+        "set_size_std": 2.4645456620588186,
+        "beta_mix": 0.1
+      },
+      "Inference Gap Size": {
+        "coverage": 0.9112676056338028,
+        "coverage_std": 0.28435709338126036,
+        "avg_claims_retained": 0.3084507042253521,
+        "set_size_std": 1.047767106537401,
+        "beta_mix": 0.6
+      },
+      "XGBoost (Accuracy)": {
+        "coverage": 0.776056338028169,
+        "coverage_std": 0.41688475414013076,
+        "avg_claims_retained": 0.8098591549295775,
+        "set_size_std": 1.68311037770639,
+        "beta_mix": "N/A (XGBoost)"
+      }
+    }
+  },
+  "0.1": {
+    "alpha": 0.1,
+    "methods": {
+      "Learned Model": {
+        "coverage": 0.9053571428571429,
+        "coverage_std": 0.0,
+        "avg_claims_retained": 2.846746031746032,
+        "set_size_std": 0.0,
+        "beta_mix": 0.0
+      },
+      "NX Reachability": {
+        "coverage": 0.9,
+        "coverage_std": 0.3,
+        "avg_claims_retained": 1.2929577464788733,
+        "set_size_std": 1.9345140921850448,
+        "beta_mix": 0.0
+      },
+      "Claim Index": {
+        "coverage": 0.9014084507042254,
+        "coverage_std": 0.29811282378192566,
+        "avg_claims_retained": 1.4985915492957746,
+        "set_size_std": 2.4215867779844,
+        "beta_mix": 1.0
+      },
+      "Frequency Score": {
+        "coverage": 0.9014084507042254,
+        "coverage_std": 0.29811282378192566,
+        "avg_claims_retained": 2.797183098591549,
+        "set_size_std": 2.4525911466594037,
+        "beta_mix": 0.0
+      },
+      "Inference Gap Size": {
+        "coverage": 0.9,
+        "coverage_std": 0.30000000000000004,
+        "avg_claims_retained": 0.3704225352112676,
+        "set_size_std": 1.2030354058219477,
+        "beta_mix": 0.8
+      },
+      "XGBoost (Accuracy)": {
+        "coverage": 0.7676056338028169,
+        "coverage_std": 0.42235911823588307,
+        "avg_claims_retained": 0.8901408450704226,
+        "set_size_std": 1.7933488172027956,
+        "beta_mix": "N/A (XGBoost)"
+      }
+    }
+  }
+}

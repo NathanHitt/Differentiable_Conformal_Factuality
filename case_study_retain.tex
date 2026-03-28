@@ -1,0 +1,83 @@
+\begin{figure}[htbp]
+\centering
+\scalebox{0.7}{
+\begin{tikzpicture}[
+    node distance=0.3cm and 0.5cm,
+    claim/.style={circle, draw, minimum size=0.65cm, font=\small, fill=green!20, line width=1.5pt},
+    notretained/.style={circle, draw, minimum size=0.65cm, font=\small, fill=gray!30, line width=1.5pt, draw=gray!70},
+    highlight/.style={circle, draw, minimum size=0.65cm, font=\small, fill=yellow!40, line width=2.5pt, draw=orange},
+    arrow/.style={->, >=stealth, thick}
+]
+
+% Problem box
+\node[text width=7cm, font=\normalsize, align=justify, draw, fill=blue!5, anchor=north west] (problem) at (-5,0) {
+    \textbf{Problem:} The difference of the roots of the quadratic equation $x^2 + bx + c = 0$ is $|b - 2c|$. If $c \neq 0$, find $c$ in terms of $b$.\\[2pt]
+    \textbf{Answer:} $c = b - 1$
+};
+
+% Claims legend
+\node[below=0.3cm of problem.south west, anchor=north west, text width=7cm, font=\small, align=left, draw, fill=white] (claims) {
+    \textbf{Claims (all TRUE):}\\
+    0: Let roots be $r_1, r_2$\\
+    1: By Vieta, $r_1 + r_2 = -b$\\
+    2: By Vieta, $r_1 r_2 = c$\\
+    3: $(r_1 - r_2)^2 = (r_1 + r_2)^2 - 4r_1r_2$\\
+    4: Using above: $(r_1-r_2)^2 = b^2-4c$\\
+    5: Given $|r_1-r_2| = |b-2c|$\\
+    6: Squaring: $b^2-4c = (b-2c)^2$\\
+    7: $(b-2c)^2 = b^2-4bc+4c^2$\\
+    8: Rearranging: $0=-4bc+4c^2+4c$ \textcolor{orange}{$\leftarrow$ freq=0}\\
+    9: $0 = 4c(c+1-b)$\\
+    10: From above: $c=0$ or $c=b-1$\\
+    11: Since $c \neq 0$, $c=b-1$
+};
+
+% Performance summary
+\node[below=0.3cm of claims.south west, anchor=north west, text width=7cm, font=\normalsize, align=justify, draw, fill=green!5] (summary) {
+    \textbf{Prediction set (majority vote):}\\
+    \textcolor{green!70!black}{Learned: 9/12 claims retained}\\
+    \textcolor{red!70!black}{Baseline: 0/12 claims retained}\\
+    \textcolor{orange}{Highlighted: Claim 8 (freq=0)}
+};
+
+% Graph nodes - reduced vertical spacing
+% At alpha=0.06 with beta_mix=0.4: Claims 0-8 retained (majority vote), claims 9-11 not retained
+\node[claim] (c0) at (4.0, 0) {0};
+\node[claim, below left=0.25cm and 0.2cm of c0] (c1) {1};
+\node[claim, below right=0.25cm and 0.2cm of c0] (c2) {2};
+\node[claim, below=0.5cm of c0] (c3) {3};
+\node[claim, below=0.3cm of c3] (c4) {4};
+\node[claim, below=0.3cm of c4] (c5) {5};
+\node[claim, below=0.3cm of c5] (c6) {6};
+\node[claim, below left=0.25cm and 0.2cm of c6] (c7) {7};
+\node[highlight, below right=0.25cm and 0.2cm of c6] (c8) {8};
+\node[notretained, below=0.5cm of c6] (c9) {9};
+\node[notretained, below=0.3cm of c9] (c10) {10};
+\node[notretained, below=0.3cm of c10] (c11) {11};
+
+% Edges
+\draw[arrow] (c0) -- (c1);
+\draw[arrow] (c0) -- (c2);
+\draw[arrow] (c1) -- (c4);
+\draw[arrow] (c2) -- (c4);
+\draw[arrow] (c3) -- (c4);
+\draw[arrow] (c4) to[bend right=25] (c6);
+\draw[arrow] (c5) to[bend left=12] (c6);
+\draw[arrow] (c6) -- (c8);
+\draw[arrow] (c7) -- (c8);
+\draw[arrow] (c8) -- (c9);
+\draw[arrow] (c9) -- (c10);
+\draw[arrow] (c10) -- (c11);
+
+% Legend
+\node[below=0.2cm of c11, font=\scriptsize, align=center] (legend) {
+    \textcolor{green!70!black}{\textbf{$\bullet$}} All TRUE / Retained\\
+    \textcolor{gray}{\textbf{$\bullet$}} Not retained\\
+    \textcolor{orange}{\textbf{$\bullet$}} Claim 8
+};
+
+\end{tikzpicture}
+}
+\caption{Freq. vs. Learned ADG Comparison (Correct Claims)}
+\label{fig:case_study_retain}
+\end{figure}

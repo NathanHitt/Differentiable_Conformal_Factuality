@@ -126,6 +126,12 @@ Examples:
         help='Exclude models with coverage=1.0 (reject all claims) from best model selection'
     )
 
+    parser.add_argument(
+        '--no-resume',
+        action='store_true',
+        help='Start fresh instead of resuming from checkpoint'
+    )
+
     return parser
 
 
@@ -226,7 +232,7 @@ def main():
     # Confirm before running (if not quick mode)
     if not args.quick:
         print("\n" + "=" * 80)
-        total_trials = len(config.alphas) * config.get_n_combinations()
+        total_trials = sum(config.get_n_combinations(a) for a in config.alphas)
         print(f"WARNING: This will run {total_trials} training trials.")
         if config.evaluate_baseline:
             print(f"         Plus {len(config.alphas) * config.baseline_n_trials} baseline trials.")
@@ -244,7 +250,7 @@ def main():
     print("=" * 80)
 
     search = HyperparamSearch(config)
-    results = search.run_alpha_sweep()
+    results = search.run_alpha_sweep(resume=not args.no_resume)
 
     # Save results
     save_dir = search.save_results(results)

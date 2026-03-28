@@ -1,0 +1,25 @@
+{
+  "calibration_validation": {
+    "dataset": "data/felm_no_writing_with_nx_features.json",
+    "alphas": [0.01, 0.02, 0.03, 0.04, 0.05, 0.06, 0.07, 0.08, 0.09, 0.1],
+    "hyperparams": {
+      "C": 6.0,
+      "beta_mix": 0.0,
+      "temp": 0.1,
+      "beta": 1.0,
+      "gamma": 0.5,
+      "lambda_": 1.5,
+      "margin": 20.0,
+      "noise": 0.0,
+      "violation_mode": "exponential"
+    },
+    "convergence_temps": [1.0, 0.5, 0.2, 0.1, 0.05, 0.01],
+    "exact_match_epsilon": 1e-6,
+    "outlier_threshold": 0.1,
+    "output_dir": "results/calibration_validation_felm",
+    "train_ratio": 0.4,
+    "val_ratio": 0.1,
+    "cal_ratio": 0.3,
+    "seed": 42
+  }
+}

@@ -36,6 +36,132 @@ from src.optimization.optimization_config import SearchConfig
 from src.training import train_conformal_scorer, evaluate_hard_baseline
 
 
+# ---------------------------------------------------------------------------
+# Worker-local dataset cache for parallel execution
+# Each loky worker loads the dataset ONCE on first task, then reuses it.
+# This avoids pickling the entire dataset with every joblib task dispatch.
+# ---------------------------------------------------------------------------
+_worker_dataset = None
+_worker_dataset_key = None
+
+
+def _ensure_worker_dataset(dataset_path: str, feature_cols: list):
+    """Load dataset in worker process if not already cached."""
+    global _worker_dataset, _worker_dataset_key
+    key = (dataset_path, tuple(feature_cols))
+    if _worker_dataset is None or _worker_dataset_key != key:
+        from src.reasonining_graph_dataset import Reasoning_Graph_Dataset
+        _worker_dataset = Reasoning_Graph_Dataset(dataset_path, feature_cols)
+        _worker_dataset_key = key
+    return _worker_dataset
+
+
+def _build_hyperparams_standalone(search_params: Dict, base_hyperparams: Dict) -> Dict:
+    """Build full hyperparameters dict from search params (standalone version)."""
+    hyperparams = base_hyperparams.copy()
+    for key in ['temp', 'beta', 'gamma', 'lambda_']:
+        if key in search_params:
+            hyperparams[key] = search_params[key]
+    return hyperparams
+
+
+def _build_training_config_standalone(search_params: Dict, alpha: float,
+                                       training_config_template: Dict,
+                                       alpha_margin: float,
+                                       alpha_margin_pct: float) -> Dict:
+    """Build training configuration from search params (standalone version)."""
+    training_config = training_config_template.copy()
+    for key in ['lr', 'cal_ratio', 'train_ratio', 'val_ratio']:
+        if key in search_params:
+            training_config[key] = search_params[key]
+    if alpha_margin_pct > 0:
+        conservative_alpha = max(0.001, alpha * (1.0 - alpha_margin_pct))
+    else:
+        conservative_alpha = max(0.001, alpha - alpha_margin)
+    training_config['alpha'] = conservative_alpha
+    return training_config
+
+
+def _run_trial_in_worker(search_params: Dict, alpha: float,
+                         dataset_path: str, feature_cols: list,
+                         base_hyperparams: Dict, training_config_template: Dict,
+                         alpha_margin: float, alpha_margin_pct: float,
+                         return_model: bool = False, seed: int = None,
+                         fold_idx: int = None, n_folds: int = None):
+    """Run a single trial in a worker process without pickling self."""
+    try:
+        dataset = _ensure_worker_dataset(dataset_path, feature_cols)
+        hyperparams = _build_hyperparams_standalone(search_params, base_hyperparams)
+        training_config = _build_training_config_standalone(
+            search_params, alpha, training_config_template,
+            alpha_margin, alpha_margin_pct
+        )
+        if seed is not None:
+            training_config['seed'] = seed
+        if fold_idx is not None and n_folds is not None:
+            training_config['fold_idx'] = fold_idx
+            training_config['n_folds'] = n_folds
+
+        model, metrics = train_conformal_scorer(
+            dataset=dataset,
+            hyperparams=hyperparams,
+            verbose=False,
+            **training_config
+        )
+        results = {**search_params, **metrics, 'alpha': alpha}
+        if return_model:
+            return (results, model)
+        else:
+            return (results, None)
+    except Exception as e:
+        print(f"\n[ERROR] Trial failed: {type(e).__name__}: {e}", file=sys.stderr, flush=True)
+        traceback.print_exc(file=sys.stderr)
+        return None
+
+
+def _run_multifold_trial_in_worker(search_params: Dict, alpha: float,
+                                    dataset_path: str, feature_cols: list,
+                                    base_hyperparams: Dict, training_config_template: Dict,
+                                    alpha_margin: float, alpha_margin_pct: float,
+                                    n_folds: int, base_seed: int,
+                                    return_model: bool = False):
+    """Run a multi-fold trial in a worker process without pickling self."""
+    import time as _time
+    _t0 = _time.time()
+    fold_results = []
+    for fold_idx in range(n_folds):
+        trial_result = _run_trial_in_worker(
+            search_params, alpha, dataset_path, feature_cols,
+            base_hyperparams, training_config_template,
+            alpha_margin, alpha_margin_pct,
+            return_model=False, seed=base_seed,
+            fold_idx=fold_idx, n_folds=n_folds
+        )
+        if trial_result is not None:
+            result, _ = trial_result
+            fold_results.append(result)
+
+    if not fold_results:
+        return None
+
+    metric_keys = ['hard_coverage', 'hard_avg_claims_retained',
+                   'hard_precision', 'soft_coverage', 'soft_avg_claims_retained']
+    aggregated = {**search_params, 'alpha': alpha, 'n_folds': len(fold_results)}
+    for key in metric_keys:
+        values = [r[key] for r in fold_results if key in r]
+        if values:
+            aggregated[f'{key}_mean'] = np.mean(values)
+            aggregated[f'{key}_std'] = np.std(values)
+            aggregated[key] = np.mean(values)
+
+    _elapsed = _time.time() - _t0
+    aggregated['_worker_elapsed_s'] = round(_elapsed, 1)
+    import os as _os
+    aggregated['_worker_pid'] = _os.getpid()
+
+    return (aggregated, None)
+
+
 class HyperparamSearch:
     """
     Unified hyperparameter search framework.
@@ -68,14 +194,23 @@ class HyperparamSearch:
         self._dataset = Reasoning_Graph_Dataset(config.dataset_path, config.feature_cols)
         print(f"✓ Dataset loaded: {len(self._dataset)} examples")
 
-    def _generate_combinations(self) -> List[Dict[str, Any]]:
+    def _generate_combinations(self, alpha: float = None) -> List[Dict[str, Any]]:
         """
         Generate all hyperparameter combinations from search space.
+
+        Args:
+            alpha: Optional alpha to use per-alpha search space overrides
 
         Returns:
             List of parameter dictionaries to try
         """
-        keys, values = zip(*self.config.search_space.items())
+        # Get search space (with per-alpha overrides if available)
+        if alpha is not None:
+            search_space = self.config.get_search_space_for_alpha(alpha)
+        else:
+            search_space = self.config.search_space
+
+        keys, values = zip(*search_space.items())
         combinations = []
 
         for combo in itertools.product(*values):
@@ -272,7 +407,9 @@ class HyperparamSearch:
     def _run_trials_sequential(
         self,
         combinations: List[Dict],
-        alpha: float
+        alpha: float,
+        start_idx: int = 0,
+        completed_alphas: List[float] = None
     ) -> Tuple[List[Dict], Dict]:
         """
         Run trials sequentially (single worker).
@@ -280,20 +417,27 @@ class HyperparamSearch:
         Args:
             combinations: List of hyperparameter combinations
             alpha: Current alpha level
+            start_idx: Index to start from (for resume)
+            completed_alphas: List of completed alphas (for checkpointing)
 
         Returns:
             Tuple of (results_list, models_dict)
         """
         results = []
         models = {}
+        completed_alphas = completed_alphas or []
 
         # Choose trial method based on n_folds
         trial_fn = (self.run_multifold_trial if self.config.n_folds > 1
                     else self.run_single_trial)
 
         desc = f"α={alpha} ({'folds' if self.config.n_folds > 1 else '1x'})"
+        total_trials = len(combinations)
 
-        for params in tqdm(combinations, desc=desc, ncols=100):
+        # Skip already completed trials
+        combinations_to_run = combinations[start_idx:]
+
+        for idx, params in enumerate(tqdm(combinations_to_run, desc=desc, ncols=100, initial=start_idx, total=total_trials)):
             trial_result = trial_fn(
                 params, alpha, return_model=self.config.save_models
             )
@@ -306,12 +450,25 @@ class HyperparamSearch:
                     model_key = self._make_model_key(params)
                     models[model_key] = model
 
+            # Save checkpoint after each trial
+            current_idx = start_idx + idx + 1
+            self._save_checkpoint(
+                current_alpha=alpha,
+                trial_idx=current_idx,
+                total_trials=total_trials,
+                alpha_results=results,
+                completed_alphas=completed_alphas
+            )
+
         return results, models
 
     def _run_trials_parallel(
         self,
         combinations: List[Dict],
-        alpha: float
+        alpha: float,
+        start_idx: int = 0,
+        completed_alphas: List[float] = None,
+        checkpoint_interval: int = 10
     ) -> List[Dict]:
         """
         Run trials in parallel (multiple workers).
@@ -319,41 +476,126 @@ class HyperparamSearch:
         Args:
             combinations: List of hyperparameter combinations
             alpha: Current alpha level
+            start_idx: Index to start from (for resume)
+            completed_alphas: List of completed alphas (for checkpointing)
+            checkpoint_interval: Save checkpoint every N trials
 
         Returns:
             List of results dicts
         """
-        # Choose trial method based on n_folds
-        trial_fn = (self.run_multifold_trial if self.config.n_folds > 1
-                    else self.run_single_trial)
+        completed_alphas = completed_alphas or []
+        total_trials = len(combinations)
+
+        # Choose standalone trial function based on n_folds
+        # These are module-level functions that avoid pickling self._dataset
+        if self.config.n_folds > 1:
+            trial_fn = _run_multifold_trial_in_worker
+        else:
+            trial_fn = _run_trial_in_worker
 
         desc = f"α={alpha} ({self.config.n_folds}x)" if self.config.n_folds > 1 else f"α={alpha}"
+        print(f"  [PARALLEL] Using standalone worker functions (no dataset pickling)")
+        print(f"  [PARALLEL] trial_fn={trial_fn.__name__}, n_workers={self.config.n_workers}")
 
         # Use loky backend with thread management to avoid oversubscription
         # Each worker gets 1 thread to prevent: n_workers * n_threads > n_cpus
-        # IMPORTANT: Force CPU in parallel mode to avoid MPS conflicts
-        # MPS doesn't support multi-process training
+        # IMPORTANT: Force CPU in parallel mode (n_workers > 1) to avoid MPS conflicts
+        # MPS doesn't support multi-process training, but works fine with n_workers=1
         from joblib import parallel_backend
 
-        # Store original device setting and force CPU for parallel workers
+        # Store original device setting and force CPU only for multi-worker mode
         original_device = os.environ.get('PYTORCH_DEVICE', None)
-        os.environ['PYTORCH_DEVICE'] = 'cpu'
+        if self.config.n_workers > 1:
+            # Multi-worker: force CPU to avoid device conflicts
+            os.environ['PYTORCH_DEVICE'] = 'cpu'
+
+        # Skip already completed trials
+        combinations_to_run = combinations[start_idx:]
+        all_results = []
+
+        # Common args passed to every worker (small dicts, no dataset)
+        common_kwargs = dict(
+            dataset_path=self.config.dataset_path,
+            feature_cols=self.config.feature_cols,
+            base_hyperparams=self.config.base_hyperparams,
+            training_config_template=self.config.training_config,
+            alpha_margin=self.config.alpha_margin,
+            alpha_margin_pct=self.config.alpha_margin_pct,
+        )
+        if self.config.n_folds > 1:
+            common_kwargs['n_folds'] = self.config.n_folds
+            common_kwargs['base_seed'] = self.config.base_seed
 
         try:
             with parallel_backend('loky', inner_max_num_threads=1):
-                results = Parallel(n_jobs=self.config.n_workers, verbose=0)(
-                    delayed(trial_fn)(params, alpha, return_model=False)
-                    for params in tqdm(combinations, desc=desc, ncols=100)
-                )
+                # Process in batches for checkpointing while maintaining tqdm progress
+                # Batch size should be at least n_workers to fully utilize all cores
+                batch_size = max(checkpoint_interval, self.config.n_workers)
+                n_batches = (len(combinations_to_run) + batch_size - 1) // batch_size
+
+                import time as _time
+                with tqdm(total=len(combinations_to_run), desc=desc, ncols=100) as pbar:
+                    for batch_idx in range(n_batches):
+                        batch_start = batch_idx * batch_size
+                        batch_end = min(batch_start + batch_size, len(combinations_to_run))
+                        batch = combinations_to_run[batch_start:batch_end]
+
+                        # Run batch in parallel using standalone functions
+                        _batch_t0 = _time.time()
+                        batch_results = Parallel(n_jobs=self.config.n_workers, verbose=0)(
+                            delayed(trial_fn)(params, alpha, return_model=False,
+                                              **common_kwargs)
+                            for params in batch
+                        )
+                        _batch_elapsed = _time.time() - _batch_t0
+
+                        # Report batch timing and worker utilization
+                        worker_times = []
+                        worker_pids = set()
+                        for r in batch_results:
+                            if r is not None:
+                                res, _ = r
+                                if res and '_worker_elapsed_s' in res:
+                                    worker_times.append(res['_worker_elapsed_s'])
+                                if res and '_worker_pid' in res:
+                                    worker_pids.add(res['_worker_pid'])
+                        if worker_times:
+                            print(f"\n  [BATCH {batch_idx+1}/{n_batches}] "
+                                  f"{len(batch)} combos in {_batch_elapsed:.1f}s wall-clock | "
+                                  f"worker times: min={min(worker_times):.1f}s avg={np.mean(worker_times):.1f}s max={max(worker_times):.1f}s | "
+                                  f"{len(worker_pids)} unique PIDs", flush=True)
+
+                        # Collect valid results (strip diagnostic fields)
+                        for result in batch_results:
+                            if result is not None:
+                                r, _ = result
+                                if r is not None:
+                                    r.pop('_worker_elapsed_s', None)
+                                    r.pop('_worker_pid', None)
+                                    all_results.append(r)
+
+                        # Update progress
+                        pbar.update(len(batch))
+
+                        # Checkpoint after each batch
+                        current_idx = start_idx + batch_end
+                        self._save_checkpoint(
+                            current_alpha=alpha,
+                            trial_idx=current_idx,
+                            total_trials=total_trials,
+                            alpha_results=all_results,
+                            completed_alphas=completed_alphas
+                        )
+
         finally:
             # Restore original device setting
-            if original_device is not None:
-                os.environ['PYTORCH_DEVICE'] = original_device
-            else:
-                os.environ.pop('PYTORCH_DEVICE', None)
+            if self.config.n_workers > 1:
+                if original_device is not None:
+                    os.environ['PYTORCH_DEVICE'] = original_device
+                else:
+                    os.environ.pop('PYTORCH_DEVICE', None)
 
-        # Filter out failed trials (None results)
-        return [r for r, _ in results if r is not None]
+        return all_results
 
     def _make_model_key(self, params: Dict) -> str:
         """Create unique key for model configuration."""
@@ -608,11 +850,75 @@ class HyperparamSearch:
 
         print("\n" + "=" * 80 + "\n")
 
-    def run_alpha_sweep(self) -> Dict:
+    def _save_checkpoint(self, current_alpha: float, trial_idx: int, total_trials: int,
+                         alpha_results: List[Dict], completed_alphas: List[float], verbose: bool = False):
+        """
+        Save checkpoint after completing a hyperparameter trial.
+
+        Args:
+            current_alpha: Current alpha being processed
+            trial_idx: Index of completed trial within current alpha
+            total_trials: Total number of trials for current alpha
+            alpha_results: Results from current alpha (may be partial)
+            completed_alphas: List of fully completed alpha values
+            verbose: Whether to print checkpoint message
+        """
+        # Create checkpoint directory
+        dataset_name = self.config.get_dataset_name()
+        checkpoint_dir = Path(self.config.output_dir) / dataset_name / 'checkpoints'
+        checkpoint_dir.mkdir(parents=True, exist_ok=True)
+
+        # Build checkpoint data
+        checkpoint = {
+            'completed_alphas': completed_alphas,
+            'current_alpha': current_alpha,
+            'current_trial_idx': trial_idx,
+            'total_trials': total_trials,
+            'current_alpha_results': alpha_results,
+            'all_results': self.all_results.copy(),
+            'best_models': self.best_models.copy(),
+            'baseline_results': self.baseline_results.copy(),
+            'config': {
+                'alphas': self.config.alphas,
+                'dataset_path': self.config.dataset_path,
+                'n_folds': self.config.n_folds,
+                'alpha_margin': self.config.alpha_margin,
+                'alpha_margin_pct': self.config.alpha_margin_pct
+            }
+        }
+
+        # Save checkpoint
+        checkpoint_path = checkpoint_dir / 'latest_checkpoint.json'
+        with open(checkpoint_path, 'w') as f:
+            json.dump(checkpoint, f, indent=2)
+
+        if verbose:
+            print(f"  💾 Checkpoint saved: α={current_alpha}, trial {trial_idx}/{total_trials}")
+
+    def _load_checkpoint(self) -> Optional[Dict]:
+        """
+        Load checkpoint if it exists.
+
+        Returns:
+            Checkpoint dictionary or None if no checkpoint exists
+        """
+        dataset_name = self.config.get_dataset_name()
+        checkpoint_path = Path(self.config.output_dir) / dataset_name / 'checkpoints' / 'latest_checkpoint.json'
+
+        if checkpoint_path.exists():
+            with open(checkpoint_path, 'r') as f:
+                checkpoint = json.load(f)
+            return checkpoint
+        return None
+
+    def run_alpha_sweep(self, resume: bool = True) -> Dict:
         """
         Run hyperparameter sweep across all alpha levels.
 
         This is the main entry point for the search process.
+
+        Args:
+            resume: If True, resume from checkpoint if available
 
         Returns:
             Dictionary with all results:
@@ -628,25 +934,108 @@ class HyperparamSearch:
         print("=" * 80)
         print(f"Mode: {'PARALLEL' if self.config.n_workers > 1 else 'SEQUENTIAL'} "
               f"({self.config.n_workers} worker{'s' if self.config.n_workers > 1 else ''})")
+
+        # Device detection
+        if self.config.n_workers == 1:
+            if torch.cuda.is_available():
+                print("Device: CUDA GPU")
+            elif hasattr(torch.backends, 'mps') and torch.backends.mps.is_available():
+                print("Device: MPS (Apple Silicon GPU)")
+            else:
+                print("Device: CPU")
+        else:
+            print("Device: CPU (forced for multi-worker mode)")
+
         print("=" * 80)
 
-        # Generate all combinations
-        combinations = self._generate_combinations()
-        print(f"\nHyperparameter combinations per alpha: {len(combinations)}")
-        print(f"Total trials: {len(self.config.alphas) * len(combinations) * self.config.n_folds}\n")
+        # Check for checkpoint and resume if available
+        completed_alphas = []
+        alphas_to_run = self.config.alphas.copy()
+        resume_alpha = None
+        resume_trial_idx = 0
+        resume_alpha_results = []
+
+        if resume:
+            checkpoint = self._load_checkpoint()
+            if checkpoint:
+                completed_alphas = checkpoint.get('completed_alphas', [])
+                current_alpha = checkpoint.get('current_alpha')
+                current_trial_idx = checkpoint.get('current_trial_idx', 0)
+                total_trials = checkpoint.get('total_trials', 0)
+
+                # Restore state from checkpoint
+                self.all_results = checkpoint.get('all_results', [])
+                self.best_models = checkpoint.get('best_models', [])
+                self.baseline_results = checkpoint.get('baseline_results', [])
+
+                # Check if we were in the middle of an alpha
+                if current_alpha is not None and current_trial_idx < total_trials:
+                    # Resume from middle of current alpha
+                    resume_alpha = current_alpha
+                    resume_trial_idx = current_trial_idx
+                    resume_alpha_results = checkpoint.get('current_alpha_results', [])
+
+                    # Filter alphas: skip completed, include current (partial) and remaining
+                    alphas_to_run = [a for a in self.config.alphas
+                                     if a not in completed_alphas or a == current_alpha]
+
+                    print(f"\n📂 Resuming from checkpoint!")
+                    print(f"   Completed alphas: {completed_alphas}")
+                    print(f"   Resuming α={current_alpha} at trial {current_trial_idx}/{total_trials}")
+                    print(f"   Remaining alphas: {[a for a in alphas_to_run if a != current_alpha]}")
+                else:
+                    # Resume from next alpha
+                    alphas_to_run = [a for a in self.config.alphas if a not in completed_alphas]
+
+                    if alphas_to_run:
+                        print(f"\n📂 Resuming from checkpoint!")
+                        print(f"   Completed alphas: {completed_alphas}")
+                        print(f"   Remaining alphas: {alphas_to_run}")
+                    else:
+                        print(f"\n✅ All alphas already completed in checkpoint!")
+                        return self._prepare_results()
+
+        # Calculate total remaining trials (accounting for per-alpha search spaces)
+        remaining_trials = sum(
+            self.config.get_n_combinations(a) - (resume_trial_idx if a == resume_alpha else 0)
+            for a in alphas_to_run
+        )
+        print(f"\nTotal trials remaining: {remaining_trials * self.config.n_folds}\n")
 
         # Run sweep for each alpha
-        for idx, alpha in enumerate(self.config.alphas, 1):
-            print(f"\n[{idx}/{len(self.config.alphas)}] α={alpha} → "
-                  f"target coverage={1 - alpha:.3f}")
+        total_alphas = len(self.config.alphas)
+        for alpha in alphas_to_run:
+            idx = self.config.alphas.index(alpha) + 1
+
+            # Generate combinations for this specific alpha (supports per-alpha search spaces)
+            combinations = self._generate_combinations(alpha)
+
+            print(f"\n[{idx}/{total_alphas}] α={alpha} → "
+                  f"target coverage={1 - alpha:.3f} ({len(combinations)} combos)")
             print("-" * 80)
+
+            # Determine start index for this alpha
+            start_idx = resume_trial_idx if alpha == resume_alpha else 0
+            prior_results = resume_alpha_results if alpha == resume_alpha else []
 
             # Run trials
             if self.config.n_workers > 1:
-                results = self._run_trials_parallel(combinations, alpha)
+                results = self._run_trials_parallel(
+                    combinations, alpha,
+                    start_idx=start_idx,
+                    completed_alphas=completed_alphas
+                )
+                # Combine with prior results if resuming
+                results = prior_results + results
                 models = {}
             else:
-                results, models = self._run_trials_sequential(combinations, alpha)
+                new_results, models = self._run_trials_sequential(
+                    combinations, alpha,
+                    start_idx=start_idx,
+                    completed_alphas=completed_alphas
+                )
+                # Combine with prior results if resuming
+                results = prior_results + new_results
 
             # Handle failed trials
             if not results:
@@ -691,6 +1080,20 @@ class HyperparamSearch:
                           f"claims={baseline['avg_claims_retained']:.3f}")
                 except Exception as e:
                     print(f"\n  [ERROR] Baseline evaluation failed: {e}")
+
+            # Mark alpha as completed
+            if alpha not in completed_alphas:
+                completed_alphas.append(alpha)
+
+            # Final checkpoint for this alpha (all trials complete)
+            self._save_checkpoint(
+                current_alpha=alpha,
+                trial_idx=len(combinations),
+                total_trials=len(combinations),
+                alpha_results=[],  # Clear since alpha is done
+                completed_alphas=completed_alphas,
+                verbose=True
+            )
 
         # Prepare results
         return self._prepare_results()

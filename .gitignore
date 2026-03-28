@@ -1,4 +1,11 @@
 papers/
-src/__pycache__
-src/hard_conformal_factuality/__pycache__
-notebooks/best_scorer.pt
+__pycache__/
+*.pyc
+notebooks/best_scorer.pt.env
+
+# Large data files (exceed GitHub 100MB limit)
+data/felm_no_writing.json
+data/felm_annotated_with_nx_features.json
+data/felm_remaining.json
+data/felm_no_writing_with_nx_features.json
+data/felm_annotated.json

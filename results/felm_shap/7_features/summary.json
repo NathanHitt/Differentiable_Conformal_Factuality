@@ -1,0 +1,43 @@
+{
+  "feature_set": "7_features",
+  "alphas": [
+    0.01,
+    0.02,
+    0.03,
+    0.04,
+    0.05,
+    0.06,
+    0.07,
+    0.08
+  ],
+  "n_splits": 5,
+  "n_models": 40,
+  "n_claims": 2831,
+  "feature_names": [
+    "frequency-score",
+    "coherent_to_ancestors",
+    "inference_gap_size",
+    "has_missing_dependencies",
+    "nx_pagerank",
+    "nx_reachability",
+    "nx_out_degree"
+  ],
+  "mean_importance": {
+    "frequency-score": 0.9950191406804927,
+    "coherent_to_ancestors": 0.05521712611435566,
+    "inference_gap_size": 0.09324148395646006,
+    "has_missing_dependencies": 0.005251867562401819,
+    "nx_pagerank": 0.007830562383599604,
+    "nx_reachability": 0.15411259030382635,
+    "nx_out_degree": 0.05734571819961296
+  },
+  "std_importance": {
+    "frequency-score": 0.8343045792205408,
+    "coherent_to_ancestors": 0.05482041896179856,
+    "inference_gap_size": 0.12358600334092397,
+    "has_missing_dependencies": 0.011698289018695615,
+    "nx_pagerank": 0.011778532253331154,
+    "nx_reachability": 0.16301764805023425,
+    "nx_out_degree": 0.05272411105890781
+  }
+}

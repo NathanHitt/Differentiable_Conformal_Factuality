@@ -1,0 +1,117 @@
+{
+  "description": "FELM SHAP Analysis - Combined Summary",
+  "feature_sets": {
+    "7_features": {
+      "alphas": [
+        0.01,
+        0.02,
+        0.03,
+        0.04,
+        0.05,
+        0.06,
+        0.07,
+        0.08
+      ],
+      "n_models": 40,
+      "features": [
+        "frequency-score",
+        "coherent_to_ancestors",
+        "inference_gap_size",
+        "has_missing_dependencies",
+        "nx_pagerank",
+        "nx_reachability",
+        "nx_out_degree"
+      ],
+      "importance": {
+        "frequency-score": 0.9950191406804927,
+        "coherent_to_ancestors": 0.05521712611435566,
+        "inference_gap_size": 0.09324148395646006,
+        "has_missing_dependencies": 0.005251867562401819,
+        "nx_pagerank": 0.007830562383599604,
+        "nx_reachability": 0.15411259030382635,
+        "nx_out_degree": 0.05734571819961296
+      }
+    },
+    "20_features": {
+      "alphas": [
+        0.09,
+        0.1
+      ],
+      "n_models": 10,
+      "features": [
+        "frequency-score",
+        "claim_index",
+        "coherent_to_ancestors",
+        "inference_gap_size",
+        "has_missing_dependencies",
+        "has_unnecessary_dependencies",
+        "problem_relevance",
+        "uses_problem_data",
+        "domain_science",
+        "domain_reasoning",
+        "nx_in_degree",
+        "nx_out_degree",
+        "nx_pagerank",
+        "nx_betweenness",
+        "nx_closeness",
+        "nx_clustering",
+        "nx_is_source",
+        "nx_is_sink",
+        "nx_reachability",
+        "nx_depth_from_sources"
+      ],
+      "importance": {
+        "frequency-score": 0.940964728043375,
+        "claim_index": 0.20902780107739669,
+        "coherent_to_ancestors": 0.03844014567755177,
+        "inference_gap_size": 0.1320997846247044,
+        "has_missing_dependencies": 0.004714993907404306,
+        "has_unnecessary_dependencies": 0.0019634979892798952,
+        "problem_relevance": 0.00792963449944366,
+        "uses_problem_data": 0.012850286733745372,
+        "domain_science": 0.0249494341899108,
+        "domain_reasoning": 0.03765721778602433,
+        "nx_in_degree": 0.03513078955251231,
+        "nx_out_degree": 0.06186260118239802,
+        "nx_pagerank": 0.008460344256973921,
+        "nx_betweenness": 0.0008966072849643578,
+        "nx_closeness": 0.009324920619608186,
+        "nx_clustering": 0.005619447844653135,
+        "nx_is_source": 0.022388140163767434,
+        "nx_is_sink": 0.02976555269582815,
+        "nx_reachability": 0.14864521463581254,
+        "nx_depth_from_sources": 0.0
+      }
+    }
+  },
+  "common_features_comparison": {
+    "frequency-score": {
+      "7_feature_importance": 0.9950191406804927,
+      "20_feature_importance": 0.940964728043375
+    },
+    "coherent_to_ancestors": {
+      "7_feature_importance": 0.05521712611435566,
+      "20_feature_importance": 0.03844014567755177
+    },
+    "inference_gap_size": {
+      "7_feature_importance": 0.09324148395646006,
+      "20_feature_importance": 0.1320997846247044
+    },
+    "has_missing_dependencies": {
+      "7_feature_importance": 0.005251867562401819,
+      "20_feature_importance": 0.004714993907404306
+    },
+    "nx_pagerank": {
+      "7_feature_importance": 0.007830562383599604,
+      "20_feature_importance": 0.008460344256973921
+    },
+    "nx_reachability": {
+      "7_feature_importance": 0.15411259030382635,
+      "20_feature_importance": 0.14864521463581254
+    },
+    "nx_out_degree": {
+      "7_feature_importance": 0.05734571819961296,
+      "20_feature_importance": 0.06186260118239802
+    }
+  }
+}

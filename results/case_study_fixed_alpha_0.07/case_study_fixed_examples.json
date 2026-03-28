@@ -1,0 +1,579 @@
+{
+  "alpha": 0.07,
+  "n_folds": 20,
+  "hyperparameters": {
+    "gamma": 1.5,
+    "lambda_": 1.7,
+    "squash_temp": 0.4,
+    "beta": 1,
+    "temp": 0.1,
+    "violation_mode": "exponential",
+    "cutoff_temp": 0.1,
+    "lr": 0.015,
+    "hard_coverage_mean": 0.9313636363636364,
+    "hard_coverage_std": 0.0886293703534906,
+    "hard_avg_claims_retained_mean": 3.6304545454545454,
+    "hard_avg_claims_retained_std": 1.4842764745466264,
+    "hard_precision_mean": 0.5016969696969696,
+    "hard_precision_std": 0.18010292958272367,
+    "C": 6.0,
+    "beta_mix": 0.0,
+    "margin": 20.0,
+    "cal_ratio": 0.5
+  },
+  "feature_names": [
+    "frequency-score",
+    "claim_index",
+    "coherent_to_ancestors",
+    "inference_gap_size",
+    "has_missing_dependencies",
+    "has_unnecessary_dependencies",
+    "problem_relevance",
+    "uses_problem_data",
+    "linear_equations",
+    "quadratic_equations",
+    "polynomial_algebra",
+    "rational_expressions",
+    "exponents_logarithms",
+    "inequalities",
+    "sequences_series",
+    "functions",
+    "word_problems",
+    "coordinate_geometry",
+    "abstract_algebra",
+    "complex_numbers",
+    "nx_in_degree",
+    "nx_out_degree",
+    "nx_pagerank",
+    "nx_betweenness",
+    "nx_closeness",
+    "nx_clustering",
+    "nx_is_source",
+    "nx_is_sink",
+    "nx_reachability",
+    "nx_depth_from_sources"
+  ],
+  "avg_model_weights": {
+    "frequency-score": -0.08998380601406097,
+    "claim_index": 0.07882583141326904,
+    "coherent_to_ancestors": 0.013413220643997192,
+    "inference_gap_size": -0.11233595758676529,
+    "has_missing_dependencies": -0.002497140783816576,
+    "has_unnecessary_dependencies": 0.08328699320554733,
+    "problem_relevance": 0.029927581548690796,
+    "uses_problem_data": 0.05798240751028061,
+    "linear_equations": 0.13566623628139496,
+    "quadratic_equations": 0.1403234899044037,
+    "polynomial_algebra": 0.10231010615825653,
+    "rational_expressions": 0.06549464166164398,
+    "exponents_logarithms": -0.08231194317340851,
+    "inequalities": 0.16355684399604797,
+    "sequences_series": 0.10156847536563873,
+    "functions": 0.12455332279205322,
+    "word_problems": 0.15480570495128632,
+    "coordinate_geometry": 0.17007353901863098,
+    "abstract_algebra": 0.014296939596533775,
+    "complex_numbers": 0.03374280408024788,
+    "nx_in_degree": 0.09084456413984299,
+    "nx_out_degree": 0.13279451429843903,
+    "nx_pagerank": -0.1353115439414978,
+    "nx_betweenness": 0.18525312840938568,
+    "nx_closeness": 0.11416517198085785,
+    "nx_clustering": 0.1293209195137024,
+    "nx_is_source": -0.13610954582691193,
+    "nx_is_sink": -0.0760224461555481,
+    "nx_reachability": 0.13552998006343842,
+    "nx_depth_from_sources": -0.008265480399131775
+  },
+  "std_model_weights": {
+    "frequency-score": 0.1986660361289978,
+    "claim_index": 0.22114665806293488,
+    "coherent_to_ancestors": 0.18666210770606995,
+    "inference_gap_size": 0.19469842314720154,
+    "has_missing_dependencies": 0.17893657088279724,
+    "has_unnecessary_dependencies": 0.17419375479221344,
+    "problem_relevance": 0.21174216270446777,
+    "uses_problem_data": 0.2749404311180115,
+    "linear_equations": 0.28341272473335266,
+    "quadratic_equations": 0.26907140016555786,
+    "polynomial_algebra": 0.2776850759983063,
+    "rational_expressions": 0.21278272569179535,
+    "exponents_logarithms": 0.19161652028560638,
+    "inequalities": 0.28669455647468567,
+    "sequences_series": 0.2485378235578537,
+    "functions": 0.3446557819843292,
+    "word_problems": 0.2643105685710907,
+    "coordinate_geometry": 0.24882560968399048,
+    "abstract_algebra": 0.09137089550495148,
+    "complex_numbers": 0.2169436514377594,
+    "nx_in_degree": 0.23675379157066345,
+    "nx_out_degree": 0.21427877247333527,
+    "nx_pagerank": 0.18884991109371185,
+    "nx_betweenness": 0.2864418923854828,
+    "nx_closeness": 0.23222379386425018,
+    "nx_clustering": 0.2482898235321045,
+    "nx_is_source": 0.1964978128671646,
+    "nx_is_sink": 0.17352966964244843,
+    "nx_reachability": 0.30420002341270447,
+    "nx_depth_from_sources": 0.11126329749822617
+  },
+  "avg_bias": -0.001589372055605054,
+  "examples": {
+    "type1": {
+      "example_idx": 186,
+      "claim_idx": 8,
+      "subclaim": "Rearranging gives 0 = -4bc + 4c^2 + 4c.",
+      "label": "1",
+      "frequency_score": 0.0,
+      "learned_score_mean": 1.6175309732556342,
+      "learned_score_std": 3.456685384405566,
+      "learned_retained_folds": 9,
+      "hard_retained_folds": 0,
+      "raw_score": 1.6175310246180743,
+      "sigmoid_score": 0.8344543464119707,
+      "bias": -0.001589372055605054,
+      "contributions": [
+        {
+          "feature": "claim_index",
+          "value": 8.0,
+          "weight": 0.07882583141326904,
+          "contribution": 0.6306066513061523
+        },
+        {
+          "feature": "nx_reachability",
+          "value": 3.0,
+          "weight": 0.13552998006343842,
+          "contribution": 0.40658992528915405
+        },
+        {
+          "feature": "nx_in_degree",
+          "value": 2.0,
+          "weight": 0.09084456413984299,
+          "contribution": 0.18168912827968597
+        },
+        {
+          "feature": "quadratic_equations",
+          "value": 1.0,
+          "weight": 0.1403234899044037,
+          "contribution": 0.1403234899044037
+        },
+        {
+          "feature": "nx_out_degree",
+          "value": 1.0,
+          "weight": 0.13279451429843903,
+          "contribution": 0.13279451429843903
+        },
+        {
+          "feature": "nx_betweenness",
+          "value": 0.2181818187236786,
+          "weight": 0.18525312840938568,
+          "contribution": 0.04041886329650879
+        },
+        {
+          "feature": "nx_closeness",
+          "value": 0.30622008442878723,
+          "weight": 0.11416517198085785,
+          "contribution": 0.03495967015624046
+        },
+        {
+          "feature": "problem_relevance",
+          "value": 1.0,
+          "weight": 0.029927581548690796,
+          "contribution": 0.029927581548690796
+        },
+        {
+          "feature": "uses_problem_data",
+          "value": 0.5,
+          "weight": 0.05798240751028061,
+          "contribution": 0.028991203755140305
+        },
+        {
+          "feature": "nx_pagerank",
+          "value": 0.15219582617282867,
+          "weight": -0.1353115439414978,
+          "contribution": -0.020593851804733276
+        },
+        {
+          "feature": "coherent_to_ancestors",
+          "value": 1.0,
+          "weight": 0.013413220643997192,
+          "contribution": 0.013413220643997192
+        },
+        {
+          "feature": "frequency-score",
+          "value": 0.0,
+          "weight": -0.08998380601406097,
+          "contribution": -0.0
+        },
+        {
+          "feature": "inference_gap_size",
+          "value": 0.0,
+          "weight": -0.11233595758676529,
+          "contribution": -0.0
+        },
+        {
+          "feature": "has_missing_dependencies",
+          "value": 0.0,
+          "weight": -0.002497140783816576,
+          "contribution": -0.0
+        },
+        {
+          "feature": "has_unnecessary_dependencies",
+          "value": 0.0,
+          "weight": 0.08328699320554733,
+          "contribution": 0.0
+        },
+        {
+          "feature": "linear_equations",
+          "value": 0.0,
+          "weight": 0.13566623628139496,
+          "contribution": 0.0
+        },
+        {
+          "feature": "polynomial_algebra",
+          "value": 0.0,
+          "weight": 0.10231010615825653,
+          "contribution": 0.0
+        },
+        {
+          "feature": "rational_expressions",
+          "value": 0.0,
+          "weight": 0.06549464166164398,
+          "contribution": 0.0
+        },
+        {
+          "feature": "exponents_logarithms",
+          "value": 0.0,
+          "weight": -0.08231194317340851,
+          "contribution": -0.0
+        },
+        {
+          "feature": "inequalities",
+          "value": 0.0,
+          "weight": 0.16355684399604797,
+          "contribution": 0.0
+        },
+        {
+          "feature": "sequences_series",
+          "value": 0.0,
+          "weight": 0.10156847536563873,
+          "contribution": 0.0
+        },
+        {
+          "feature": "functions",
+          "value": 0.0,
+          "weight": 0.12455332279205322,
+          "contribution": 0.0
+        },
+        {
+          "feature": "word_problems",
+          "value": 0.0,
+          "weight": 0.15480570495128632,
+          "contribution": 0.0
+        },
+        {
+          "feature": "coordinate_geometry",
+          "value": 0.0,
+          "weight": 0.17007353901863098,
+          "contribution": 0.0
+        },
+        {
+          "feature": "abstract_algebra",
+          "value": 0.0,
+          "weight": 0.014296939596533775,
+          "contribution": 0.0
+        },
+        {
+          "feature": "complex_numbers",
+          "value": 0.0,
+          "weight": 0.03374280408024788,
+          "contribution": 0.0
+        },
+        {
+          "feature": "nx_clustering",
+          "value": 0.0,
+          "weight": 0.1293209195137024,
+          "contribution": 0.0
+        },
+        {
+          "feature": "nx_is_source",
+          "value": 0.0,
+          "weight": -0.13610954582691193,
+          "contribution": -0.0
+        },
+        {
+          "feature": "nx_is_sink",
+          "value": 0.0,
+          "weight": -0.0760224461555481,
+          "contribution": -0.0
+        },
+        {
+          "feature": "nx_depth_from_sources",
+          "value": 0.0,
+          "weight": -0.008265480399131775,
+          "contribution": -0.0
+        }
+      ],
+      "problem": "The difference of the roots of the quadratic equation $x^2 + bx + c = 0$ is $|b - 2c|$. If $c \\neq 0$, then find $c$ in terms of $b$.",
+      "solution": "Let the roots be r1, r2. By Vieta, r1 + r2 = -b and r1 r2 = c. Then\n(r1 - r2)^2 = (r1 + r2)^2 - 4r1 r2 = b^2 - 4c.\n\nGiven |r1 - r2| = |b - 2c|, square both sides:\nb^2 - 4c = (b - 2c)^2 = b^2 - 4bc + 4c^2.\n\nRearrange:\n0 = -4bc + 4c^2 + 4c = 4c(c + 1 - b),\n\nso c = 0 or c = b - 1. Since c \u2260 0, c = b - 1.",
+      "n_claims": 12,
+      "avg_learned_set_size": 5.8,
+      "avg_hard_set_size": 0.0,
+      "learned_majority_retained": 5,
+      "hard_majority_retained": 0,
+      "per_claim_retention": {
+        "learned": {
+          "0": 11,
+          "1": 11,
+          "2": 11,
+          "3": 11,
+          "4": 11,
+          "5": 10,
+          "6": 10,
+          "7": 9,
+          "8": 9,
+          "9": 8,
+          "10": 8,
+          "11": 7
+        },
+        "hard": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0,
+          "6": 0,
+          "7": 0,
+          "8": 0,
+          "9": 0,
+          "10": 0,
+          "11": 0
+        }
+      }
+    },
+    "type2": {
+      "example_idx": 190,
+      "claim_idx": 2,
+      "subclaim": "The integer represented by the input is greater than 0.",
+      "label": "0",
+      "frequency_score": 5.0,
+      "learned_score_mean": -0.16330516189336777,
+      "learned_score_std": 1.3794715551894579,
+      "learned_retained_folds": 2,
+      "hard_retained_folds": 20,
+      "raw_score": -0.163305175723508,
+      "sigmoid_score": 0.45926419636059324,
+      "bias": -0.001589372055605054,
+      "contributions": [
+        {
+          "feature": "frequency-score",
+          "value": 5.0,
+          "weight": -0.08998380601406097,
+          "contribution": -0.44991904497146606
+        },
+        {
+          "feature": "claim_index",
+          "value": 2.0,
+          "weight": 0.07882583141326904,
+          "contribution": 0.15765166282653809
+        },
+        {
+          "feature": "word_problems",
+          "value": 1.0,
+          "weight": 0.15480570495128632,
+          "contribution": 0.15480570495128632
+        },
+        {
+          "feature": "nx_is_source",
+          "value": 1.0,
+          "weight": -0.13610954582691193,
+          "contribution": -0.13610954582691193
+        },
+        {
+          "feature": "nx_in_degree",
+          "value": 1.0,
+          "weight": 0.09084456413984299,
+          "contribution": 0.09084456413984299
+        },
+        {
+          "feature": "nx_closeness",
+          "value": 0.2222222238779068,
+          "weight": 0.11416517198085785,
+          "contribution": 0.0253700390458107
+        },
+        {
+          "feature": "nx_pagerank",
+          "value": 0.13134433329105377,
+          "weight": -0.1353115439414978,
+          "contribution": -0.017772404477000237
+        },
+        {
+          "feature": "coherent_to_ancestors",
+          "value": 1.0,
+          "weight": 0.013413220643997192,
+          "contribution": 0.013413220643997192
+        },
+        {
+          "feature": "inference_gap_size",
+          "value": 0.0,
+          "weight": -0.11233595758676529,
+          "contribution": -0.0
+        },
+        {
+          "feature": "has_missing_dependencies",
+          "value": 0.0,
+          "weight": -0.002497140783816576,
+          "contribution": -0.0
+        },
+        {
+          "feature": "has_unnecessary_dependencies",
+          "value": 0.0,
+          "weight": 0.08328699320554733,
+          "contribution": 0.0
+        },
+        {
+          "feature": "problem_relevance",
+          "value": 0.0,
+          "weight": 0.029927581548690796,
+          "contribution": 0.0
+        },
+        {
+          "feature": "uses_problem_data",
+          "value": 0.0,
+          "weight": 0.05798240751028061,
+          "contribution": 0.0
+        },
+        {
+          "feature": "linear_equations",
+          "value": 0.0,
+          "weight": 0.13566623628139496,
+          "contribution": 0.0
+        },
+        {
+          "feature": "quadratic_equations",
+          "value": 0.0,
+          "weight": 0.1403234899044037,
+          "contribution": 0.0
+        },
+        {
+          "feature": "polynomial_algebra",
+          "value": 0.0,
+          "weight": 0.10231010615825653,
+          "contribution": 0.0
+        },
+        {
+          "feature": "rational_expressions",
+          "value": 0.0,
+          "weight": 0.06549464166164398,
+          "contribution": 0.0
+        },
+        {
+          "feature": "exponents_logarithms",
+          "value": 0.0,
+          "weight": -0.08231194317340851,
+          "contribution": -0.0
+        },
+        {
+          "feature": "inequalities",
+          "value": 0.0,
+          "weight": 0.16355684399604797,
+          "contribution": 0.0
+        },
+        {
+          "feature": "sequences_series",
+          "value": 0.0,
+          "weight": 0.10156847536563873,
+          "contribution": 0.0
+        },
+        {
+          "feature": "functions",
+          "value": 0.0,
+          "weight": 0.12455332279205322,
+          "contribution": 0.0
+        },
+        {
+          "feature": "coordinate_geometry",
+          "value": 0.0,
+          "weight": 0.17007353901863098,
+          "contribution": 0.0
+        },
+        {
+          "feature": "abstract_algebra",
+          "value": 0.0,
+          "weight": 0.014296939596533775,
+          "contribution": 0.0
+        },
+        {
+          "feature": "complex_numbers",
+          "value": 0.0,
+          "weight": 0.03374280408024788,
+          "contribution": 0.0
+        },
+        {
+          "feature": "nx_out_degree",
+          "value": 0.0,
+          "weight": 0.13279451429843903,
+          "contribution": 0.0
+        },
+        {
+          "feature": "nx_betweenness",
+          "value": 0.0,
+          "weight": 0.18525312840938568,
+          "contribution": 0.0
+        },
+        {
+          "feature": "nx_clustering",
+          "value": 0.0,
+          "weight": 0.1293209195137024,
+          "contribution": 0.0
+        },
+        {
+          "feature": "nx_is_sink",
+          "value": 0.0,
+          "weight": -0.0760224461555481,
+          "contribution": -0.0
+        },
+        {
+          "feature": "nx_reachability",
+          "value": 0.0,
+          "weight": 0.13552998006343842,
+          "contribution": 0.0
+        },
+        {
+          "feature": "nx_depth_from_sources",
+          "value": 0.0,
+          "weight": -0.008265480399131775,
+          "contribution": -0.0
+        }
+      ],
+      "problem": "A rectangular patio has an area of $180$ square feet and a perimeter of $54$ feet. What is the length of the diagonal (in feet) squared?",
+      "solution": "369",
+      "n_claims": 7,
+      "avg_learned_set_size": 0.7,
+      "avg_hard_set_size": 7.0,
+      "learned_majority_retained": 0,
+      "hard_majority_retained": 7,
+      "per_claim_retention": {
+        "learned": {
+          "0": 4,
+          "1": 2,
+          "2": 2,
+          "3": 2,
+          "4": 2,
+          "5": 1,
+          "6": 1
+        },
+        "hard": {
+          "0": 20,
+          "1": 20,
+          "2": 20,
+          "3": 20,
+          "4": 20,
+          "5": 20,
+          "6": 20
+        }
+      }
+    }
+  }
+}

@@ -1,8 +1,8 @@
 {
-  "timestamp": "2025-11-20T12:22:44.346603",
-  "dataset": "data/finqa_with_rule_features.json",
+  "timestamp": "2025-11-29T22:04:46.571685",
+  "dataset": "data/finqa_with_all_features.json",
   "source": "hyperparameter_optimization",
-  "n_folds": 50,
+  "n_folds": 5,
   "alpha_margin": 0.0,
   "alpha_margin_pct": 0.0,
   "evaluation_method": "cross_validated_on_held_out_sets"

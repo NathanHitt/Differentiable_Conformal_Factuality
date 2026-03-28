@@ -69,6 +69,11 @@ class SearchConfig:
     # Search space (hyperparameters to tune)
     search_space: Dict[str, List[Any]] = field(default_factory=dict)
 
+    # Per-alpha search space overrides (optional)
+    # Keys are alpha values as strings (e.g., "0.01", "0.05")
+    # Values are dicts that override specific keys in search_space for that alpha
+    per_alpha_search_space: Dict[str, Dict[str, List[Any]]] = field(default_factory=dict)
+
     # Training configuration
     training_config: Dict[str, Any] = field(default_factory=dict)
 
@@ -188,15 +193,44 @@ class SearchConfig:
         else:
             return 'dataset'
 
-    def get_n_combinations(self) -> int:
+    def get_search_space_for_alpha(self, alpha: float) -> Dict[str, List[Any]]:
+        """
+        Get the search space for a specific alpha, merging per-alpha overrides.
+
+        Args:
+            alpha: The alpha value
+
+        Returns:
+            Search space dict with per-alpha overrides applied
+        """
+        # Start with base search space
+        space = dict(self.search_space)
+
+        # Apply per-alpha overrides if they exist
+        alpha_key = str(alpha)
+        if alpha_key in self.per_alpha_search_space:
+            for key, values in self.per_alpha_search_space[alpha_key].items():
+                space[key] = values
+
+        return space
+
+    def get_n_combinations(self, alpha: float = None) -> int:
         """
         Calculate total number of hyperparameter combinations.
+
+        Args:
+            alpha: Optional alpha to get combinations for (uses per-alpha space if available)
 
         Returns:
             Number of combinations to test per alpha
         """
+        if alpha is not None:
+            space = self.get_search_space_for_alpha(alpha)
+        else:
+            space = self.search_space
+
         n = 1
-        for values in self.search_space.values():
+        for values in space.values():
             n *= len(values)
         return n
 
@@ -230,8 +264,8 @@ class SearchConfig:
             "=" * 80,
             f"Dataset: {self.dataset_path}",
             f"Alpha levels: {self.alphas}",
-            f"Hyperparameter combinations per alpha: {self.get_n_combinations()}",
-            f"Total trials: {len(self.alphas) * self.get_n_combinations() * self.n_folds}",
+            f"Hyperparameter combinations per alpha: {self.get_n_combinations()} (base)",
+            f"Total trials: {sum(self.get_n_combinations(a) for a in self.alphas) * self.n_folds}",
             "",
             "Base Hyperparameters (fixed):",
         ]
@@ -239,9 +273,17 @@ class SearchConfig:
         for key, value in self.base_hyperparams.items():
             lines.append(f"  {key}: {value}")
 
-        lines.append("\nSearch Space:")
+        lines.append("\nSearch Space (base):")
         for key, values in self.search_space.items():
             lines.append(f"  {key}: {values} ({len(values)} values)")
+
+        if self.per_alpha_search_space:
+            lines.append("\nPer-Alpha Overrides:")
+            for alpha_key, overrides in self.per_alpha_search_space.items():
+                n_combos = self.get_n_combinations(float(alpha_key))
+                lines.append(f"  α={alpha_key} ({n_combos} combos):")
+                for key, values in overrides.items():
+                    lines.append(f"    {key}: {values}")
 
         lines.append(f"\nTraining Configuration:")
         for key, value in self.training_config.items():

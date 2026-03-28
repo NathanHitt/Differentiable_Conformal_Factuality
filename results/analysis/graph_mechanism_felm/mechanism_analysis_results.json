@@ -1,0 +1,22 @@
+{
+  "0.05": {
+    "dcf_wins": 9,
+    "baseline_wins": 7,
+    "both_valid": 683,
+    "both_invalid": 11,
+    "dcf_coverage": 0.9746478873239437,
+    "base_coverage": 0.971830985915493,
+    "dcf_retention_both_valid": 0.568081991215227,
+    "base_retention_both_valid": 0.7525622254758418
+  },
+  "0.1": {
+    "dcf_wins": 9,
+    "baseline_wins": 19,
+    "both_valid": 648,
+    "both_invalid": 34,
+    "dcf_coverage": 0.9253521126760563,
+    "base_coverage": 0.9394366197183098,
+    "dcf_retention_both_valid": 1.6589506172839505,
+    "base_retention_both_valid": 1.808641975308642
+  }
+}
