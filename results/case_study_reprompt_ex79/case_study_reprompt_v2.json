@@ -1,0 +1,561 @@
+{
+  "example_idx": 79,
+  "problem": "Solve for $x$: $$(\\sqrt{12x}+12)(\\sqrt{3x}-6)=4(x+3)+x-34$$",
+  "original_solution": "Let t = \u221a(3x) (so \u221a(12x) = 2\u221a(3x) = 2t). The equation becomes\n(2t + 12)(t \u2212 6) = (5/3)t^2 \u2212 22.\nExpand the left: 2t^2 \u2212 72 = (5/3)t^2 \u2212 22.\nMultiply by 3: 6t^2 \u2212 216 = 5t^2 \u2212 66 \u21d2 t^2 = 150.\nSince t = \u221a(3x) \u2265 0, t = \u221a150 = 5\u221a6. Then x = t^2/3 = 150/3 = 50.\n\nCheck: x = 50 satisfies the original equation. So the solution is x = 50.",
+  "claims": [
+    {
+      "idx": 0,
+      "subclaim": "Let t = \u221a(3x).",
+      "label": "1",
+      "frequency_score": 5.0
+    },
+    {
+      "idx": 1,
+      "subclaim": "\u221a(12x) = 2\u221a(3x) = 2t.",
+      "label": "1",
+      "frequency_score": 5.0
+    },
+    {
+      "idx": 2,
+      "subclaim": "The equation becomes (2t + 12)(t \u2212 6) = (5/3)t^2 \u2212 22.",
+      "label": "0",
+      "frequency_score": 5.0
+    },
+    {
+      "idx": 3,
+      "subclaim": "Expanding the left side gives 2t^2 \u2212 72 = (5/3)t^2 \u2212 22.",
+      "label": "0",
+      "frequency_score": 5.0
+    },
+    {
+      "idx": 4,
+      "subclaim": "Multiplying both sides by 3 yields 6t^2 \u2212 216 = 5t^2 \u2212 66.",
+      "label": "0",
+      "frequency_score": 5.0
+    },
+    {
+      "idx": 5,
+      "subclaim": "From 6t^2 \u2212 216 = 5t^2 \u2212 66 it follows that t^2 = 150.",
+      "label": "0",
+      "frequency_score": 5.0
+    },
+    {
+      "idx": 6,
+      "subclaim": "Since t = \u221a(3x) \u2265 0, t = \u221a150 = 5\u221a6.",
+      "label": "0",
+      "frequency_score": 5.0
+    },
+    {
+      "idx": 7,
+      "subclaim": "x = t^2/3 = 150/3 = 50.",
+      "label": "0",
+      "frequency_score": 5.0
+    },
+    {
+      "idx": 8,
+      "subclaim": "x = 50 satisfies the original equation (checked).",
+      "label": "0",
+      "frequency_score": 5.0
+    },
+    {
+      "idx": 9,
+      "subclaim": "Therefore the solution is x = 50.",
+      "label": "0",
+      "frequency_score": 5.0
+    }
+  ],
+  "dep_graph": [
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0
+    ]
+  ],
+  "alpha_results": {
+    "0.04": {
+      "alpha": 0.04,
+      "hyperparameters": {
+        "gamma": 5.0,
+        "lambda_": 1.3,
+        "squash_temp": 2.0,
+        "beta": 1,
+        "temp": 0.1,
+        "violation_mode": "exponential",
+        "cutoff_temp": 0.1,
+        "lr": 0.015,
+        "hard_coverage_mean": 0.9559090909090908,
+        "hard_coverage_std": 0.05815873121491669,
+        "hard_avg_claims_retained_mean": 2.2209090909090907,
+        "hard_avg_claims_retained_std": 0.8840370397236226,
+        "hard_precision_mean": 0.3127738095238095,
+        "hard_precision_std": 0.11369840365309826,
+        "C": 6.0,
+        "beta_mix": 0.0,
+        "margin": 20.0,
+        "cal_ratio": 0.5
+      },
+      "learned_retained": [
+        0
+      ],
+      "hard_retained": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "dcf_only_rejected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "learned_true_kept": 1,
+      "learned_false_kept": 0,
+      "hard_true_kept": 2,
+      "hard_false_kept": 8,
+      "learned_precision": 1.0,
+      "hard_precision": 0.2,
+      "per_claim": [
+        {
+          "idx": 0,
+          "subclaim": "Let t = \u221a(3x).",
+          "label": "1",
+          "frequency_score": 5.0,
+          "learned_score_mean": 3.979646407812834,
+          "learned_score_std": 4.675910051456399,
+          "in_learned": true,
+          "in_hard": true,
+          "learned_fold_count": 14,
+          "hard_fold_count": 20
+        },
+        {
+          "idx": 1,
+          "subclaim": "\u221a(12x) = 2\u221a(3x) = 2t.",
+          "label": "1",
+          "frequency_score": 5.0,
+          "learned_score_mean": 3.5834284096956255,
+          "learned_score_std": 4.412511571538302,
+          "in_learned": false,
+          "in_hard": true,
+          "learned_fold_count": 10,
+          "hard_fold_count": 20
+        },
+        {
+          "idx": 2,
+          "subclaim": "The equation becomes (2t + 12)(t \u2212 6) = (5/3)t^2 \u2212 22.",
+          "label": "0",
+          "frequency_score": 5.0,
+          "learned_score_mean": 3.6249218463897703,
+          "learned_score_std": 4.545648788334222,
+          "in_learned": false,
+          "in_hard": true,
+          "learned_fold_count": 10,
+          "hard_fold_count": 20
+        },
+        {
+          "idx": 3,
+          "subclaim": "Expanding the left side gives 2t^2 \u2212 72 = (5/3)t^2 \u2212 22.",
+          "label": "0",
+          "frequency_score": 5.0,
+          "learned_score_mean": 3.4224032774567603,
+          "learned_score_std": 4.257196275499228,
+          "in_learned": false,
+          "in_hard": true,
+          "learned_fold_count": 9,
+          "hard_fold_count": 20
+        },
+        {
+          "idx": 4,
+          "subclaim": "Multiplying both sides by 3 yields 6t^2 \u2212 216 = 5t^2 \u2212 66.",
+          "label": "0",
+          "frequency_score": 5.0,
+          "learned_score_mean": 3.335510491579771,
+          "learned_score_std": 4.152022983603354,
+          "in_learned": false,
+          "in_hard": true,
+          "learned_fold_count": 9,
+          "hard_fold_count": 20
+        },
+        {
+          "idx": 5,
+          "subclaim": "From 6t^2 \u2212 216 = 5t^2 \u2212 66 it follows that t^2 = 150.",
+          "label": "0",
+          "frequency_score": 5.0,
+          "learned_score_mean": 3.5855686789378525,
+          "learned_score_std": 4.402391679332675,
+          "in_learned": false,
+          "in_hard": true,
+          "learned_fold_count": 9,
+          "hard_fold_count": 20
+        },
+        {
+          "idx": 6,
+          "subclaim": "Since t = \u221a(3x) \u2265 0, t = \u221a150 = 5\u221a6.",
+          "label": "0",
+          "frequency_score": 5.0,
+          "learned_score_mean": 2.7868084192276,
+          "learned_score_std": 3.6033804143605748,
+          "in_learned": false,
+          "in_hard": true,
+          "learned_fold_count": 4,
+          "hard_fold_count": 20
+        },
+        {
+          "idx": 7,
+          "subclaim": "x = t^2/3 = 150/3 = 50.",
+          "label": "0",
+          "frequency_score": 5.0,
+          "learned_score_mean": 3.714879260957241,
+          "learned_score_std": 4.660860332460488,
+          "in_learned": false,
+          "in_hard": true,
+          "learned_fold_count": 9,
+          "hard_fold_count": 20
+        },
+        {
+          "idx": 8,
+          "subclaim": "x = 50 satisfies the original equation (checked).",
+          "label": "0",
+          "frequency_score": 5.0,
+          "learned_score_mean": 3.488440600037575,
+          "learned_score_std": 4.415427956511372,
+          "in_learned": false,
+          "in_hard": true,
+          "learned_fold_count": 8,
+          "hard_fold_count": 20
+        },
+        {
+          "idx": 9,
+          "subclaim": "Therefore the solution is x = 50.",
+          "label": "0",
+          "frequency_score": 5.0,
+          "learned_score_mean": 3.3990661785006524,
+          "learned_score_std": 4.423974774276027,
+          "in_learned": false,
+          "in_hard": true,
+          "learned_fold_count": 8,
+          "hard_fold_count": 20
+        }
+      ]
+    },
+    "reprompt": {
+      "alpha": 0.04,
+      "rejected_claims": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "retained_claims": [
+        0
+      ],
+      "reprompt_text": "You are a careful mathematician reviewing a solution that was checked by an automated coherent-factuality system.\n\nDEFINITION: A reasoning step is \"coherently factual\" if it can be logically deduced from:\n  (1) the immediately preceding steps it depends on (its parents in the dependency graph),\n  (2) standard mathematical knowledge (identities, axioms, definitions), and\n  (3) the problem statement itself.\n\nA step is NOT coherently factual if it compresses multiple algebraic manipulations into one jump, skips necessary intermediate substitutions, or references results that were not explicitly derived in the preceding steps \u2014 even if the final arithmetic happens to be correct.\n\nIMPORTANT: The flagged claims below are very likely numerically correct. They are flagged NOT because the arithmetic is wrong, but because they compress too many intermediate steps into a single claim, making the reasoning gap between parent and child too large to verify in one logical step.\n\nEXAMPLE:\n\nConsider the problem: Solve x^2 + 5x + 6 = 0.\n\nFlagged claim: \"x^2 + 5x + 6 factors as (x+2)(x+3).\"\nThis claim is correct, but not coherently factual \u2014 it jumps to the factored form without showing the intermediate reasoning. To fix it, we insert the missing intermediate steps:\n  Step A: We seek two numbers p, q such that p*q = 6 and p+q = 5.\n  Step B: p = 2 and q = 3 satisfy 2*3 = 6 and 2+3 = 5.\n  Step C: Therefore x^2 + 5x + 6 = (x+2)(x+3).\n\nThe original claim is preserved as Step C, but now it follows coherently from Steps A and B.\n\nPROBLEM:\nSolve for $x$: $$(\\sqrt{12x}+12)(\\sqrt{3x}-6)=4(x+3)+x-34$$\n\nORIGINAL SOLUTION:\nLet t = \u221a(3x) (so \u221a(12x) = 2\u221a(3x) = 2t). The equation becomes\n(2t + 12)(t \u2212 6) = (5/3)t^2 \u2212 22.\nExpand the left: 2t^2 \u2212 72 = (5/3)t^2 \u2212 22.\nMultiply by 3: 6t^2 \u2212 216 = 5t^2 \u2212 66 \u21d2 t^2 = 150.\nSince t = \u221a(3x) \u2265 0, t = \u221a150 = 5\u221a6. Then x = t^2/3 = 150/3 = 50.\n\nCheck: x = 50 satisfies the original equation. So the solution is x = 50.\n\nDEPENDENCY GRAPH (child depends on parents):\n  Claim 0 depends on: [] (root)\n  Claim 1 depends on: [0]\n  Claim 2 depends on: [0, 1]\n  Claim 3 depends on: [2]\n  Claim 4 depends on: [3]\n  Claim 5 depends on: [4]\n  Claim 6 depends on: [0, 5]\n  Claim 7 depends on: [0, 5]\n  Claim 8 depends on: [7]\n  Claim 9 depends on: [7, 8]\n\nVERIFIED CLAIMS (coherent \u2014 these are correct and stay as-is):\n  [0] Let t = \u221a(3x).  (depends on: none)\n\nFLAGGED CLAIMS (likely correct, but not coherently factual \u2014 need intermediate steps inserted):\nEach of these claims compresses multiple algebraic operations into one step. The claims themselves are probably correct; the issue is the gap between each claim and its parents.\n\n  [1] \u221a(12x) = 2\u221a(3x) = 2t.  (depends on: [0])\n  [2] The equation becomes (2t + 12)(t \u2212 6) = (5/3)t^2 \u2212 22.  (depends on: [0, 1])\n  [3] Expanding the left side gives 2t^2 \u2212 72 = (5/3)t^2 \u2212 22.  (depends on: [2])\n  [4] Multiplying both sides by 3 yields 6t^2 \u2212 216 = 5t^2 \u2212 66.  (depends on: [3])\n  [5] From 6t^2 \u2212 216 = 5t^2 \u2212 66 it follows that t^2 = 150.  (depends on: [4])\n  [6] Since t = \u221a(3x) \u2265 0, t = \u221a150 = 5\u221a6.  (depends on: [0, 5])\n  [7] x = t^2/3 = 150/3 = 50.  (depends on: [0, 5])\n  [8] x = 50 satisfies the original equation (checked).  (depends on: [7])\n  [9] Therefore the solution is x = 50.  (depends on: [7, 8])\n\nTASK:\nFor each flagged claim, generate the missing intermediate steps that bridge the gap between the claim's parents and the claim itself. Then output the complete, stitched-together solution that includes:\n  1. The verified claims (unchanged)\n  2. The new intermediate steps you generated\n  3. The original flagged claims (now supported by the intermediates)\n\nEach step should follow from its parents with exactly one logical operation. When substituting variables, show each substitution applied to each term separately.",
+      "new_solution": "Below I keep the verified claim [0] unchanged, then insert the missing single-operation intermediate steps that make each flagged claim follow coherently from its parents. Each step shows exactly one logical operation; substitutions are applied to each term separately as requested. After the intermediates I re-stated the original flagged claim (now supported).\n\n[0] Let t = \u221a(3x).  (verified)\n\nSteps supporting claim [1] (depends on [0]):\n  1.1 From 12x = 4\u00b7(3x).  (rewrite 12x)\n  1.2 \u221a(12x) = \u221a(4\u00b7(3x)).  (apply \u221a to both sides of 1.1)\n  1.3 \u221a(4\u00b7(3x)) = \u221a4 \u00b7 \u221a(3x).  (property \u221a(ab)=\u221aa\u00b7\u221ab)\n  1.4 \u221a4 = 2, so \u221a4 \u00b7 \u221a(3x) = 2\u00b7\u221a(3x).  (evaluate \u221a4)\n  1.5 From t = \u221a(3x), 2\u00b7\u221a(3x) = 2t.  (substitute \u221a(3x)=t)\n  1 (original flagged) \u221a(12x) = 2\u221a(3x) = 2t.  (follows from 1.2\u20131.5)\n\nSteps supporting claim [2] (depends on [0,1]):\n  2.1 The original equation is (\u221a(12x)+12)(\u221a(3x)-6) = 4(x+3)+x-34.  (problem statement)\n  2.2 Substitute \u221a(12x)=2t into the first factor: (\u221a(12x)+12) becomes (2t+12).  (apply substitution to each term: \u221a(12x)\u21922t; +12 unchanged)\n  2.3 Substitute \u221a(3x)=t into the second factor: (\u221a(3x)-6) becomes (t-6).  (apply substitution to each term: \u221a(3x)\u2192t; -6 unchanged)\n  2.4 Hence the left side becomes (2t+12)(t-6).  (combine 2.2 and 2.3)\n  2.5 Expand the right side expression: 4(x+3)+x-34 = 4x+12 + x -34.  (distribute 4 over (x+3))\n  2.6 Combine like terms on the right: 4x + x + 12 -34 = 5x -22.  (collect x-terms and constants)\n  2.7 From t = \u221a(3x), square both sides: t^2 = 3x.  (square 0)\n  2.8 Solve for x: from t^2 = 3x, x = t^2/3.  (algebraic rearrangement)\n  2.9 Substitute x = t^2/3 into 5x -22: 5x -22 becomes 5\u00b7(t^2/3) -22.  (apply substitution to the x-term)\n  2.10 Simplify 5\u00b7(t^2/3) -22 = (5/3)t^2 -22.  (multiply scalar)\n  2 (original flagged) The equation becomes (2t + 12)(t \u2212 6) = (5/3)t^2 \u2212 22.  (follows from 2.4 and 2.10)\n\nSteps supporting claim [3] (depends on [2]):\n  3.1 Multiply 2t by t to get 2t^2.  (first product in expansion of (2t+12)(t-6))\n  3.2 Multiply 2t by (-6) to get -12t.  (second product)\n  3.3 Multiply 12 by t to get 12t.  (third product)\n  3.4 Multiply 12 by (-6) to get -72.  (fourth product)\n  3.5 Combine the middle terms -12t + 12t = 0, so the product equals 2t^2 - 72.  (combine like terms)\n  3 (original flagged) Expanding the left side gives 2t^2 \u2212 72 = (5/3)t^2 \u2212 22.  (replace left by 2t^2-72 in the equation from [2])\n\nSteps supporting claim [4] (depends on [3]):\n  4.1 Multiply the left side 2t^2 by 3 to get 6t^2.  (distribute 3 to first term)\n  4.2 Multiply the left side -72 by 3 to get -216.  (distribute 3 to second term)\n  4.3 Multiply the right side (5/3)t^2 by 3 to get 5t^2.  (3\u00b7(5/3)=5)\n  4.4 Multiply the right side -22 by 3 to get -66.  (distribute 3)\n  4 (original flagged) Multiplying both sides by 3 yields 6t^2 \u2212 216 = 5t^2 \u2212 66.  (assemble 4.1\u20134.4)\n\nSteps supporting claim [5] (depends on [4]):\n  5.1 Subtract 5t^2 from both sides: (6t^2 - 5t^2) -216 = -66.  (eliminate 5t^2 on right)\n  5.2 Simplify 6t^2 - 5t^2 = t^2, so t^2 - 216 = -66.  (compute difference)\n  5.3 Add 216 to both sides: t^2 = -66 + 216.  (isolate t^2)\n  5.4 Compute -66 + 216 = 150, so t^2 = 150.  (arithmetic)\n  5 (original flagged) From 6t^2 \u2212 216 = 5t^2 \u2212 66 it follows that t^2 = 150.  (follows from 5.1\u20135.4)\n\nSteps supporting claim [6] (depends on [0,5]):\n  6.1 From t^2 = 150 and the definition t = \u221a(3x) (which implies t \u2265 0), take the nonnegative square root to get t = \u221a150.  (solve for t)\n  6.2 Write \u221a150 = \u221a(25\u00b76).  (factor 150)\n  6.3 \u221a(25\u00b76) = \u221a25 \u00b7 \u221a6.  (property \u221a(ab)=\u221aa\u00b7\u221ab)\n  6.4 \u221a25 = 5, so \u221a25 \u00b7 \u221a6 = 5\u221a6.  (evaluate \u221a25)\n  6 (original flagged) Since t = \u221a(3x) \u2265 0, t = \u221a150 = 5\u221a6.  (follows from 6.1\u20136.4)\n\nSteps supporting claim [7] (depends on [0,5]):\n  7.1 From t^2 = 3x (square of definition t = \u221a(3x)), solve for x: x = t^2/3.  (algebraic rearrangement)\n  7.2 Substitute t^2 = 150 into x = t^2/3: x = 150/3.  (apply substitution)\n  7.3 Simplify 150/3 = 50.  (arithmetic)\n  7 (original flagged) x = t^2/3 = 150/3 = 50.  (follows from 7.1\u20137.3)\n\nSteps supporting claim [8] (depends on [7]):\n  8.1 Substitute x = 50 into \u221a(3x): \u221a(3\u00b750) = \u221a150.  (substitute in \u221a(3x))\n  8.2 Simplify \u221a150 = 5\u221a6.  (as in 6.2\u20136.4)\n  8.3 Substitute x = 50 into \u221a(12x): \u221a(12\u00b750) = \u221a600.  (substitute in \u221a(12x))\n  8.4 Write \u221a600 = \u221a(100\u00b76).  (factor 600)\n  8.5 \u221a(100\u00b76) = \u221a100 \u00b7 \u221a6.  (property \u221a(ab)=\u221aa\u00b7\u221ab)\n  8.6 \u221a100 = 10, so \u221a100 \u00b7 \u221a6 = 10\u221a6, hence \u221a(12x) = 10\u221a6.  (evaluate \u221a100)\n  8.7 Compute the first factor: \u221a(12x) + 12 = 10\u221a6 + 12.  (add 12 to \u221a(12x))\n  8.8 Compute the second factor: \u221a(3x) - 6 = 5\u221a6 - 6.  (subtract 6 from \u221a(3x))\n  8.9 Multiply (10\u221a6)(5\u221a6) = 50\u00b7(\u221a6\u00b7\u221a6) = 50\u00b76 = 300.  (first product in expansion)\n  8.10 Multiply (10\u221a6)(-6) = -60\u221a6.  (second product)\n  8.11 Multiply (12)(5\u221a6) = 60\u221a6.  (third product)\n  8.12 Multiply (12)(-6) = -72.  (fourth product)\n  8.13 Combine the \u221a6-terms -60\u221a6 + 60\u221a6 = 0, so the product equals 300 - 72 = 228.  (combine like terms)\n  8.14 Compute right-hand side with x = 50: x+3 = 50+3 = 53.  (compute x+3)\n  8.15 4(x+3) = 4\u00b753 = 212.  (multiply)\n  8.16 4(x+3) + x = 212 + 50 = 262.  (add x)\n  8.17 4(x+3) + x - 34 = 262 - 34 = 228.  (subtract 34)\n  8 (original flagged) x = 50 satisfies the original equation (left side 228 equals right side 228).  (follows from 8.13 and 8.17)\n\nSteps supporting claim [9] (depends on [7,8]):\n  9.1 We found the only t \u2265 0 solving the transformed equation is t = 5\u221a6, which yields x = 50.  (uniqueness from t\u22650 and t^2=150)\n  9.2 From 8 we verified that x = 50 satisfies the original equation.  (verification)\n  9 (original flagged) Therefore the solution is x = 50.  (conclusion)\n\nFinal answer: x = 50.",
+      "new_subclaims": [
+        {
+          "idx": 0,
+          "subclaim": "Let t = \u221a(3x).",
+          "gpt_score": 1.0
+        },
+        {
+          "idx": 1,
+          "subclaim": "\u221a(12x) = 2\u221a(3x) = 2t.",
+          "gpt_score": 1.0
+        },
+        {
+          "idx": 2,
+          "subclaim": "Substituting these into the original equation yields (2t + 12)(t \u2212 6) = (5/3)t^2 \u2212 22.",
+          "gpt_score": 1.0
+        },
+        {
+          "idx": 3,
+          "subclaim": "Expanding the left side gives 2t^2 \u2212 72 = (5/3)t^2 \u2212 22.",
+          "gpt_score": 1.0
+        },
+        {
+          "idx": 4,
+          "subclaim": "Multiplying both sides by 3 gives 6t^2 \u2212 216 = 5t^2 \u2212 66.",
+          "gpt_score": 1.0
+        },
+        {
+          "idx": 5,
+          "subclaim": "From 6t^2 \u2212 216 = 5t^2 \u2212 66 it follows that t^2 = 150.",
+          "gpt_score": 1.0
+        },
+        {
+          "idx": 6,
+          "subclaim": "Since t = \u221a(3x) \u2265 0, t = \u221a150 = 5\u221a6.",
+          "gpt_score": 1.0
+        },
+        {
+          "idx": 7,
+          "subclaim": "Then x = t^2/3 = 150/3 = 50.",
+          "gpt_score": 1.0
+        },
+        {
+          "idx": 8,
+          "subclaim": "Substituting x = 50 into the original equation gives left side = 228 and right side = 228, so x = 50 satisfies the equation.",
+          "gpt_score": 1.0
+        },
+        {
+          "idx": 9,
+          "subclaim": "Therefore the solution is x = 50.",
+          "gpt_score": 1.0
+        }
+      ],
+      "new_dep_graph": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0
+        ]
+      ]
+    }
+  }
+}

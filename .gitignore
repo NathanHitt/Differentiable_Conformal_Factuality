@@ -1,11 +1,45 @@
-papers/
+# Secrets
+.env
+.env.*
+!.env.example
+
+# OS
+.DS_Store
+
+# Python
 __pycache__/
 *.pyc
-notebooks/best_scorer.pt.env
 
-# Large data files (exceed GitHub 100MB limit)
-data/felm_no_writing.json
-data/felm_annotated_with_nx_features.json
-data/felm_remaining.json
-data/felm_no_writing_with_nx_features.json
-data/felm_annotated.json
+# IDE
+.vscode/
+.idea/
+
+# Internal / not for public release
+papers/
+notebooks/
+saved_models/
+test_output/
+submission_package/
+submission_package.zip
+dcf_supplementary.zip
+reviewer_evidence/
+MATH_annotation_workbook.xlsx
+MATH_new_annotation_workbook.xlsx
+slides.tex
+slides.txt
+felm_tex_additions.tex
+case_study_retain.tex
+diff_conformal.tex
+PLOTTING_GUIDE.md
+test_kfold_cv.py
+requirements-frozen.txt
+prompts/FINQA Conformal Data Annotations.xlsx
+
+# Docs - exclude all except selected guides
+docs/*
+!docs/OPTIMIZATION_GUIDE.md
+!docs/PER_ALPHA_HYPERPARAMS_GUIDE.md
+
+# Data - only include MATH_open_subclaims_with_scores_and_semantic_eval.json
+data/*
+!data/MATH_open_subclaims_with_scores_and_semantic_eval.json

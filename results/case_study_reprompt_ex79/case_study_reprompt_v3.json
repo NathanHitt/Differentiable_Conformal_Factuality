@@ -1,0 +1,619 @@
+{
+  "example_idx": 79,
+  "problem": "Solve for $x$: $$(\\sqrt{12x}+12)(\\sqrt{3x}-6)=4(x+3)+x-34$$",
+  "original_solution": "Let t = \u221a(3x) (so \u221a(12x) = 2\u221a(3x) = 2t). The equation becomes\n(2t + 12)(t \u2212 6) = (5/3)t^2 \u2212 22.\nExpand the left: 2t^2 \u2212 72 = (5/3)t^2 \u2212 22.\nMultiply by 3: 6t^2 \u2212 216 = 5t^2 \u2212 66 \u21d2 t^2 = 150.\nSince t = \u221a(3x) \u2265 0, t = \u221a150 = 5\u221a6. Then x = t^2/3 = 150/3 = 50.\n\nCheck: x = 50 satisfies the original equation. So the solution is x = 50.",
+  "claims": [
+    {
+      "idx": 0,
+      "subclaim": "Let t = \u221a(3x).",
+      "label": "1",
+      "frequency_score": 5.0
+    },
+    {
+      "idx": 1,
+      "subclaim": "\u221a(12x) = 2\u221a(3x) = 2t.",
+      "label": "1",
+      "frequency_score": 5.0
+    },
+    {
+      "idx": 2,
+      "subclaim": "The equation becomes (2t + 12)(t \u2212 6) = (5/3)t^2 \u2212 22.",
+      "label": "0",
+      "frequency_score": 5.0
+    },
+    {
+      "idx": 3,
+      "subclaim": "Expanding the left side gives 2t^2 \u2212 72 = (5/3)t^2 \u2212 22.",
+      "label": "0",
+      "frequency_score": 5.0
+    },
+    {
+      "idx": 4,
+      "subclaim": "Multiplying both sides by 3 yields 6t^2 \u2212 216 = 5t^2 \u2212 66.",
+      "label": "0",
+      "frequency_score": 5.0
+    },
+    {
+      "idx": 5,
+      "subclaim": "From 6t^2 \u2212 216 = 5t^2 \u2212 66 it follows that t^2 = 150.",
+      "label": "0",
+      "frequency_score": 5.0
+    },
+    {
+      "idx": 6,
+      "subclaim": "Since t = \u221a(3x) \u2265 0, t = \u221a150 = 5\u221a6.",
+      "label": "0",
+      "frequency_score": 5.0
+    },
+    {
+      "idx": 7,
+      "subclaim": "x = t^2/3 = 150/3 = 50.",
+      "label": "0",
+      "frequency_score": 5.0
+    },
+    {
+      "idx": 8,
+      "subclaim": "x = 50 satisfies the original equation (checked).",
+      "label": "0",
+      "frequency_score": 5.0
+    },
+    {
+      "idx": 9,
+      "subclaim": "Therefore the solution is x = 50.",
+      "label": "0",
+      "frequency_score": 5.0
+    }
+  ],
+  "dep_graph": [
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0
+    ]
+  ],
+  "alpha_results": {
+    "0.04": {
+      "alpha": 0.04,
+      "hyperparameters": {
+        "gamma": 5.0,
+        "lambda_": 1.3,
+        "squash_temp": 2.0,
+        "beta": 1,
+        "temp": 0.1,
+        "violation_mode": "exponential",
+        "cutoff_temp": 0.1,
+        "lr": 0.015,
+        "hard_coverage_mean": 0.9559090909090908,
+        "hard_coverage_std": 0.05815873121491669,
+        "hard_avg_claims_retained_mean": 2.2209090909090907,
+        "hard_avg_claims_retained_std": 0.8840370397236226,
+        "hard_precision_mean": 0.3127738095238095,
+        "hard_precision_std": 0.11369840365309826,
+        "C": 6.0,
+        "beta_mix": 0.0,
+        "margin": 20.0,
+        "cal_ratio": 0.5
+      },
+      "learned_retained": [
+        0
+      ],
+      "hard_retained": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "dcf_only_rejected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "learned_true_kept": 1,
+      "learned_false_kept": 0,
+      "hard_true_kept": 2,
+      "hard_false_kept": 8,
+      "learned_precision": 1.0,
+      "hard_precision": 0.2,
+      "per_claim": [
+        {
+          "idx": 0,
+          "subclaim": "Let t = \u221a(3x).",
+          "label": "1",
+          "frequency_score": 5.0,
+          "learned_score_mean": 1.75531704723835,
+          "learned_score_std": 3.8817319536411348,
+          "in_learned": true,
+          "in_hard": true,
+          "learned_fold_count": 11,
+          "hard_fold_count": 20
+        },
+        {
+          "idx": 1,
+          "subclaim": "\u221a(12x) = 2\u221a(3x) = 2t.",
+          "label": "1",
+          "frequency_score": 5.0,
+          "learned_score_mean": 1.6926510392688214,
+          "learned_score_std": 3.514863802684939,
+          "in_learned": false,
+          "in_hard": true,
+          "learned_fold_count": 10,
+          "hard_fold_count": 20
+        },
+        {
+          "idx": 2,
+          "subclaim": "The equation becomes (2t + 12)(t \u2212 6) = (5/3)t^2 \u2212 22.",
+          "label": "0",
+          "frequency_score": 5.0,
+          "learned_score_mean": 1.7506382204592228,
+          "learned_score_std": 3.6361348778190554,
+          "in_learned": false,
+          "in_hard": true,
+          "learned_fold_count": 9,
+          "hard_fold_count": 20
+        },
+        {
+          "idx": 3,
+          "subclaim": "Expanding the left side gives 2t^2 \u2212 72 = (5/3)t^2 \u2212 22.",
+          "label": "0",
+          "frequency_score": 5.0,
+          "learned_score_mean": 1.6213108487427235,
+          "learned_score_std": 3.42384456947514,
+          "in_learned": false,
+          "in_hard": true,
+          "learned_fold_count": 6,
+          "hard_fold_count": 20
+        },
+        {
+          "idx": 4,
+          "subclaim": "Multiplying both sides by 3 yields 6t^2 \u2212 216 = 5t^2 \u2212 66.",
+          "label": "0",
+          "frequency_score": 5.0,
+          "learned_score_mean": 1.591492234915495,
+          "learned_score_std": 3.3272851047354033,
+          "in_learned": false,
+          "in_hard": true,
+          "learned_fold_count": 4,
+          "hard_fold_count": 20
+        },
+        {
+          "idx": 5,
+          "subclaim": "From 6t^2 \u2212 216 = 5t^2 \u2212 66 it follows that t^2 = 150.",
+          "label": "0",
+          "frequency_score": 5.0,
+          "learned_score_mean": 1.6855741707608103,
+          "learned_score_std": 3.5830639882592723,
+          "in_learned": false,
+          "in_hard": true,
+          "learned_fold_count": 3,
+          "hard_fold_count": 20
+        },
+        {
+          "idx": 6,
+          "subclaim": "Since t = \u221a(3x) \u2265 0, t = \u221a150 = 5\u221a6.",
+          "label": "0",
+          "frequency_score": 5.0,
+          "learned_score_mean": 1.4013905920088292,
+          "learned_score_std": 2.9162445171264473,
+          "in_learned": false,
+          "in_hard": true,
+          "learned_fold_count": 1,
+          "hard_fold_count": 20
+        },
+        {
+          "idx": 7,
+          "subclaim": "x = t^2/3 = 150/3 = 50.",
+          "label": "0",
+          "frequency_score": 5.0,
+          "learned_score_mean": 1.803811192139983,
+          "learned_score_std": 3.7729970354391904,
+          "in_learned": false,
+          "in_hard": true,
+          "learned_fold_count": 3,
+          "hard_fold_count": 20
+        },
+        {
+          "idx": 8,
+          "subclaim": "x = 50 satisfies the original equation (checked).",
+          "label": "0",
+          "frequency_score": 5.0,
+          "learned_score_mean": 1.711732205748558,
+          "learned_score_std": 3.506262982206027,
+          "in_learned": false,
+          "in_hard": true,
+          "learned_fold_count": 3,
+          "hard_fold_count": 20
+        },
+        {
+          "idx": 9,
+          "subclaim": "Therefore the solution is x = 50.",
+          "label": "0",
+          "frequency_score": 5.0,
+          "learned_score_mean": 1.7399908486753701,
+          "learned_score_std": 3.513087716362921,
+          "in_learned": false,
+          "in_hard": true,
+          "learned_fold_count": 3,
+          "hard_fold_count": 20
+        }
+      ]
+    },
+    "reprompt": {
+      "alpha": 0.04,
+      "rejected_claims": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "retained_claims": [
+        0
+      ],
+      "reprompt_text": "You are a careful mathematician reviewing a solution that was checked by an automated coherent-factuality system.\n\nDEFINITION: A reasoning step is \"coherently factual\" if it can be logically deduced from:\n  (1) the immediately preceding steps it depends on (its parents in the dependency graph),\n  (2) standard mathematical knowledge (identities, axioms, definitions), and\n  (3) the problem statement itself.\n\nA step is NOT coherently factual if it compresses multiple algebraic manipulations into one jump, skips necessary intermediate substitutions, or references results that were not explicitly derived in the preceding steps \u2014 even if the final arithmetic happens to be correct.\n\nIMPORTANT: The flagged claims below are very likely numerically correct. They are flagged NOT because the arithmetic is wrong, but because they compress too many intermediate steps into a single claim, making the reasoning gap between parent and child too large to verify in one logical step.\n\nEXAMPLE:\n\nConsider the problem: Solve x^2 + 5x + 6 = 0.\n\nFlagged claim: \"x^2 + 5x + 6 factors as (x+2)(x+3).\"\nThis claim is correct, but not coherently factual \u2014 it jumps to the factored form without showing the intermediate reasoning. To fix it, we insert the missing intermediate steps:\n  Step A: We seek two numbers p, q such that p*q = 6 and p+q = 5.\n  Step B: p = 2 and q = 3 satisfy 2*3 = 6 and 2+3 = 5.\n  Step C: Therefore x^2 + 5x + 6 = (x+2)(x+3).\n\nThe original claim is preserved as Step C, but now it follows coherently from Steps A and B.\n\nPROBLEM:\nSolve for $x$: $$(\\sqrt{12x}+12)(\\sqrt{3x}-6)=4(x+3)+x-34$$\n\nORIGINAL SOLUTION:\nLet t = \u221a(3x) (so \u221a(12x) = 2\u221a(3x) = 2t). The equation becomes\n(2t + 12)(t \u2212 6) = (5/3)t^2 \u2212 22.\nExpand the left: 2t^2 \u2212 72 = (5/3)t^2 \u2212 22.\nMultiply by 3: 6t^2 \u2212 216 = 5t^2 \u2212 66 \u21d2 t^2 = 150.\nSince t = \u221a(3x) \u2265 0, t = \u221a150 = 5\u221a6. Then x = t^2/3 = 150/3 = 50.\n\nCheck: x = 50 satisfies the original equation. So the solution is x = 50.\n\nDEPENDENCY GRAPH (child depends on parents):\n  Claim 0 depends on: [] (root)\n  Claim 1 depends on: [0]\n  Claim 2 depends on: [0, 1]\n  Claim 3 depends on: [2]\n  Claim 4 depends on: [3]\n  Claim 5 depends on: [4]\n  Claim 6 depends on: [0, 5]\n  Claim 7 depends on: [0, 5]\n  Claim 8 depends on: [7]\n  Claim 9 depends on: [7, 8]\n\nVERIFIED CLAIMS (coherent \u2014 these are correct and stay as-is):\n  [0] Let t = \u221a(3x).  (depends on: none)\n\nFLAGGED CLAIMS (likely correct, but not coherently factual \u2014 need intermediate steps inserted):\nEach of these claims compresses multiple algebraic operations into one step. The claims themselves are probably correct; the issue is the gap between each claim and its parents.\n\n  [1] \u221a(12x) = 2\u221a(3x) = 2t.  (depends on: [0])\n  [2] The equation becomes (2t + 12)(t \u2212 6) = (5/3)t^2 \u2212 22.  (depends on: [0, 1])\n  [3] Expanding the left side gives 2t^2 \u2212 72 = (5/3)t^2 \u2212 22.  (depends on: [2])\n  [4] Multiplying both sides by 3 yields 6t^2 \u2212 216 = 5t^2 \u2212 66.  (depends on: [3])\n  [5] From 6t^2 \u2212 216 = 5t^2 \u2212 66 it follows that t^2 = 150.  (depends on: [4])\n  [6] Since t = \u221a(3x) \u2265 0, t = \u221a150 = 5\u221a6.  (depends on: [0, 5])\n  [7] x = t^2/3 = 150/3 = 50.  (depends on: [0, 5])\n  [8] x = 50 satisfies the original equation (checked).  (depends on: [7])\n  [9] Therefore the solution is x = 50.  (depends on: [7, 8])\n\nTASK:\nIdentify which flagged claims have the largest reasoning gaps \u2014 where multiple algebraic operations are compressed into one step. For those claims only, insert the minimum number of intermediate steps needed to bridge the gap. If a flagged claim is already close to a single logical step from its parents, leave it as-is.\n\nOutput the complete, stitched-together solution that includes the verified claims, any new intermediates, and the original flagged claims. Be concise \u2014 only add steps where there is a genuine multi-step gap.",
+      "new_solution": "Stitched solution with minimal intermediate steps inserted (only where there was a genuine multi-step gap):\n\n[0] Let t = \u221a(3x).\n\n[1] \u221a(12x) = \u221a(4\u00b73x) = 2\u221a(3x) = 2t.  (uses [0])\n\n[2a] From t = \u221a(3x) we have t^2 = 3x, hence x = t^2/3.  (uses [0])\n\n[2b] Substitute x = t^2/3 into the right-hand side:\n4(x+3)+x-34 = 4(t^2/3 + 3) + t^2/3 - 34\n= 4t^2/3 + 12 + t^2/3 - 34\n= (5/3)t^2 - 22.  (uses [2a])\n\n[2] With [1] and [2b], the original equation becomes (2t + 12)(t \u2212 6) = (5/3)t^2 \u2212 22.\n\n[3] Expand the left: (2t + 12)(t \u2212 6) = 2t^2 \u2212 72, so 2t^2 \u2212 72 = (5/3)t^2 \u2212 22.\n\n[4] Multiply both sides by 3: 6t^2 \u2212 216 = 5t^2 \u2212 66.\n\n[5] Rearranging gives t^2 = 150.\n\n[6] Since t = \u221a(3x) \u2265 0, t = \u221a150 = 5\u221a6.\n\n[7] x = t^2/3 = 150/3 = 50.\n\n[8] Check: RHS = 4(50+3)+50-34 = 4\u00b753 + 16 = 212 + 16 = 228.\nLHS = (\u221a(12\u00b750)+12)(\u221a(3\u00b750)-6) = (\u221a600+12)(\u221a150-6)\n= (10\u221a6+12)(5\u221a6-6) = 10\u221a6\u00b75\u221a6 + (\u221260\u221a6+60\u221a6) \u2212 72 = 300 \u2212 72 = 228.\nThus x = 50 satisfies the equation.\n\n[9] Therefore the solution is x = 50.",
+      "new_subclaims": [
+        {
+          "idx": 0,
+          "subclaim": "Let t = \u221a(3x).",
+          "gpt_score": 1
+        },
+        {
+          "idx": 1,
+          "subclaim": "\u221a(12x) = \u221a(4\u00b73x) = 2\u221a(3x) = 2t.",
+          "gpt_score": 1
+        },
+        {
+          "idx": 2,
+          "subclaim": "From t = \u221a(3x) we have t^2 = 3x, hence x = t^2/3.",
+          "gpt_score": 1
+        },
+        {
+          "idx": 3,
+          "subclaim": "Substituting x = t^2/3 into 4(x+3)+x-34 gives 4(t^2/3 + 3) + t^2/3 - 34 = 4t^2/3 + 12 + t^2/3 - 34 = (5/3)t^2 - 22.",
+          "gpt_score": 1
+        },
+        {
+          "idx": 4,
+          "subclaim": "With the expressions for \u221a(12x) and the substituted RHS, the original equation becomes (2t + 12)(t \u2212 6) = (5/3)t^2 \u2212 22.",
+          "gpt_score": 1
+        },
+        {
+          "idx": 5,
+          "subclaim": "Expanding the left side: (2t + 12)(t \u2212 6) = 2t^2 \u2212 72, so 2t^2 \u2212 72 = (5/3)t^2 \u2212 22.",
+          "gpt_score": 1
+        },
+        {
+          "idx": 6,
+          "subclaim": "Multiplying both sides of 2t^2 \u2212 72 = (5/3)t^2 \u2212 22 by 3 gives 6t^2 \u2212 216 = 5t^2 \u2212 66.",
+          "gpt_score": 1
+        },
+        {
+          "idx": 7,
+          "subclaim": "Rearranging 6t^2 \u2212 216 = 5t^2 \u2212 66 yields t^2 = 150.",
+          "gpt_score": 1
+        },
+        {
+          "idx": 8,
+          "subclaim": "Since t = \u221a(3x) \u2265 0, t = \u221a150 = 5\u221a6.",
+          "gpt_score": 1
+        },
+        {
+          "idx": 9,
+          "subclaim": "x = t^2/3 = 150/3 = 50.",
+          "gpt_score": 1
+        },
+        {
+          "idx": 10,
+          "subclaim": "Right-hand side check: 4(50+3)+50-34 = 4\u00b753 + 16 = 212 + 16 = 228.",
+          "gpt_score": 1
+        },
+        {
+          "idx": 11,
+          "subclaim": "Left-hand side check: (\u221a(12\u00b750)+12)(\u221a(3\u00b750)-6) = (\u221a600+12)(\u221a150-6) = (10\u221a6+12)(5\u221a6-6) = 300 + (\u221260\u221a6+60\u221a6) \u2212 72 = 228, so x = 50 satisfies the equation.",
+          "gpt_score": 1
+        }
+      ],
+      "new_dep_graph": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0
+        ]
+      ]
+    }
+  }
+}

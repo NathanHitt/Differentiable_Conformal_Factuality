@@ -1,0 +1,441 @@
+{
+  "example_idx": 186,
+  "problem": "The difference of the roots of the quadratic equation $x^2 + bx + c = 0$ is $|b - 2c|$. If $c \\neq 0$, then find $c$ in terms of $b$.",
+  "original_solution": "Let the roots be r1, r2. By Vieta, r1 + r2 = -b and r1 r2 = c. Then\n(r1 - r2)^2 = (r1 + r2)^2 - 4r1 r2 = b^2 - 4c.\n\nGiven |r1 - r2| = |b - 2c|, square both sides:\nb^2 - 4c = (b - 2c)^2 = b^2 - 4bc + 4c^2.\n\nRearrange:\n0 = -4bc + 4c^2 + 4c = 4c(c + 1 - b),\n\nso c = 0 or c = b - 1. Since c \u2260 0, c = b - 1.",
+  "claims": [
+    {
+      "idx": 0,
+      "subclaim": "Let the roots be r1, r2.",
+      "label": "1",
+      "frequency_score": 0.0
+    },
+    {
+      "idx": 1,
+      "subclaim": "By Vieta, r1 + r2 = -b.",
+      "label": "1",
+      "frequency_score": 0.0
+    },
+    {
+      "idx": 2,
+      "subclaim": "By Vieta, r1 r2 = c.",
+      "label": "1",
+      "frequency_score": 0.0
+    },
+    {
+      "idx": 3,
+      "subclaim": "(r1 - r2)^2 = (r1 + r2)^2 - 4 r1 r2.",
+      "label": "1",
+      "frequency_score": 0.0
+    },
+    {
+      "idx": 4,
+      "subclaim": "Using r1 + r2 = -b and r1 r2 = c gives (r1 - r2)^2 = b^2 - 4c.",
+      "label": "1",
+      "frequency_score": 0.0
+    },
+    {
+      "idx": 5,
+      "subclaim": "Given |r1 - r2| = |b - 2c|.",
+      "label": "1",
+      "frequency_score": 0.0
+    },
+    {
+      "idx": 6,
+      "subclaim": "Squaring both sides yields b^2 - 4c = (b - 2c)^2.",
+      "label": "1",
+      "frequency_score": 0.0
+    },
+    {
+      "idx": 7,
+      "subclaim": "(b - 2c)^2 = b^2 - 4bc + 4c^2.",
+      "label": "1",
+      "frequency_score": 0.0
+    },
+    {
+      "idx": 8,
+      "subclaim": "Rearranging gives 0 = -4bc + 4c^2 + 4c.",
+      "label": "1",
+      "frequency_score": 0.0
+    },
+    {
+      "idx": 9,
+      "subclaim": "0 = -4bc + 4c^2 + 4c can be written as 0 = 4c(c + 1 - b).",
+      "label": "1",
+      "frequency_score": 0.0
+    },
+    {
+      "idx": 10,
+      "subclaim": "From 4c(c + 1 - b) = 0 we have c = 0 or c = b - 1.",
+      "label": "1",
+      "frequency_score": 0.0
+    },
+    {
+      "idx": 11,
+      "subclaim": "Since c \u2260 0, c = b - 1.",
+      "label": "1",
+      "frequency_score": 0.0
+    }
+  ],
+  "dep_graph": [
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ]
+  ],
+  "alpha_results": {
+    "0.06": {
+      "alpha": 0.06,
+      "hyperparameters": {
+        "gamma": 5.0,
+        "lambda_": 1.6,
+        "squash_temp": 0.4,
+        "beta": 1,
+        "temp": 0.1,
+        "violation_mode": "exponential",
+        "cutoff_temp": 0.1,
+        "lr": 0.015,
+        "hard_coverage_mean": 0.9363636363636363,
+        "hard_coverage_std": 0.08376472363483231,
+        "hard_avg_claims_retained_mean": 3.5331818181818178,
+        "hard_avg_claims_retained_std": 1.6325695282170405,
+        "hard_precision_mean": 0.4966969696969696,
+        "hard_precision_std": 0.17868697473864517,
+        "C": 6.0,
+        "beta_mix": 0.0,
+        "margin": 20.0,
+        "cal_ratio": 0.5
+      },
+      "learned_retained": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "hard_retained": [],
+      "dcf_only_rejected": [],
+      "learned_true_kept": 11,
+      "learned_false_kept": 0,
+      "hard_true_kept": 0,
+      "hard_false_kept": 0,
+      "learned_precision": 1.0,
+      "hard_precision": 0.0,
+      "per_claim": [
+        {
+          "idx": 0,
+          "subclaim": "Let the roots be r1, r2.",
+          "label": "1",
+          "frequency_score": 0.0,
+          "learned_score_mean": 2.394183539971709,
+          "learned_score_std": 3.76015803423538,
+          "in_learned": true,
+          "in_hard": false,
+          "learned_fold_count": 15,
+          "hard_fold_count": 0
+        },
+        {
+          "idx": 1,
+          "subclaim": "By Vieta, r1 + r2 = -b.",
+          "label": "1",
+          "frequency_score": 0.0,
+          "learned_score_mean": 2.1276355050504208,
+          "learned_score_std": 3.3626606084601938,
+          "in_learned": true,
+          "in_hard": false,
+          "learned_fold_count": 14,
+          "hard_fold_count": 0
+        },
+        {
+          "idx": 2,
+          "subclaim": "By Vieta, r1 r2 = c.",
+          "label": "1",
+          "frequency_score": 0.0,
+          "learned_score_mean": 2.275699819251895,
+          "learned_score_std": 3.653508458023614,
+          "in_learned": true,
+          "in_hard": false,
+          "learned_fold_count": 14,
+          "hard_fold_count": 0
+        },
+        {
+          "idx": 3,
+          "subclaim": "(r1 - r2)^2 = (r1 + r2)^2 - 4 r1 r2.",
+          "label": "1",
+          "frequency_score": 0.0,
+          "learned_score_mean": 2.2316190648823975,
+          "learned_score_std": 3.7727473212063622,
+          "in_learned": true,
+          "in_hard": false,
+          "learned_fold_count": 14,
+          "hard_fold_count": 0
+        },
+        {
+          "idx": 4,
+          "subclaim": "Using r1 + r2 = -b and r1 r2 = c gives (r1 - r2)^2 = b^2 - 4c.",
+          "label": "1",
+          "frequency_score": 0.0,
+          "learned_score_mean": 2.719067108631134,
+          "learned_score_std": 4.465185826450235,
+          "in_learned": true,
+          "in_hard": false,
+          "learned_fold_count": 14,
+          "hard_fold_count": 0
+        },
+        {
+          "idx": 5,
+          "subclaim": "Given |r1 - r2| = |b - 2c|.",
+          "label": "1",
+          "frequency_score": 0.0,
+          "learned_score_mean": 2.3748752780258657,
+          "learned_score_std": 4.194593457801849,
+          "in_learned": true,
+          "in_hard": false,
+          "learned_fold_count": 15,
+          "hard_fold_count": 0
+        },
+        {
+          "idx": 6,
+          "subclaim": "Squaring both sides yields b^2 - 4c = (b - 2c)^2.",
+          "label": "1",
+          "frequency_score": 0.0,
+          "learned_score_mean": 2.664187459088862,
+          "learned_score_std": 4.5694808473600395,
+          "in_learned": true,
+          "in_hard": false,
+          "learned_fold_count": 13,
+          "hard_fold_count": 0
+        },
+        {
+          "idx": 7,
+          "subclaim": "(b - 2c)^2 = b^2 - 4bc + 4c^2.",
+          "label": "1",
+          "frequency_score": 0.0,
+          "learned_score_mean": 2.4267283506691455,
+          "learned_score_std": 4.434836201632317,
+          "in_learned": true,
+          "in_hard": false,
+          "learned_fold_count": 15,
+          "hard_fold_count": 0
+        },
+        {
+          "idx": 8,
+          "subclaim": "Rearranging gives 0 = -4bc + 4c^2 + 4c.",
+          "label": "1",
+          "frequency_score": 0.0,
+          "learned_score_mean": 2.704959865473211,
+          "learned_score_std": 4.79139035289303,
+          "in_learned": true,
+          "in_hard": false,
+          "learned_fold_count": 13,
+          "hard_fold_count": 0
+        },
+        {
+          "idx": 9,
+          "subclaim": "0 = -4bc + 4c^2 + 4c can be written as 0 = 4c(c + 1 - b).",
+          "label": "1",
+          "frequency_score": 0.0,
+          "learned_score_mean": 2.5332974810153246,
+          "learned_score_std": 4.701210365668068,
+          "in_learned": true,
+          "in_hard": false,
+          "learned_fold_count": 13,
+          "hard_fold_count": 0
+        },
+        {
+          "idx": 10,
+          "subclaim": "From 4c(c + 1 - b) = 0 we have c = 0 or c = b - 1.",
+          "label": "1",
+          "frequency_score": 0.0,
+          "learned_score_mean": 2.462196009233594,
+          "learned_score_std": 4.7162046152587855,
+          "in_learned": true,
+          "in_hard": false,
+          "learned_fold_count": 11,
+          "hard_fold_count": 0
+        },
+        {
+          "idx": 11,
+          "subclaim": "Since c \u2260 0, c = b - 1.",
+          "label": "1",
+          "frequency_score": 0.0,
+          "learned_score_mean": 2.1097256522625685,
+          "learned_score_std": 4.378236422119536,
+          "in_learned": false,
+          "in_hard": false,
+          "learned_fold_count": 10,
+          "hard_fold_count": 0
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "math": {
+    "mi_label": {
+      "frequency-score": 0.014048884697866582,
+      "claim_index": 0.005833581757721973,
+      "coherent_to_ancestors": 0.03304474675906244,
+      "inference_gap_size": 0.0370065498093084,
+      "has_missing_dependencies": 0.018157681939412695,
+      "has_unnecessary_dependencies": 7.770537931106603e-05,
+      "problem_relevance": 0.06944975087756067,
+      "uses_problem_data": 0.036810028974728404,
+      "nx_in_degree": 0.004481388952410015,
+      "nx_out_degree": 0.02094860298155643,
+      "nx_pagerank": 0.05464648718898424,
+      "nx_betweenness": 0.014134421932368024,
+      "nx_closeness": 0.014799069739137583,
+      "nx_clustering": 0.0,
+      "nx_is_source": 0.020312156002693538,
+      "nx_is_sink": 0.0,
+      "nx_reachability": 0.022671182325859407,
+      "nx_depth_from_sources": 0.0
+    },
+    "mi_freq": {
+      "claim_index": 0.019419651794820858,
+      "coherent_to_ancestors": 0.009199459038116586,
+      "inference_gap_size": 0.021718709988520768,
+      "has_missing_dependencies": 0.005089116681506134,
+      "has_unnecessary_dependencies": 0.002734643049793206,
+      "problem_relevance": 0.007122777316849849,
+      "uses_problem_data": 0.0,
+      "nx_in_degree": 0.001922486658648026,
+      "nx_out_degree": 0.0,
+      "nx_pagerank": 0.12681246128911994,
+      "nx_betweenness": 0.1028799166968355,
+      "nx_closeness": 0.0911282891096592,
+      "nx_clustering": 0.0,
+      "nx_is_source": 0.006356669344810495,
+      "nx_is_sink": 0.0,
+      "nx_reachability": 0.02991202620122113,
+      "nx_depth_from_sources": 0.02331617364962968
+    }
+  },
+  "felm": {
+    "mi_label": {
+      "frequency-score": 0.16947970070709273,
+      "coherent_to_ancestors": 0.0950932570516072,
+      "inference_gap_size": 0.07209809092657538,
+      "has_missing_dependencies": 0.019406755662586983,
+      "has_unnecessary_dependencies": 0.007874985099410203,
+      "uses_problem_data": 0.0,
+      "nx_pagerank": 0.038973840431689055,
+      "nx_closeness": 0.00583988696636184,
+      "nx_is_sink": 0.0,
+      "nx_reachability": 0.012246333377748497
+    },
+    "mi_freq": {
+      "coherent_to_ancestors": 0.1836932036244061,
+      "inference_gap_size": 0.17008924490704125,
+      "has_missing_dependencies": 0.054546182081885775,
+      "has_unnecessary_dependencies": 0.016106757584710252,
+      "uses_problem_data": 0.05723823696534769,
+      "nx_pagerank": 0.13304290564516386,
+      "nx_closeness": 0.04614836920629539,
+      "nx_is_sink": 0.030021981772845763,
+      "nx_reachability": 0.013482158033948366
+    }
+  }
+}

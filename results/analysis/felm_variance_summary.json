@@ -1,0 +1,34 @@
+{
+  "test_1_variance_ratio": {
+    "mean_ratio": 2.3409118818072296,
+    "std_ratio": 0.13431796973074894,
+    "spearman_p_trend": 0.6760651759978538,
+    "conclusion": "constant"
+  },
+  "test_3_net_advantage": {
+    "penalty_decreases_with_alpha": true,
+    "spearman_rho": -0.9515151515151514,
+    "spearman_p": 2.279854920641689e-05
+  },
+  "test_4_bootstrap": {
+    "peak_violation_gap_alpha": 0.02,
+    "peak_violation_gap": 0.08750000000000002
+  },
+  "test_5_regimes": {
+    "constraint": {
+      "mean_ret_diff": 0.4009541135703108,
+      "all_positive": true,
+      "n": 2
+    },
+    "crossover": {
+      "mean_ret_diff": -0.20048714509277846,
+      "all_positive": false,
+      "n": 3
+    },
+    "slack": {
+      "mean_ret_diff": 0.17983460764587536,
+      "all_positive": true,
+      "n": 5
+    }
+  }
+}
